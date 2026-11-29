@@ -1,6 +1,6 @@
 # Outcome map: outcomes → experiments → assessment
 
-**Status: draft for the product owner's review.** The statuses below are a first judgement against the rules in this document. They are not results from learners.
+**Status: outcomes ratified by the product owner on 29 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
 
 This map links each learning outcome in [the product vision](PRODUCT_VISION.md) to the experiment predictions that let learners test it, and to the [assessment pilot](ASSESSMENT_PILOT_PLAN.md) items that assess it. It answers a different question from the catalogue's coverage list in `src/modules.ts`, which records *topics*. An outcome is something a learner should be able to *do*, and a topic can be covered while an outcome that uses it is not.
 
@@ -21,7 +21,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 - **Most outcomes are covered.** Where they are only partial, the evidence usually exists on the page (a readout, a table, the maths section) but no prediction asks the learner to commit to it first. Adding a prediction is usually cheaper than adding an experiment.
 - **The pilot assesses only Modules 3 and 4.** Modules 1, 2, 5 and 6 have no assessment item. The pilot's Force Lab items on F = ma (3.1, 3.2) are tested by predictions in *Force, mass and acceleration*, not in Force Lab itself.
 - **Outcome 5.6 is planned.** It asks learners to tell a demonstrated clock-rate effect from a broader claim about the nature of gravity, and no prediction tests that.
-- **Several experiments test things the vision promises no outcome for.** See the last section. Momentum and collisions, the Geodesic Motion Lab, friction and the equivalence principle are all covered topics in the catalogue, but the vision's outcome lists don't mention them. The fix belongs in the vision, which needs the product owner's sign-off.
+- **Every prediction now serves an outcome.** Momentum and collisions, the Geodesic Motion Lab, friction, the equivalence principle and relativistic momentum were covered topics with no outcome; the vision now has outcomes for them (1.6, 3.13–3.15, 4.7, 5.7–5.9), so the list at the end is empty.
 
 ## Map
 
@@ -34,6 +34,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 1.3 | Represent position and displacement using components in one, two, or three dimensions. | `/space/displacement-3d#diagonal` `/space/displacement-3d#rotation` | — | covered | Components are read in 3D; no prediction is set in 1D or 2D components on their own. |
 | 1.4 | Explain how a change of coordinate origin or orientation changes coordinate descriptions without changing the underlying geometric displacement. | `/space/displacement-3d#shift` `/space/displacement-3d#rotation` | — | covered | — |
 | 1.5 | Use diagrams, vectors, and the Pythagorean relationship or dot product, at an appropriate level, to reason about spatial measurements. | `/space/displacement-3d#diagonal` | — | partial | The Pythagorean length is tested; the dot product appears only in the Advanced maths, with no prediction. |
+| 1.6 | Read velocity as the slope of a position–time graph. | `/space/space-vs-time#double` | — | covered | — |
 
 ### Module 2 — Understanding time
 
@@ -61,6 +62,9 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 3.10 | Calculate work from a constant force and displacement, including negative work by friction. | `/mechanics/force-lab#friction-work` | — | covered | — |
 | 3.11 | Apply the work–energy theorem to determine changes in kinetic energy, and distinguish energy transfer from energy conservation. | `/mechanics/force-lab#friction-work` `/mechanics/circular-orbits#energy` | — | partial | Net work equals ΔK is shown in every Force Lab trial, but no prediction asks for ΔK from the net work. |
 | 3.12 | Calculate kinetic and gravitational potential energy in near-surface and Newtonian orbital settings, stating the chosen zero of potential energy. | `/mechanics/circular-orbits#energy` | — | partial | Orbital kinetic and potential energy are tested; near-surface potential energy mgh has no prediction. |
+| 3.13 | Use Δx = ½at² to predict how far an object starting from rest moves under a constant net force. | `/mechanics/newtonian#time-squared` | — | covered | — |
+| 3.14 | Distinguish static friction, which adjusts up to μsN, from kinetic friction μkN, and explain why the angle at which a block starts to slide on an incline does not depend on its mass. | `/mechanics/force-lab#breakaway` `/mechanics/force-lab#mass-independence` | — | covered | — |
+| 3.15 | Use momentum conservation in one-dimensional collisions, and distinguish elastic from inelastic collisions by what happens to kinetic energy. | `/mechanics/momentum-collisions#swap` `/mechanics/momentum-collisions#stick` `/mechanics/momentum-collisions#conserved` `/mechanics/momentum-collisions#heavy-light` | — | covered | — |
 
 ### Module 4 — Special relativity
 
@@ -72,6 +76,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 4.4 | Interpret events, worldlines, and simultaneity lines on a spacetime diagram. | `/relativity/moving-clocks#dilation` `/relativity/moving-clocks#reciprocal` | — | covered | — |
 | 4.5 | Use the invariant spacetime interval to distinguish observer-dependent coordinate descriptions from invariant relationships. | `/relativity/moving-clocks#invariant` | — | covered | — |
 | 4.6 | Compare Galilean, Lorentzian space-and-time, and spacetime descriptions, and identify which predictions agree with experiment. | `/relativity/two-perspectives#equivalence` `/relativity/two-perspectives#everyday` | — | covered | — |
+| 4.7 | Explain why relativistic momentum, p = γmv, grows faster than speed and without limit as the speed approaches c. | `/relativity/two-perspectives#momentum` | — | partial | The prediction tests that momentum more than doubles when the speed doubles; growth without limit near c is stated in the explanation, not predicted. |
 
 ### Module 5 — General relativity
 
@@ -83,6 +88,9 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 5.4 | Distinguish coordinate radial separation from proper ruler distance in curved spatial geometry. | `/gravity/clock-rates#ruler` | — | covered | — |
 | 5.5 | Explain what a gravitational time-dilation model predicts near a Schwarzschild horizon, while recognising the limits of the chosen coordinates and idealisations. | `/gravity/clock-rates#horizon` `/gravity/clock-rates#agree` | — | covered | — |
 | 5.6 | Identify the difference between a demonstrated clock-rate effect and a broader claim about the nature of gravity or spacetime. | — | — | planned | Meaning sections separate the measured effect from interpretation, but no prediction or pilot item tests it. |
+| 5.7 | Describe free fall in Schwarzschild spacetime as motion along a timelike geodesic, and compare its orbits with Newtonian ones. | `/gravity/geodesic-motion#perturbed` `/gravity/geodesic-motion#circular` | — | covered | — |
+| 5.8 | Explain periapsis precession and how it falls off with distance, recovering the Newtonian limit far from the mass. | `/gravity/geodesic-motion#distance` `/gravity/geodesic-motion#mercury` | — | covered | — |
+| 5.9 | State the equivalence principle: an accelerometer in free fall reads zero, while one held at rest in a gravitational field does not. | `/gravity/geodesic-motion#accelerometer` | — | covered | Tidal effects, which limit the principle to a small region, are outside the model. |
 
 ### Module 6 — Cosmology
 
@@ -96,24 +104,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 6.6 | Identify where a classical cosmological model ceases to provide a reliable description, and avoid treating a mathematical boundary as a complete physical account of the earliest universe. | `/cosmology/evolving-space#breakdown` | — | covered | — |
 ## Predictions not tied to any outcome
 
-These predictions test something real, but no outcome in the vision asks for it. Each line suggests an outcome the product owner could add. None has been added: the vision's outcomes are a product decision.
-
-| Prediction | What it tests | Suggested outcome |
-|---|---|---|
-| `/space/space-vs-time#double` | Velocity as the slope of a position–time graph | Module 1: read velocity as the slope of a position–time graph |
-| `/mechanics/newtonian#time-squared` | Displacement from rest grows as t² under a constant net force | Module 3: use v = at and Δx = ½at² for motion from rest under a constant net force |
-| `/mechanics/force-lab#breakaway` | Kinetic friction once sliding starts | Module 3: distinguish static friction, which adjusts up to μsN, from kinetic friction μkN |
-| `/mechanics/force-lab#mass-independence` | The sliding angle on an incline does not depend on mass | (as above) |
-| `/mechanics/momentum-collisions#swap` | Elastic collision of equal masses | Module 3: use momentum conservation in one-dimensional collisions, and distinguish elastic from inelastic collisions by kinetic energy |
-| `/mechanics/momentum-collisions#stick` | Perfectly inelastic collision | (as above) |
-| `/mechanics/momentum-collisions#conserved` | What a partly elastic collision conserves | (as above) |
-| `/mechanics/momentum-collisions#heavy-light` | Heavy cart striking a light one | (as above) |
-| `/relativity/two-perspectives#momentum` | Relativistic momentum p = γmv | Module 4: explain why relativistic momentum grows without limit as v approaches c |
-| `/gravity/geodesic-motion#perturbed` | A near-circular free-fall orbit precesses | Module 5: describe free fall as motion along a timelike geodesic, and compare it with the Newtonian orbit |
-| `/gravity/geodesic-motion#circular` | A circular geodesic orbit | (as above) |
-| `/gravity/geodesic-motion#distance` | Precession falls off with distance | Module 5: explain periapsis precession and recover the Newtonian limit far from the mass |
-| `/gravity/geodesic-motion#mercury` | Mercury's precession from 3π rₛ/r | (as above) |
-| `/gravity/geodesic-motion#accelerometer` | Free fall reads zero; hovering does not | Module 5: state the equivalence principle and its local limit |
+None at present. When a new prediction tests something no outcome asks for, list it here with a suggested outcome, in a table with the columns *Prediction*, *What it tests* and *Suggested outcome*. Adding the outcome to the vision is a product decision.
 
 ## Keeping the map current
 

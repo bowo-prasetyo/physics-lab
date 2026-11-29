@@ -148,6 +148,7 @@ After completing this module, learners should be able to:
 3. Represent position and displacement using components in one, two, or three dimensions.
 4. Explain how a change of coordinate origin or orientation changes coordinate descriptions without changing the underlying geometric displacement.
 5. Use diagrams, vectors, and the Pythagorean relationship or dot product, at an appropriate level, to reason about spatial measurements.
+6. Read velocity as the slope of a position–time graph.
 
 **Current foundation:** motion along a track and displacement in 3D, including coordinate-system changes and vector relationships.
 
@@ -177,6 +178,9 @@ After completing this module, learners should be able to:
 10. Calculate work from a constant force and displacement, including negative work by friction.
 11. Apply the work–energy theorem to determine changes in kinetic energy, and distinguish energy transfer from energy conservation.
 12. Calculate kinetic and gravitational potential energy in near-surface and Newtonian orbital settings, stating the chosen zero of potential energy.
+13. Use Δx = ½at² to predict how far an object starting from rest moves under a constant net force.
+14. Distinguish static friction, which adjusts up to μsN, from kinetic friction μkN, and explain why the angle at which a block starts to slide on an incline does not depend on its mass.
+15. Use momentum conservation in one-dimensional collisions, and distinguish elastic from inelastic collisions by what happens to kinetic energy.
 
 **Current foundation:** Newton's second law (constant net force and mass, one dimension); free-body diagrams with multiple forces, static and kinetic friction and inclined planes (Force Lab); one-dimensional momentum, impulse and elastic/inelastic collisions; projectile motion with Galilean observers and optional quadratic air resistance; uniform circular motion and Newtonian orbits with Kepler's third law, the Newtonian reference for Module 5's geodesics. Work and energy are explored in the experiments: Force Lab shows the work done by each force and the kinetic energy gained in every trial (net work equals ΔK), with a prediction on friction's negative work; Circular motion and orbits shows kinetic and potential energy per kilogram at an orbit's closest and farthest points, with a prediction that the total stays the same. These are focused applications, not a complete survey of energy methods.
 
@@ -189,6 +193,7 @@ After completing this module, learners should be able to:
 4. Interpret events, worldlines, and simultaneity lines on a spacetime diagram.
 5. Use the invariant spacetime interval to distinguish observer-dependent coordinate descriptions from invariant relationships.
 6. Compare Galilean, Lorentzian space-and-time, and spacetime descriptions, and identify which predictions agree with experiment.
+7. Explain why relativistic momentum, p = γmv, grows faster than speed and without limit as the speed approaches c.
 
 **Current foundation:** moving-clock comparisons, reference-frame changes, simultaneity, interval invariance, comparison of alternative descriptions, a dedicated length-contraction measurement lab (proper length, endpoint simultaneity and its ship-frame timing), and relativistic velocity addition and momentum, each predicted by all three descriptions and checked against a measurement.
 
@@ -201,6 +206,9 @@ After completing this module, learners should be able to:
 4. Distinguish coordinate radial separation from proper ruler distance in curved spatial geometry.
 5. Explain what a gravitational time-dilation model predicts near a Schwarzschild horizon, while recognising the limits of the chosen coordinates and idealisations.
 6. Identify the difference between a demonstrated clock-rate effect and a broader claim about the nature of gravity or spacetime.
+7. Describe free fall in Schwarzschild spacetime as motion along a timelike geodesic, and compare its orbits with Newtonian ones.
+8. Explain periapsis precession and how it falls off with distance, recovering the Newtonian limit far from the mass.
+9. State the equivalence principle: an accelerometer in free fall reads zero, while one held at rest in a gravitational field does not.
 
 **Current foundation:** Schwarzschild clock rates, light-signal comparisons, spatial ruler distance, horizon behaviour, GPS corrections, timelike geodesics (free-fall orbits, measured periapsis precession and the Newtonian limit), and the equivalence principle (an orbiting spacecraft's accelerometer reads zero; a hovering one's does not). The field equations still need a dedicated learning experience.
 
