@@ -304,6 +304,7 @@ const dropDifference = computed(() => {
 }
 
 .lab-side {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -363,6 +364,10 @@ const dropDifference = computed(() => {
 }
 
 select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font: inherit;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
