@@ -47,12 +47,18 @@ for(const {name,engine,paths,viewports:sizes} of engines){
     const blocking=audit.violations.filter(v=>['critical','serious'].includes(v.impact))
     assert.deepEqual(blocking.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),[],route.path+': serious or critical WCAG accessibility violations')
     const actionByText=page.locator('button:not(:disabled)').filter({hasText:/run|start|launch|measure|simulate|record|fire|drop|advance|play|move|release|resume|pause/i}).first()
-    const action=await actionByText.count()?actionByText:page.locator('button:not(:disabled)[aria-label*="Move 1 m"]').first()
-    assert.ok(await action.count(),route.path+': experiment action exists')
+    const action=await actionByText.count()?actionByText:null
+    const slider=action?null:page.locator('input[type="range"]:visible:enabled').first()
+    assert.ok(action||await slider.count(),route.path+': experiment action or adjustable model control exists')
     const before=await page.locator('main').innerText()
-    await action.click()
+    if(action){
+     await action.click()
+    }else{
+     await slider.focus()
+     await slider.press('ArrowRight')
+    }
     await page.waitForFunction(previous=>document.querySelector('main')?.innerText!==previous,before,{timeout:3000})
-    assert.notEqual(await page.locator('main').innerText(),before,route.path+': action updates learner-visible output')
+    assert.notEqual(await page.locator('main').innerText(),before,route.path+': interaction updates learner-visible output')
    }
    assert.deepEqual(pageErrors,[],name+' '+route.path+': no uncaught page errors')
    await page.close()
