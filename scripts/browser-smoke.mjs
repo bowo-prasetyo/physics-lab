@@ -46,10 +46,11 @@ for(const {name,engine,paths,viewports:sizes} of engines){
     const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}))
     const blocking=audit.violations.filter(v=>['critical','serious'].includes(v.impact))
     assert.deepEqual(blocking.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),[],route.path+': serious or critical WCAG accessibility violations')
-    const action=page.getByRole('button',{name:/run|start|launch|measure|simulate|record|fire|drop|advance|play|move/i}).first()
+    const action=page.getByRole('button',{name:/run|start|launch|measure|simulate|record|fire|drop|advance|play|move|release|resume|pause/i}).first()
     assert.ok(await action.count(),route.path+': experiment action exists')
     const before=await page.locator('main').innerText()
     await action.click()
+    await page.waitForFunction(previous=>document.querySelector('main')?.innerText!==previous,before,{timeout:3000})
     assert.notEqual(await page.locator('main').innerText(),before,route.path+': action updates learner-visible output')
    }
    assert.deepEqual(pageErrors,[],name+' '+route.path+': no uncaught page errors')
