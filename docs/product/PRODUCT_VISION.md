@@ -160,8 +160,10 @@ After completing this module, learners should be able to:
 3. Describe how a pendulum's period depends on its length and release amplitude within the model's stated assumptions.
 4. Compare idealised and more realistic pendulum behaviour, identifying when the small-angle approximation is appropriate.
 5. Explain why a clock calibrated in one environment may not keep the same rate in another, and recognise that clock behaviour must be understood through the physical processes involved.
+6. Compare clocks built on different physical processes by how much their rates drift and why, and explain why the second is defined by an atomic transition rather than by a pendulum or a crystal.
+7. Estimate the uncertainty of a time measurement from repeated readings, and explain why timing many periods at once gives a more precise period than timing one.
 
-**Current foundation:** pendulum dynamics, period measurement, small-angle and exact-period treatments, and comparisons across environments. Relativistic clock-rate effects are developed in Modules 4 and 5.
+**Current foundation:** pendulum dynamics, period measurement, small-angle and exact-period treatments, and comparisons across environments. Relativistic clock-rate effects are developed in Modules 4 and 5. Outcomes 6 and 7 are planned: they need the clock-comparison experiment ranked first in the [roadmap](CURRICULUM_ROADMAP.md) and outlined in its [design brief](briefs/CLOCK_COMPARISON.md).
 
 ### Module 3 — Understanding motion
 
