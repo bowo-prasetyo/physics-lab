@@ -7,7 +7,7 @@ try{
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,reducedMotion:'reduce'})
  for(const route of routes){
   const page=await context.newPage()
-  const session=await page.newCDPSession(page)
+  const session=await context.newCDPSession(page)
   await session.send('Emulation.setCPUThrottlingRate',{rate:4})
   await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{
    configurable:true,value:{saveData:true,effectiveType:'3g',downlink:0.4,rtt:400},
