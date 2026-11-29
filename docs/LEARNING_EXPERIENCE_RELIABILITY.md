@@ -24,7 +24,7 @@ Record browser, assistive-technology version, route, result and defects in the p
 
 ## Low-powered device budget
 
-The performance gate runs representative heavy routes in Chromium at a 390 × 844 mobile viewport, 4× CPU slowdown, reduced motion and a simulated data-saving/slow connection profile. Initial guardrails:
+The performance gate runs representative heavy routes in Chromium at a 390 × 844 mobile viewport, 4× CPU slowdown, reduced motion and a simulated data-saving connection hint (the browser's network throughput is not throttled). Initial guardrails:
 - DOMContentLoaded no more than 20 seconds.
 - Total transferred resource bytes no more than 12 MiB per route.
 - No more than 10,000 DOM nodes.
