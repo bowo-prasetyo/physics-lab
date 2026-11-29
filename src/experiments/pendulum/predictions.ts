@@ -53,6 +53,17 @@ export function amplitudeHint(ms: readonly PeriodMeasurement[]): string | null {
   return null
 }
 
+/** The same pendulum (length and world) swung at about 20–25° and at 40° or more, so the small-swing formula’s error can be compared. */
+export function observedSmallAngleLimit(ms: readonly PeriodMeasurement[]): boolean {
+  return ms.some((a) => a.amplitude >= 20 && a.amplitude <= 25 && ms.some((b) => b.amplitude >= 40 && b.length === a.length && b.planet === a.planet))
+}
+
+export function smallAngleLimitHint(ms: readonly PeriodMeasurement[]): string | null {
+  if (observedSmallAngleLimit(ms) || ms.length === 0) return null
+  if (ms.some((m) => m.amplitude >= 20 && m.amplitude <= 25)) return 'Now release the same pendulum from 40° or more and compare the measured period with the formula again.'
+  return 'Release the pendulum from between 20° and 25°, compare the measured period with the small-swing formula, then try 40° or more.'
+}
+
 export const PREDICTIONS: readonly Prediction<PeriodMeasurement>[] = [
   {
     id: 'length',
@@ -69,6 +80,23 @@ export const PREDICTIONS: readonly Prediction<PeriodMeasurement>[] = [
     explanation:
       'For small swings the period is T = 2π√(L/g), so four times the length gives √4 = 2 times the period. A pendulum about 1 m long ' +
       'swings once each way per second, which is why grandfather clocks are tall.',
+    observed: observedLength,
+    hint: lengthHint,
+  },
+  {
+    id: 'frequency',
+    minLevel: 'beginner',
+    question: 'You make the string four times longer, so each complete swing takes twice as long. The frequency, the number of complete swings each second,…',
+    task: 'With a small swing (20° or less), measure the period at one length and at four times that length (for example 0.5 m and 2.0 m), and read the measured frequency each time.',
+    options: [
+      { id: 'double', label: 'Doubles, like the period' },
+      { id: 'half', label: 'Halves' },
+      { id: 'same', label: 'Stays the same: only the period changes' },
+      { id: 'quarter', label: 'Falls to a quarter, like the length grows' },
+    ],
+    correct: 'half',
+    explanation:
+      'Frequency and period are two ways of describing the same rhythm: f = 1/T. If one swing takes twice as long, half as many swings fit into each second. A pendulum with T = 2 s has f = 0.5 Hz (one hertz is one cycle per second). Clocks count cycles, so a clock’s frequency is what sets its rate: a quartz watch counts 32 768 vibrations per second, a caesium clock 9 192 631 770.',
     observed: observedLength,
     hint: lengthHint,
   },
@@ -129,6 +157,23 @@ export const PREDICTIONS: readonly Prediction<PeriodMeasurement>[] = [
       'disagrees is measuring something else as well.',
     observed: observedMoon,
     hint: moonHint,
+  },
+  {
+    id: 'small-angle-limit',
+    minLevel: 'intermediate',
+    question: 'The small-swing formula T = 2π√(L/g) ignores the size of the swing. Up to roughly what release angle does it stay within about 1% of the measured period?',
+    task: 'With one length, measure the period released from between 20° and 25°, then from 40° or more. Each time, compare the measured period with the small-swing formula.',
+    options: [
+      { id: 'five', label: 'Only up to about 5°' },
+      { id: 'twenty', label: 'Up to about 20–25°' },
+      { id: 'sixty', label: 'Up to about 60°' },
+      { id: 'any', label: 'At any angle: the formula is exact' },
+    ],
+    correct: 'twenty',
+    explanation:
+      'The formula assumes sin θ ≈ θ, which is good for small angles. The real period is longer by about θ₀²/16 (θ₀ in radians): 0.8% at 20°, 1% at 23°, 3% at 40°. So “small” means up to about 20–25° if 1% is good enough, and much less for a clock, where 0.1% is more than a minute a day. The model here is still an ideal pendulum: a real one also loses energy to air and friction, and its rod has mass, so its swing slowly dies away unless a clock’s escapement keeps it going.',
+    observed: observedSmallAngleLimit,
+    hint: smallAngleLimitHint,
   },
   {
     id: 'amplitude',

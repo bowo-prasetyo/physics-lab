@@ -61,6 +61,30 @@ export function observedFrictionWork(trials: readonly ForceTrial[]): boolean {
   return trials.some((t) => t.scenario === 'horizontal' && t.frictionRegime === 'kinetic' && Math.abs(t.displacement) > 0.01)
 }
 
+/** The block was pushed along the level surface and slid, so both the push and friction did work. */
+export function observedNetWork(trials: readonly ForceTrial[]): boolean {
+  return trials.some((t) => t.scenario === 'horizontal' && t.appliedForce > 0 && t.frictionRegime === 'kinetic' && t.frictionWork < 0 && Math.abs(t.displacement) > 0.01)
+}
+
+export function netWorkHint(trials: readonly ForceTrial[]): string | null {
+  if (observedNetWork(trials) || trials.length === 0) return null
+  if (trials.some((t) => t.scenario === 'horizontal' && t.frictionRegime === 'kinetic' && t.frictionWork >= 0)) return 'Give friction something to do: set the kinetic friction coefficient above 0 and run again.'
+  if (trials.some((t) => t.scenario === 'horizontal')) return 'Push harder than the maximum static friction, so the block slides, and compare the net work with the kinetic energy gained.'
+  return 'Choose the horizontal surface and push hard enough for the block to slide.'
+}
+
+/** The block slid down an incline, so gravity did work and the block lost height. */
+export function observedHeightDrop(trials: readonly ForceTrial[]): boolean {
+  return trials.some((t) => t.scenario === 'incline' && t.inclineAngle >= 10 && t.frictionRegime === 'kinetic' && t.displacement < -0.01)
+}
+
+export function heightDropHint(trials: readonly ForceTrial[]): string | null {
+  if (observedHeightDrop(trials) || trials.length === 0) return null
+  if (trials.some((t) => t.scenario === 'incline' && t.frictionRegime === 'static')) return 'The block stayed at rest. Make the slope steeper or the friction smaller, with no push, so it slides down.'
+  if (trials.some((t) => t.scenario === 'incline' && t.displacement > 0)) return 'The block went up the slope. Set the push to 0 N so it slides down.'
+  return 'Choose the inclined plane at 10° or steeper, set the push to 0 N and make the block slide down.'
+}
+
 export const PREDICTIONS: readonly Prediction<ForceTrial>[] = [
   {
     id: 'held',
@@ -145,6 +169,22 @@ export const PREDICTIONS: readonly Prediction<ForceTrial>[] = [
     hint: (trials) => (trials.some((t) => t.scenario === 'incline') && !observedInclineNormal(trials) ? 'Make the incline steeper (15° or more) and run again.' : null),
   },
   {
+    id: 'net-work',
+    minLevel: 'intermediate',
+    question: 'You push a block along the level floor and it slides. The push does positive work on it and friction does negative work. The kinetic energy the block gains equals…',
+    task: 'On the horizontal surface, with kinetic friction above 0, push hard enough for the block to slide. Compare the work done by each force with the kinetic energy gained.',
+    options: [
+      { id: 'push', label: 'The work done by the push alone' },
+      { id: 'net', label: 'The net work: the push’s work plus friction’s negative work' },
+      { id: 'sum', label: 'The push’s work plus the size of friction’s work' },
+    ],
+    correct: 'net',
+    explanation:
+      'The work–energy theorem says the net work done by all the forces equals the change in kinetic energy: W_net = ΔK. Friction’s work is negative, so it is subtracted: a 60 J push against −20 J of friction leaves the block 40 J of kinetic energy. The normal force and the weight do no work on the level floor. The 20 J is not lost from the universe: it becomes internal energy of the block and floor. Energy is transferred, and the total is conserved, but the block’s kinetic energy is not.',
+    observed: observedNetWork,
+    hint: netWorkHint,
+  },
+  {
     id: 'mass-independence',
     minLevel: 'advanced',
     question: 'With no push, a light block and a heavy block made of the same material rest on the same incline. As the slope is raised, which one starts to slide first?',
@@ -165,5 +205,21 @@ export const PREDICTIONS: readonly Prediction<ForceTrial>[] = [
       if (trials.some((t) => t.scenario === 'incline')) return 'Keep the angle and the friction coefficients, and run again with a different mass.'
       return null
     },
+  },
+  {
+    id: 'height-drop',
+    minLevel: 'advanced',
+    question: 'A block of mass m slides a distance d down a slope at angle θ. The gravitational potential energy it loses, which equals the work done on it by gravity, is…',
+    task: 'On the inclined plane at 10° or steeper, with no push, make the block slide down. Compare the work done by gravity with m, g and the change in height.',
+    options: [
+      { id: 'slope', label: 'mg·d: the weight times the distance along the slope' },
+      { id: 'height', label: 'mg·h, where h = d sin θ is the drop in height' },
+      { id: 'zero', label: 'It cannot be found until you choose where the potential energy is zero' },
+    ],
+    correct: 'height',
+    explanation:
+      'Gravity pulls straight down, so only its component along the slope, mg sin θ, does work: W = mg sin θ · d = mg·h, where h = d sin θ is how far the block drops. Near the surface, gravitational potential energy is U = mgh measured from a height you choose as zero. Choosing a different zero adds the same constant to U at the top and at the bottom, so the change, ΔU = −mg·h, does not depend on the choice. Gravity’s work is just −ΔU, and it would be the same on a steeper slope or straight down, for the same drop in height.',
+    observed: observedHeightDrop,
+    hint: heightDropHint,
   },
 ]

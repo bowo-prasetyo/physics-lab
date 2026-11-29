@@ -87,6 +87,44 @@ export function dragAngleHint(throws: readonly Throw[]): string | null {
   return 'Launch at 45° and at 40°, at the same speed, and compare the ranges.'
 }
 
+/** The same angle, world and setup, without air from the ground, at one speed and at exactly twice it. */
+export function observedDoubleSpeed(throws: readonly Throw[]): boolean {
+  const runs = ideal(throws).filter((t) => t.angle > 0 && t.angle < 90)
+  return runs.some((a) => runs.some((b) => b.planet === a.planet && b.angle === a.angle && b.speed === 2 * a.speed))
+}
+
+export function doubleSpeedHint(throws: readonly Throw[]): string | null {
+  if (observedDoubleSpeed(throws)) return null
+  const runs = ideal(throws)
+  if (done(throws).length > 0 && runs.length === 0) return 'Use launch height 0 and switch air resistance off for this question.'
+  if (runs.length === 0) return null
+  return 'Keep the angle the same and launch again at exactly twice the speed (for example 10 m/s and then 20 m/s).'
+}
+
+/** From a height of at least 10 m, without air: 45° and a lower angle (25–40°) at the same speed, where the lower angle went further. */
+export function observedCliffAngle(throws: readonly Throw[]): boolean {
+  const runs = done(throws).filter((t) => !t.drag && t.height >= 10)
+  return runs.some((a) => a.angle === 45 && runs.some((b) => b.speed === a.speed && b.planet === a.planet && b.height === a.height && b.angle >= 25 && b.angle <= 40 && b.range > a.range))
+}
+
+export function cliffAngleHint(throws: readonly Throw[]): string | null {
+  if (observedCliffAngle(throws)) return null
+  const runs = done(throws).filter((t) => !t.drag && t.height >= 10)
+  if (done(throws).length > 0 && runs.length === 0) return 'Raise the launch height to at least 10 m (try 20 m) and switch air resistance off.'
+  if (runs.length === 0) return null
+  return 'From the same height and at the same speed (try 15 m/s), launch at 45° and at 35°, and compare the ranges.'
+}
+
+/** A fast throw on the Earth with air resistance, from the ground, that has landed. */
+export function observedDragEnergy(throws: readonly Throw[]): boolean {
+  return done(throws).some((t) => t.drag && t.planet === 'earth' && t.height === 0 && t.speed >= 20 && t.angle >= 10)
+}
+
+export function dragEnergyHint(throws: readonly Throw[]): string | null {
+  if (observedDragEnergy(throws) || done(throws).length === 0) return null
+  return 'On the Earth, switch air resistance on, launch from height 0 at 20 m/s or more, and read the energy lost to the air when the ball lands.'
+}
+
 export const PREDICTIONS: readonly Prediction<Throw>[] = [
   {
     id: 'best-angle',
@@ -125,6 +163,23 @@ export const PREDICTIONS: readonly Prediction<Throw>[] = [
     hint: dropHint,
   },
   {
+    id: 'double-speed',
+    minLevel: 'beginner',
+    question: 'Without air resistance, you throw a ball from the ground, then throw it again at the same angle but twice as fast. How far does the second throw go?',
+    task: 'From height 0 with air resistance off, launch at one speed and then at exactly twice that speed (for example 10 m/s and 20 m/s), at the same angle.',
+    options: [
+      { id: 'double', label: 'Twice as far' },
+      { id: 'four', label: 'Four times as far' },
+      { id: 'same', label: 'The same distance: the angle decides the range' },
+      { id: 'root', label: 'About 1.4 times as far (√2)' },
+    ],
+    correct: 'four',
+    explanation:
+      'Twice the speed doubles both parts of the velocity. The doubled upward part keeps the ball in the air twice as long, and the doubled sideways part covers twice the distance in each second, so the range grows 2 × 2 = 4 times: R = v² sin 2θ / g. The highest point is four times as high too. This is why a small increase in a throw’s speed adds so much distance.',
+    observed: observedDoubleSpeed,
+    hint: doubleSpeedHint,
+  },
+  {
     id: 'moon',
     minLevel: 'intermediate',
     question: 'An astronaut makes the same throw on the Moon, where gravity is about 1/6 of the Earth’s. How much further does the ball go?',
@@ -161,6 +216,38 @@ export const PREDICTIONS: readonly Prediction<Throw>[] = [
       'for both. This is Galilean relativity, the idea that “Space versus time”, “Different clocks” and “Space and time versus spacetime” develop further.',
     observed: observedTrain,
     hint: trainHint,
+  },
+  {
+    id: 'cliff',
+    minLevel: 'intermediate',
+    question: 'Without air resistance, you now throw from the top of a 20 m cliff to the ground below. Is 45° still the angle that throws furthest?',
+    task: 'With air resistance off, set the launch height to at least 10 m (try 20 m). At the same speed (try 15 m/s), launch at 45° and at 35°, and compare the ranges.',
+    options: [
+      { id: 'yes', label: 'Yes: 45° always gives the longest range' },
+      { id: 'lower', label: 'No: a lower angle goes further' },
+      { id: 'higher', label: 'No: a higher angle goes further, because the ball has further to fall' },
+    ],
+    correct: 'lower',
+    explanation:
+      'From the ground, 45° balances time in the air against sideways speed. From a height, the ball stays up for a while even if it is thrown flatter, so it pays to put more of the speed into the sideways part. At 15 m/s from 20 m the best angle is about 31°, and 35° goes about 2 m further than 45°. The higher the launch, or the slower the throw, the lower the best angle; for a very fast throw the height hardly matters and the best angle is close to 45° again.',
+    observed: observedCliffAngle,
+    hint: cliffAngleHint,
+  },
+  {
+    id: 'drag-energy',
+    minLevel: 'advanced',
+    question: 'With air resistance, a ball is thrown from the ground and lands back on the ground. Compared with its launch, it lands…',
+    task: 'On the Earth with air resistance on, launch from height 0 at 20 m/s or more, and compare the energy per kilogram at launch and at landing.',
+    options: [
+      { id: 'same', label: 'At the same speed: energy is always conserved' },
+      { id: 'slower', label: 'More slowly: some of its kinetic energy has gone into the air' },
+      { id: 'faster', label: 'Faster: it speeds up again as it falls' },
+    ],
+    correct: 'slower',
+    explanation:
+      'Without air, the ball lands at its launch height with its launch speed: kinetic and gravitational potential energy trade places, and their sum stays the same. Drag always points against the motion, so it does negative work throughout the flight and the ball lands more slowly, with less energy per kilogram than it started with. The energy is not destroyed: it is transferred to the air as motion and, eventually, heat. Energy is conserved overall, but the ball’s own mechanical energy is not.',
+    observed: observedDragEnergy,
+    hint: dragEnergyHint,
   },
   {
     id: 'drag-angle',

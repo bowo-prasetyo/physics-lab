@@ -12,7 +12,8 @@ import Displacement3DMath from './Displacement3DMath.vue'
 import { PREDICTIONS } from './predictions'
 import { BOUND, PITCH_RANGE, PRESETS, SHIFT_RANGE, YAW_RANGE, useDisplacement3D, type Axis } from './useDisplacement3D'
 import type { View } from '@/components/Scene3D.vue'
-import { vec3, type Vec3 } from '@/physics'
+import { directionAngles, vec3, type Vec3 } from '@/physics'
+import { coordinates, fixed } from '@/i18n/formatters'
 import { useLevel } from '@/composables/useLevel'
 import { snapToRange, useQuerySync } from '@/composables/useQuerySync'
 import type { LocationQuery } from 'vue-router'
@@ -71,6 +72,8 @@ const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, lo
 
 const intermediate = computed(() => atLeast(level.value, 'intermediate'))
 const advanced = computed(() => atLeast(level.value, 'advanced'))
+// The dot product with each axis’s unit vector gives cos θ = Δr·ê/|Δr|.
+const axisAngles = computed(() => directionAngles(displacement.value))
 
 const view = ref<View>('3d')
 const viewKey = ref(0)
@@ -184,6 +187,7 @@ const showFrame = computed(() => intermediate.value && !frameIsStandard.value)
             <div class="highlight"><dt>{{ tx("Displacement Δr") }}</dt><dd class="num">{{ vec(displacement) }}</dd></div>
             <div class="highlight"><dt>{{ tx("Size |Δr|") }}</dt><dd class="num">{{ fmt(size, 3) }} m</dd></div>
             <div><dt>{{ tx("Distance travelled") }}</dt><dd class="num">{{ fmt(distance, 3) }} m</dd></div>
+            <div v-if="advanced && axisAngles"><dt>{{ tx("Angles with the x-, y- and z-axes") }}</dt><dd class="num">{{ coordinates(...axisAngles.map((a) => `${fixed(a, 1)}°`)) }}</dd></div>
           </dl>
 
           <div v-if="intermediate" class="frame">

@@ -92,6 +92,13 @@ const copy: Record<string, readonly [string, string]> = {
   "Make the incline steeper (15° or more) and run again.": ["Buat bidang miring lebih curam (15° atau lebih), lalu jalankan lagi.", "斜面を急にして（15° 以上）、もう一度実行してください。"],
   "Set the push to 0 N, so only gravity, the normal force and friction act.": ["Atur dorongan menjadi 0 N, sehingga hanya gravitasi, gaya normal, dan gesekan yang bekerja.", "押す力を 0 N にして、重力、垂直抗力、摩擦力だけが働くようにしてください。"],
   "Keep the angle and the friction coefficients, and run again with a different mass.": ["Pertahankan sudut dan koefisien gesek, lalu jalankan lagi dengan massa berbeda.", "角度と摩擦係数はそのままにして、質量を変えてもう一度実行してください。"],
+  "Give friction something to do: set the kinetic friction coefficient above 0 and run again.": ["Beri gesekan peran: atur koefisien gesek kinetis di atas 0, lalu jalankan lagi.", "摩擦がはたらくように、動摩擦係数を 0 より大きくしてもう一度実行しましょう。"],
+  "Push harder than the maximum static friction, so the block slides, and compare the net work with the kinetic energy gained.": ["Dorong lebih kuat daripada gesekan statis maksimum agar balok bergeser, lalu bandingkan usaha total dengan energi kinetik yang diperoleh.", "最大静止摩擦力より強く押してブロックをすべらせ、正味の仕事と得た運動エネルギーを比べましょう。"],
+  "Choose the horizontal surface and push hard enough for the block to slide.": ["Pilih permukaan horizontal dan dorong cukup kuat agar balok bergeser.", "水平面を選び、ブロックがすべり出すまで強く押しましょう。"],
+  "The block stayed at rest. Make the slope steeper or the friction smaller, with no push, so it slides down.": ["Balok tetap diam. Buat lereng lebih curam atau gesekan lebih kecil, tanpa dorongan, agar balok meluncur turun.", "ブロックは静止したままでした。押す力なしで、斜面を急にするか摩擦を小さくして、すべり下りるようにしましょう。"],
+  "The block went up the slope. Set the push to 0 N so it slides down.": ["Balok bergerak naik lereng. Atur dorongan menjadi 0 N agar balok meluncur turun.", "ブロックは斜面を上りました。押す力を 0 N にして、すべり下りるようにしましょう。"],
+  "Choose the inclined plane at 10° or steeper, set the push to 0 N and make the block slide down.": ["Pilih bidang miring 10° atau lebih curam, atur dorongan menjadi 0 N, dan buat balok meluncur turun.", "10° 以上の斜面を選び、押す力を 0 N にしてブロックをすべり下ろしましょう。"],
+  "Height change Δh": ["Perubahan ketinggian Δh", "高さの変化 Δh"],
 }
 
 

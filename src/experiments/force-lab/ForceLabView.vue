@@ -232,6 +232,7 @@ const surfaceLabel = (s: ForceLabScenario) => tx(s === 'horizontal' ? 'Horizonta
                 <div><span>{{ tx('Work by the push') }}</span><strong>{{ fmt(work.applied, 1) }} J</strong></div>
                 <div><span>{{ tx('Work by friction') }}</span><strong>{{ fmt(work.friction, 1) }} J</strong></div>
                 <div v-if="scenario === 'incline'"><span>{{ tx('Work by gravity') }}</span><strong>{{ fmt(work.gravity, 1) }} J</strong></div>
+                <div v-if="scenario === 'incline'"><span>{{ tx('Height change Δh') }}</span><strong>{{ fmt(shown.displacement * Math.sin((angleInUse * Math.PI) / 180)) }} m</strong></div>
                 <div><span>{{ tx('Work by the normal force') }}</span><strong>{{ fmt(work.normal, 1) }} J</strong></div>
                 <div><span>{{ tx('Net work') }}</span><strong>{{ fmt(work.net, 1) }} J</strong></div>
                 <div><span>{{ tx('Kinetic energy gained, ½mv²') }}</span><strong>{{ fmt(work.finalKineticEnergy, 1) }} J</strong></div>

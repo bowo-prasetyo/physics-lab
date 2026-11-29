@@ -163,6 +163,7 @@ function formatClock(seconds: number): string {
             <div><dt>{{ tx('Time') }}</dt><dd class="num">{{ fmt(state.t, 4) }} s</dd></div>
             <div><dt>{{ tx('Complete swings counted') }}</dt><dd class="num">{{ swings }}</dd></div>
             <div class="measured"><dt>{{ tx('Measured period') }}</dt><dd class="num">{{ lastPeriod === null ? tx('swing to measure') : `${fmt(lastPeriod)} s` }}</dd></div>
+            <div class="measured"><dt>{{ tx('Measured frequency f = 1/T') }}</dt><dd class="num">{{ lastPeriod === null ? tx('swing to measure') : `${fmt(1 / lastPeriod)} Hz` }}</dd></div>
             <div v-if="intermediate"><dt>{{ tx('Small-swing formula 2π√(L/g)') }}</dt><dd class="num">{{ fmt(smallAngle) }} s</dd></div>
             <div v-if="advanced"><dt>{{ tx('Exact period for this swing') }}</dt><dd class="num">{{ fmt(exact) }} s</dd></div>
           </dl>

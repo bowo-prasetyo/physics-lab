@@ -18,10 +18,9 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 
 ## Summary
 
-- **Most outcomes are covered.** Where they are only partial, the evidence usually exists on the page (a readout, a table, the maths section) but no prediction asks the learner to commit to it first. Adding a prediction is usually cheaper than adding an experiment.
+- **Every outcome is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it. Where the model still leaves something out, *Gap* says so.
 - **The pilot assesses only Modules 3 and 4.** Modules 1, 2, 5 and 6 have no assessment item. The pilot's Force Lab items on F = ma (3.1, 3.2) are tested by predictions in *Force, mass and acceleration*, not in Force Lab itself.
-- **Outcome 5.6 is planned.** It asks learners to tell a demonstrated clock-rate effect from a broader claim about the nature of gravity, and no prediction tests that.
-- **Every prediction now serves an outcome.** Momentum and collisions, the Geodesic Motion Lab, friction, the equivalence principle and relativistic momentum were covered topics with no outcome; the vision now has outcomes for them (1.6, 3.13–3.15, 4.7, 5.7–5.9), so the list at the end is empty.
+- **Every prediction serves an outcome.** Momentum and collisions, the Geodesic Motion Lab, friction, the equivalence principle and relativistic momentum were covered topics with no outcome; the vision now has outcomes for them (1.6, 3.13–3.15, 4.7, 5.7–5.9), so the list at the end is empty.
 
 ## Map
 
@@ -33,7 +32,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 1.2 | Distinguish distance travelled (path length) from displacement (change in position). | `/space/displacement-3d#round-trip` `/space/displacement-3d#triangle` `/space/space-vs-time#reverse` | — | covered | — |
 | 1.3 | Represent position and displacement using components in one, two, or three dimensions. | `/space/displacement-3d#diagonal` `/space/displacement-3d#rotation` | — | covered | Components are read in 3D; no prediction is set in 1D or 2D components on their own. |
 | 1.4 | Explain how a change of coordinate origin or orientation changes coordinate descriptions without changing the underlying geometric displacement. | `/space/displacement-3d#shift` `/space/displacement-3d#rotation` | — | covered | — |
-| 1.5 | Use diagrams, vectors, and the Pythagorean relationship or dot product, at an appropriate level, to reason about spatial measurements. | `/space/displacement-3d#diagonal` | — | partial | The Pythagorean length is tested; the dot product appears only in the Advanced maths, with no prediction. |
+| 1.5 | Use diagrams, vectors, and the Pythagorean relationship or dot product, at an appropriate level, to reason about spatial measurements. | `/space/displacement-3d#diagonal` `/space/displacement-3d#angle-z` | — | covered | — |
 | 1.6 | Read velocity as the slope of a position–time graph. | `/space/space-vs-time#double` | — | covered | — |
 
 ### Module 2 — Understanding time
@@ -41,9 +40,9 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | # | Outcome | Experiment predictions | Pilot items | Status | Gap |
 |---|---|---|---|---|---|
 | 2.1 | Explain how a clock measures time through a repeatable physical process. | `/time/pendulum#time-itself` | — | covered | — |
-| 2.2 | Define and measure the period and frequency of periodic motion, and relate them mathematically. | `/time/pendulum#length` | — | partial | Period is measured and predicted; frequency and f = 1/T are not the subject of any prediction. |
+| 2.2 | Define and measure the period and frequency of periodic motion, and relate them mathematically. | `/time/pendulum#length` `/time/pendulum#frequency` | — | covered | — |
 | 2.3 | Describe how a pendulum's period depends on its length and release amplitude within the model's stated assumptions. | `/time/pendulum#length` `/time/pendulum#mass` `/time/pendulum#amplitude` | — | covered | — |
-| 2.4 | Compare idealised and more realistic pendulum behaviour, identifying when the small-angle approximation is appropriate. | `/time/pendulum#amplitude` | — | partial | Small-angle against exact period is tested; other departures from the ideal (damping, a real rod) are outside the model. |
+| 2.4 | Compare idealised and more realistic pendulum behaviour, identifying when the small-angle approximation is appropriate. | `/time/pendulum#amplitude` `/time/pendulum#small-angle-limit` | — | covered | Damping and a rod with mass are outside the model; the explanation says so. |
 | 2.5 | Explain why a clock calibrated in one environment may not keep the same rate in another, and recognise that clock behaviour must be understood through the physical processes involved. | `/time/pendulum#moon` `/time/pendulum#time-itself` | — | covered | — |
 
 ### Module 3 — Understanding motion
@@ -54,14 +53,14 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 3.2 | Explain how acceleration changes when net force or mass changes while the other quantity is held fixed. | `/mechanics/newtonian#mass` `/mechanics/newtonian#force` | `pilot:force-pre-2` `pilot:force-post-2` `pilot:force-transfer` | covered | The pilot assesses this with Force Lab, but the predictions that test it are in Force, mass and acceleration. |
 | 3.3 | Draw and interpret free-body diagrams for objects subject to multiple forces. | `/mechanics/force-lab#held` `/mechanics/force-lab#incline-normal` | `pilot:force-pre-1` `pilot:force-post-1` | covered | — |
 | 3.4 | Resolve projectile motion into horizontal and vertical components and explain the independence of those components in the ideal no-drag model. | `/mechanics/projectile#drop` | — | covered | — |
-| 3.5 | Explain how launch speed, launch angle, launch height, and gravitational acceleration affect a projectile's trajectory. | `/mechanics/projectile#best-angle` `/mechanics/projectile#moon` | — | partial | Angle and gravitational acceleration are tested; launch speed and launch height have no prediction. |
+| 3.5 | Explain how launch speed, launch angle, launch height, and gravitational acceleration affect a projectile's trajectory. | `/mechanics/projectile#best-angle` `/mechanics/projectile#moon` `/mechanics/projectile#double-speed` `/mechanics/projectile#cliff` | — | covered | — |
 | 3.6 | Compare descriptions of the same motion from different Galilean reference frames. | `/mechanics/projectile#train` `/space/space-vs-time#moving-observer` | — | covered | — |
-| 3.7 | Distinguish ideal projectile motion from motion with air resistance, and interpret the associated changes in energy and trajectory. | `/mechanics/projectile#drag-angle` | — | partial | The change in trajectory is tested; the energy lost to drag is shown but not predicted. |
+| 3.7 | Distinguish ideal projectile motion from motion with air resistance, and interpret the associated changes in energy and trajectory. | `/mechanics/projectile#drag-angle` `/mechanics/projectile#drag-energy` | — | covered | — |
 | 3.8 | Explain why motion in a circle at constant speed needs a net force towards the centre, F = mv²/r, and identify gravity as that force for an orbit. | `/mechanics/circular-orbits#direction` | — | covered | — |
 | 3.9 | Use the circular-orbit speed and T² ∝ r³ to compare orbits, and explain how the launch speed decides between circular, elliptical and escape paths. | `/mechanics/circular-orbits#kepler` `/mechanics/circular-orbits#faster` `/mechanics/circular-orbits#escape` | — | covered | — |
 | 3.10 | Calculate work from a constant force and displacement, including negative work by friction. | `/mechanics/force-lab#friction-work` | — | covered | — |
-| 3.11 | Apply the work–energy theorem to determine changes in kinetic energy, and distinguish energy transfer from energy conservation. | `/mechanics/force-lab#friction-work` `/mechanics/circular-orbits#energy` | — | partial | Net work equals ΔK is shown in every Force Lab trial, but no prediction asks for ΔK from the net work. |
-| 3.12 | Calculate kinetic and gravitational potential energy in near-surface and Newtonian orbital settings, stating the chosen zero of potential energy. | `/mechanics/circular-orbits#energy` | — | partial | Orbital kinetic and potential energy are tested; near-surface potential energy mgh has no prediction. |
+| 3.11 | Apply the work–energy theorem to determine changes in kinetic energy, and distinguish energy transfer from energy conservation. | `/mechanics/force-lab#friction-work` `/mechanics/circular-orbits#energy` `/mechanics/force-lab#net-work` | — | covered | — |
+| 3.12 | Calculate kinetic and gravitational potential energy in near-surface and Newtonian orbital settings, stating the chosen zero of potential energy. | `/mechanics/circular-orbits#energy` `/mechanics/force-lab#height-drop` | — | covered | — |
 | 3.13 | Use Δx = ½at² to predict how far an object starting from rest moves under a constant net force. | `/mechanics/newtonian#time-squared` | — | covered | — |
 | 3.14 | Distinguish static friction, which adjusts up to μsN, from kinetic friction μkN, and explain why the angle at which a block starts to slide on an incline does not depend on its mass. | `/mechanics/force-lab#breakaway` `/mechanics/force-lab#mass-independence` | — | covered | — |
 | 3.15 | Use momentum conservation in one-dimensional collisions, and distinguish elastic from inelastic collisions by what happens to kinetic energy. | `/mechanics/momentum-collisions#swap` `/mechanics/momentum-collisions#stick` `/mechanics/momentum-collisions#conserved` `/mechanics/momentum-collisions#heavy-light` | — | covered | — |
@@ -76,7 +75,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 4.4 | Interpret events, worldlines, and simultaneity lines on a spacetime diagram. | `/relativity/moving-clocks#dilation` `/relativity/moving-clocks#reciprocal` | — | covered | — |
 | 4.5 | Use the invariant spacetime interval to distinguish observer-dependent coordinate descriptions from invariant relationships. | `/relativity/moving-clocks#invariant` | — | covered | — |
 | 4.6 | Compare Galilean, Lorentzian space-and-time, and spacetime descriptions, and identify which predictions agree with experiment. | `/relativity/two-perspectives#equivalence` `/relativity/two-perspectives#everyday` | — | covered | — |
-| 4.7 | Explain why relativistic momentum, p = γmv, grows faster than speed and without limit as the speed approaches c. | `/relativity/two-perspectives#momentum` | — | partial | The prediction tests that momentum more than doubles when the speed doubles; growth without limit near c is stated in the explanation, not predicted. |
+| 4.7 | Explain why relativistic momentum, p = γmv, grows faster than speed and without limit as the speed approaches c. | `/relativity/two-perspectives#momentum` `/relativity/two-perspectives#momentum-near-c` | — | covered | — |
 
 ### Module 5 — General relativity
 
@@ -84,10 +83,10 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 |---|---|---|---|---|---|
 | 5.1 | Explain, within the stated static and spherically symmetric setting, how gravitational potential affects the rate of clocks at different heights. | `/gravity/clock-rates#mountain` | — | covered | — |
 | 5.2 | Compare gravitational and kinematic contributions to clock-rate differences in a practical system such as GPS. | `/gravity/clock-rates#gps` `/gravity/clock-rates#uncorrected` | — | covered | — |
-| 5.3 | Interpret the Schwarzschild exterior solution and identify the assumptions under which it applies. | `/gravity/clock-rates#horizon` | — | partial | Learners use the Schwarzschild exterior, and its assumptions are stated under Meaning, but no prediction asks when it applies. |
+| 5.3 | Interpret the Schwarzschild exterior solution and identify the assumptions under which it applies. | `/gravity/clock-rates#horizon` `/gravity/clock-rates#compact` | — | covered | Rotation, flattening and the inside of a body are outside the model; the prediction tests that outside a spherical mass only its mass and the distance from its centre matter. |
 | 5.4 | Distinguish coordinate radial separation from proper ruler distance in curved spatial geometry. | `/gravity/clock-rates#ruler` | — | covered | — |
 | 5.5 | Explain what a gravitational time-dilation model predicts near a Schwarzschild horizon, while recognising the limits of the chosen coordinates and idealisations. | `/gravity/clock-rates#horizon` `/gravity/clock-rates#agree` | — | covered | — |
-| 5.6 | Identify the difference between a demonstrated clock-rate effect and a broader claim about the nature of gravity or spacetime. | — | — | planned | Meaning sections separate the measured effect from interpretation, but no prediction or pilot item tests it. |
+| 5.6 | Identify the difference between a demonstrated clock-rate effect and a broader claim about the nature of gravity or spacetime. | `/gravity/clock-rates#established` | — | covered | — |
 | 5.7 | Describe free fall in Schwarzschild spacetime as motion along a timelike geodesic, and compare its orbits with Newtonian ones. | `/gravity/geodesic-motion#perturbed` `/gravity/geodesic-motion#circular` | — | covered | — |
 | 5.8 | Explain periapsis precession and how it falls off with distance, recovering the Newtonian limit far from the mass. | `/gravity/geodesic-motion#distance` `/gravity/geodesic-motion#mercury` | — | covered | — |
 | 5.9 | State the equivalence principle: an accelerometer in free fall reads zero, while one held at rest in a gravitational field does not. | `/gravity/geodesic-motion#accelerometer` | — | covered | Tidal effects, which limit the principle to a small region, are outside the model. |
@@ -97,9 +96,9 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | # | Outcome | Experiment predictions | Pilot items | Status | Gap |
 |---|---|---|---|---|---|
 | 6.1 | Explain the cosmological scale factor as a description of how distances between comoving locations evolve in a homogeneous expanding-universe model. | `/cosmology/evolving-space#centre` `/cosmology/evolving-space#bound` | — | covered | — |
-| 6.2 | Relate the scale factor to redshift and describe the observational meaning of cosmological redshift. | `/cosmology/evolving-space#faster` | — | partial | Redshift appears in readouts; no prediction asks how 1 + z relates to the scale factor. |
+| 6.2 | Relate the scale factor to redshift and describe the observational meaning of cosmological redshift. | `/cosmology/evolving-space#faster` `/cosmology/evolving-space#redshift` | — | covered | — |
 | 6.3 | Interpret the Hubble rate and distinguish expansion of space from ordinary motion through static space. | `/cosmology/evolving-space#centre` `/cosmology/evolving-space#faster` `/cosmology/evolving-space#hubble-diagram` `/cosmology/evolving-space#estimate` | — | covered | — |
-| 6.4 | Compare the qualitative evolution of simple matter-, radiation-, and dark-energy-dominated cosmological models. | `/cosmology/evolving-space#age` | — | partial | The age prediction depends on the contents, but no prediction compares matter-, radiation- and dark-energy-dominated histories. |
+| 6.4 | Compare the qualitative evolution of simple matter-, radiation-, and dark-energy-dominated cosmological models. | `/cosmology/evolving-space#age` `/cosmology/evolving-space#three-histories` | — | covered | — |
 | 6.5 | Explain how the contents of a model universe affect whether expansion accelerates or decelerates. | `/cosmology/evolving-space#acceleration` | — | covered | — |
 | 6.6 | Identify where a classical cosmological model ceases to provide a reliable description, and avoid treating a mathematical boundary as a complete physical account of the earliest universe. | `/cosmology/evolving-space#breakdown` | — | covered | — |
 ## Predictions not tied to any outcome

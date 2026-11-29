@@ -119,6 +119,34 @@ export function breakdownHint(record: SpaceRecord): string | null {
   return null
 }
 
+/** Looked at a moment when distances were about half of today’s, where the redshift readout applies. */
+export function observedHalfSize(record: SpaceRecord): boolean {
+  return record.snapshots.some((s) => {
+    const a = expansionOf(s.model).scaleFactorAt(s.t)
+    return a >= 0.45 && a <= 0.55
+  })
+}
+
+export function halfSizeHint(record: SpaceRecord): string | null {
+  if (observedHalfSize(record) || record.snapshots.length === 0) return null
+  return 'Go back to when distances were half of today’s (press “Half today’s size”) and read the redshift.'
+}
+
+/** How far back each model was taken: matter and radiation to their Big Bang, dark energy at least 15 billion years before today. */
+const reachedStart = (record: SpaceRecord, model: ModelId) =>
+  record.snapshots.some((s) => s.model === model && (expansionOf(model).hasBigBang ? s.t <= 0.5 : s.t <= expansionOf(model).tToday - 15))
+
+export function observedThreeHistories(record: SpaceRecord): boolean {
+  return reachedStart(record, 'matter') && reachedStart(record, 'radiation') && reachedStart(record, 'lambda')
+}
+
+export function threeHistoriesHint(record: SpaceRecord): string | null {
+  if (observedThreeHistories(record) || record.snapshots.length === 0) return null
+  if (!reachedStart(record, 'matter')) return 'Choose “Matter only”, run it backwards to its start (or press “Big Bang”) and read the time.'
+  if (!reachedStart(record, 'radiation')) return 'Choose “Radiation only”, run it backwards to its start (or press “Big Bang”) and read the time.'
+  return 'Choose “Dark energy only”, run it backwards as far as it goes, and read the distances compared with today.'
+}
+
 export const PREDICTIONS: readonly Prediction<SpaceRecord>[] = [
   {
     id: 'centre',
@@ -174,6 +202,39 @@ export const PREDICTIONS: readonly Prediction<SpaceRecord>[] = [
       'On average, speed grows in proportion to distance, v ≈ H₀d, the pattern that uniform expansion gives every observer. The points scatter because each galaxy also moves through space, pulled by its neighbours (a few hundred km/s), and because distances are hard to measure (here about 10 %). The trend only stands out with many galaxies: Hubble’s 1929 diagram had 24, and scattered far more. These galaxies are illustrative, generated from the model with realistic scatter, not a real catalogue.',
     observed: (r) => observedHubbleDiagram(merged(r)),
     hint: (r) => hubbleDiagramHint(merged(r)),
+  },
+  {
+    id: 'redshift',
+    minLevel: 'beginner',
+    question: 'Light leaves a galaxy when distances between galaxies were half of what they are today. By the time it reaches us, its wavelength has…',
+    task: 'Go back to when distances were half of today’s (press “Half today’s size”), and read the redshift of light sent then and seen today.',
+    options: [
+      { id: 'doubled', label: 'Doubled: the redshift is z = 1' },
+      { id: 'half', label: 'Grown by half: the redshift is z = 0.5' },
+      { id: 'same', label: 'Not changed: light keeps its wavelength as it crosses empty space' },
+    ],
+    correct: 'doubled',
+    explanation:
+      'As the light travels, the space it crosses expands, and its wavelength stretches with it, by the same factor as every distance between galaxies. Distances have doubled since it set out, so the wavelength has doubled too. Astronomers write this as 1 + z = λ_seen / λ_sent = a_today / a_then = 2, so z = 1. Measuring a galaxy’s redshift therefore tells us how much the universe has expanded since its light left, even though it does not by itself say when that was.',
+    observed: (r) => observedHalfSize(merged(r)),
+    hint: (r) => halfSizeHint(merged(r)),
+  },
+  {
+    id: 'three-histories',
+    minLevel: 'intermediate',
+    question: 'Three model universes expand at the same rate today: one holds only matter, one only radiation, one only dark energy. Run each one backwards. Which has the longest past?',
+    task: 'Choose each of “Matter only”, “Radiation only” and “Dark energy only” in turn, run it backwards as far as it goes (or press “Big Bang”), and read the time.',
+    options: [
+      { id: 'lambda', label: 'Dark energy only: it has no Big Bang at all' },
+      { id: 'matter', label: 'Matter only' },
+      { id: 'radiation', label: 'Radiation only' },
+      { id: 'same', label: 'All the same: they share today’s expansion rate' },
+    ],
+    correct: 'lambda',
+    explanation:
+      'Going back in time, matter and radiation become denser, and their gravity was slowing the expansion, so in the past it was faster than today and the Big Bang is closer than 1/H₀ (14.5 billion years): 2/3 of that, 9.6 billion years, with matter only, and 1/2, 7.2 billion years, with radiation only, which thins out faster and decelerates more strongly. Dark energy does not thin out as space grows, so it gives a steady rate: distances shrink by the same factor in every 14.5 billion years into the past and never reach zero. That model has no beginning. Our universe mixes all three, and its history follows whichever one dominated at the time.',
+    observed: (r) => observedThreeHistories(merged(r)),
+    hint: (r) => threeHistoriesHint(merged(r)),
   },
   {
     id: 'faster',
