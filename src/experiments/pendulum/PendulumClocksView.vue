@@ -360,13 +360,17 @@ select {
   display: flex;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
 }
 
 .readouts dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--text-muted);
 }
 
 .readouts dd {
+  flex-shrink: 0;
   margin: 0;
   font-weight: 600;
   white-space: nowrap;
