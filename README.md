@@ -20,7 +20,7 @@ Every experiment works at three mathematical levels (Beginner, Intermediate and 
 ## Experiments
 
 <!-- catalogue:start (generated from src/modules.ts by `npm run docs:catalogue`; do not edit by hand) -->
-Fourteen experiments across six modules. Modules 1–3 build the everyday picture of space, time and motion; Modules 4–6 follow the same questions into relativity, curved spacetime and cosmology.
+Fifteen experiments across six modules. Modules 1–3 build the everyday picture of space, time and motion; Modules 4–6 follow the same questions into relativity, curved spacetime and cosmology.
 
 **Module 1 · Understanding space.** Where things are: positions, distances and displacements, and which of them depend on the coordinates you choose.
 
@@ -30,6 +30,7 @@ Fourteen experiments across six modules. Modules 1–3 build the everyday pictur
 **Module 2 · Understanding time.** How time is measured: every clock is a physical process that repeats, and it keeps time only as well as its physics allows.
 
 - [Pendulum clocks](https://bowo-prasetyo.github.io/physics-lab/#/time/pendulum): Measure a pendulum’s period, take a pendulum clock to the Moon, and ask what a clock really measures.
+- [Comparing clocks](https://bowo-prasetyo.github.io/physics-lab/#/time/comparing-clocks): Time a pendulum by hand, then leave a pendulum clock, a quartz watch and an atomic clock in a warm or a cold room. Which can you trust?
 
 **Module 3 · Understanding motion.** How motion through space changes over time, and why: forces, momentum and reference frames. This Newtonian picture is the one relativity later revises.
 

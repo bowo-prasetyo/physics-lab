@@ -27,7 +27,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
   id: {
     modules: {
       1: { title: 'Memahami ruang', role: 'Di mana benda berada: posisi, jarak, dan perpindahan, serta mana yang bergantung pada pilihan koordinat Anda.', plannedTopics: ['Geometri koordinat 2D dan transformasi secara lebih mendalam', 'Pengukuran dan geometri ruang di luar contoh vektor saat ini'] },
-      2: { title: 'Memahami waktu', role: 'Cara waktu diukur: setiap jam adalah proses fisika yang berulang, dan ketepatannya bergantung pada fisika di baliknya.', plannedTopics: ['Mekanisme jam fisik lainnya dan perbandingannya', 'Pembahasan lebih luas tentang pengukuran waktu dan ketidakpastian'] },
+      2: { title: 'Memahami waktu', role: 'Cara waktu diukur: setiap jam adalah proses fisika yang berulang, dan ketepatannya bergantung pada fisika di baliknya.', plannedTopics: ['Pengukuran waktu presisi secara lebih mendalam: jam atom dan jam optik, penuaan, dan penyebab pergeseran lainnya'] },
       3: { title: 'Memahami gerak', role: 'Bagaimana gerak dalam ruang berubah terhadap waktu, dan mengapa: gaya, momentum, dan kerangka acuan. Gambaran Newton inilah yang kelak direvisi oleh relativitas.', plannedTopics: [] },
       4: { title: 'Relativitas khusus', role: 'Mendekati kecepatan cahaya, pengukuran waktu dan panjang bergantung pada pengamat, dan ruang serta waktu menyatu menjadi ruang-waktu.', plannedTopics: ['Hubungan yang lebih jelas antara pengukuran kerangka inersial dan bukti eksperimen'] },
       5: { title: 'Relativitas umum', role: 'Gravitasi sebagai geometri ruang-waktu: jam pada ketinggian berbeda berjalan dengan laju berbeda, dan jatuh bebas mengikuti lintasan yang paling lurus.', plannedTopics: ['Persamaan medan Einstein dan peran energi-momentum', 'Di luar kondisi Schwarzschild yang statis dan simetris bola'] },
@@ -37,6 +37,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
       '/space/space-vs-time': { title: 'Ruang versus waktu', summary: 'Gerakkan benda di sepanjang lintasan, lalu hentikan. Apakah waktu juga berhenti?' },
       '/space/displacement-3d': { title: 'Perpindahan dalam 3D', summary: 'Gerakkan benda dalam ruang 3D, ukur perpindahannya, dan amati dampak perubahan koordinat.' },
       '/time/pendulum': { title: 'Jam pendulum', summary: 'Ukur periode pendulum, bawa jam pendulum ke Bulan, dan tanyakan apa yang sebenarnya diukur oleh jam.' },
+      '/time/comparing-clocks': { title: 'Membandingkan jam', summary: 'Ukur waktu ayunan pendulum dengan tangan, lalu tinggalkan jam pendulum, jam kuarsa, dan jam atom di ruangan hangat atau dingin. Mana yang dapat Anda percayai?' },
       '/mechanics/newtonian': { title: 'Gaya, massa, dan percepatan', summary: 'Ubah gaya resultan dan massa kereta untuk menyelidiki hukum kedua Newton.' },
       '/mechanics/force-lab': { title: 'Laboratorium Gaya: diagram benda bebas dan beberapa gaya', summary: 'Susun diagram benda bebas, uraikan gaya pada bidang datar atau miring, dan uji bagaimana gaya resultan menentukan percepatan.' },
       '/mechanics/momentum-collisions': { title: 'Momentum dan tumbukan', summary: 'Prediksikan gerak dua kereta setelah bertumbukan; bandingkan tumbukan lenting dan tidak lenting, kekekalan momentum, serta perubahan energi kinetik.' },
@@ -53,7 +54,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
   ja: {
     modules: {
       1: { title: '空間を理解する', role: '物はどこにあるか：位置、距離、変位、そしてそのうちどれが座標の選び方に左右されるか。', plannedTopics: ['2次元座標幾何と変換のより詳しい学習', '現在のベクトル例を超えた空間測定と幾何'] },
-      2: { title: '時間を理解する', role: '時間はどう測るのか：どの時計も繰り返す物理過程であり、その精度は背後にある物理で決まります。', plannedTopics: ['他の物理時計の仕組みと比較', '時間測定と不確かさのより広い考察'] },
+      2: { title: '時間を理解する', role: '時間はどう測るのか：どの時計も繰り返す物理過程であり、その精度は背後にある物理で決まります。', plannedTopics: ['精密な時間計測をより深く：原子時計と光時計、経年変化、その他のずれの原因'] },
       3: { title: '運動を理解する', role: '空間内の運動が時間とともにどう変わり、それはなぜか：力、運動量、基準系。このニュートン的な描像を、のちに相対性理論が修正します。', plannedTopics: [] },
       4: { title: '特殊相対性理論', role: '光速に近づくと、時間と長さの測定は観測者によって変わり、空間と時間は時空へと結び付きます。', plannedTopics: ['慣性系での測定と実験的証拠の明確な関連付け'] },
       5: { title: '一般相対性理論', role: '時空の幾何としての重力：高さの異なる時計は異なる速さで進み、自由落下は最もまっすぐな経路をたどります。', plannedTopics: ['アインシュタイン方程式とエネルギー運動量の役割', '静的・球対称なシュワルツシルト時空を超えて'] },
@@ -63,6 +64,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
       '/space/space-vs-time': { title: '空間と時間', summary: '物体を軌道上で動かしてから停止させます。時間も止まるでしょうか？' },
       '/space/displacement-3d': { title: '3次元の変位', summary: '3次元空間で物体を動かし、変位を測定して、座標の変更が何をもたらすかを調べます。' },
       '/time/pendulum': { title: '振り子時計', summary: '振り子の周期を測り、時計を月へ持っていき、時計が本当に測っているものを考えます。' },
+      '/time/comparing-clocks': { title: '時計を比べる', summary: '振り子の時間を手で測り、振り子時計・クオーツ時計・原子時計を暖かい部屋や寒い部屋に置いてみましょう。どれを信頼できるでしょうか。' },
       '/mechanics/newtonian': { title: '力・質量・加速度', summary: '合力と台車の質量を変えて、ニュートンの運動方程式を調べます。' },
       '/mechanics/force-lab': { title: '力の実験室：自由物体図と複数の力', summary: '自由物体図を作成し、水平面や斜面に働く力を分解して、合力が加速度をどう決めるかを調べます。' },
       '/mechanics/momentum-collisions': { title: '運動量と衝突', summary: '衝突後の2台の台車の運動を予測し、弾性衝突と非弾性衝突、運動量保存、運動エネルギーの変化を比較します。' },

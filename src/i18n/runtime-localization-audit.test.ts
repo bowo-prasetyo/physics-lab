@@ -29,6 +29,8 @@ const ROUTES = [
   { path: '/cosmology/evolving-space', name: 'evolving-space' },
   { path: '/mechanics/projectile', name: 'projectile' },
   { path: '/time/pendulum', name: 'pendulum' },
+  { path: '/time/comparing-clocks', name: 'comparing-clocks' },
+  { path: '/time/comparing-clocks?level=advanced&temp=5&days=365&n=10&raised=1', name: 'comparing-clocks-advanced' },
   { path: '/space/displacement-3d', name: 'displacement-3d' },
   // Force Lab is audited at each instructional depth in every supported locale.
   { path: '/mechanics/force-lab?level=beginner', name: 'force-lab-beginner' },

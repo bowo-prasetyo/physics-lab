@@ -3,6 +3,7 @@ import { localizePredictions } from './experiment-content'
 import { PREDICTIONS as space } from '@/experiments/space-vs-time/predictions'
 import { PREDICTIONS as displacement } from '@/experiments/displacement3d/predictions'
 import { PREDICTIONS as pendulum } from '@/experiments/pendulum/predictions'
+import { PREDICTIONS as comparingClocks } from '@/experiments/comparing-clocks/predictions'
 import { PREDICTIONS as newtonian } from '@/experiments/newtonian/predictions'
 import { PREDICTIONS as projectile } from '@/experiments/projectile/predictions'
 import { PREDICTIONS as circularOrbits } from '@/experiments/circular-orbits/predictions'
@@ -61,6 +62,7 @@ describe('experiment content localization', () => {
     checkTranslations('space-vs-time', space)
     checkTranslations('displacement3d', displacement)
     checkTranslations('pendulum', pendulum)
+    checkTranslations('comparing-clocks', comparingClocks)
     checkTranslations('newtonian', newtonian)
     checkTranslations('projectile', projectile)
     checkTranslations('circular-orbits', circularOrbits)

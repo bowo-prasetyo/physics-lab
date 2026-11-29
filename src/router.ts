@@ -22,6 +22,11 @@ export const router = createRouter({
       component: () => import('@/assessment/AssessmentPilotView.vue'),
     },
     {
+      path: '/time/comparing-clocks',
+      name: 'comparing-clocks',
+      component: () => import('@/experiments/comparing-clocks/ComparingClocksView.vue'),
+    },
+    {
       path: '/mechanics/newtonian',
       name: 'newtonian',
       component: () => import('@/experiments/newtonian/NewtonianView.vue'),

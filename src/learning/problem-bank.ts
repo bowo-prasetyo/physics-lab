@@ -50,6 +50,9 @@ export const PROBLEM_SOURCES: readonly ProblemSource[] = [
   { id: 'pendulum-period', experiment: '/time/pendulum', minLevel: 'beginner', answer: 2 * Math.PI * Math.sqrt(1 / 9.81) },
   { id: 'pendulum-moon', experiment: '/time/pendulum', minLevel: 'intermediate', answer: 2 * Math.sqrt(9.81 / 1.62) },
   { id: 'pendulum-amplitude', experiment: '/time/pendulum', minLevel: 'advanced', answer: (100 * (Math.PI / 6) ** 2) / 16 },
+  { id: 'hand-timed-period', experiment: '/time/comparing-clocks', minLevel: 'beginner', answer: 40.6 / 20 },
+  { id: 'timing-uncertainty', experiment: '/time/comparing-clocks', minLevel: 'intermediate', answer: 0.1 / 25 },
+  { id: 'warm-pendulum-clock', experiment: '/time/comparing-clocks', minLevel: 'advanced', answer: 86400 * (1 - 1 / Math.sqrt(1 + 1.2e-5 * 10)) },
   { id: 'net-force', experiment: '/mechanics/newtonian', minLevel: 'beginner', answer: 10 / 2.5 },
   { id: 'kinetic-friction-level', experiment: '/mechanics/force-lab', minLevel: 'beginner', answer: (30 - 0.2 * 10 * 9.8) / 10 },
   { id: 'incline-slide', experiment: '/mechanics/force-lab', minLevel: 'intermediate', answer: 9.8 * (Math.sin(Math.PI / 6) - 0.2 * Math.cos(Math.PI / 6)) },
@@ -165,6 +168,51 @@ export const PROBLEM_COPY: Record<Locale, Readonly<Record<string, ProblemCopy>>>
         "Δx′ = Δx cos θ + Δy sin θ = 3.0 × 0.866 + 4.0 × 0.500 ≈ 4.60 m.",
         "Similarly Δy′ = −Δx sin θ + Δy cos θ = −1.50 + 3.46 ≈ 1.96 m.",
         "Check: √(4.60² + 1.96²) ≈ 5.0 m = √(3.0² + 4.0²). The magnitude is the same in both sets of axes."
+      ]
+    },
+    "hand-timed-period": {
+      "title": "A period from a hand timing",
+      "scenario": "You time 20 complete swings of a pendulum with a stopwatch and read 40.6 s. What is the period?",
+      "given": "20 swings in 40.6 s",
+      "target": "Period",
+      "unit": "s",
+      "formula": "T = t_total / N",
+      "hint": "One swing takes the total time shared equally among the swings.",
+      "steps": [
+        "The period is the time for one swing: T = t_total / N.",
+        "Substitute: T = 40.6 s / 20.",
+        "Evaluate: T = 2.03 s.",
+        "Timing 20 swings shares the hand-timing error of about 0.1 s among them, so this period is good to about 0.005 s."
+      ]
+    },
+    "timing-uncertainty": {
+      "title": "How precise is a timed period?",
+      "scenario": "Each hand-timed start and stop has a random error of about 0.1 s. You time 25 swings at once and divide by 25. What is the uncertainty in the period?",
+      "given": "σ = 0.1 s; N = 25",
+      "target": "Uncertainty in the period",
+      "unit": "s",
+      "formula": "ΔT ≈ σ / N",
+      "hint": "The error is in the total time; dividing the total by N divides its error by N too.",
+      "steps": [
+        "The error σ is in the total time measured.",
+        "The period is the total divided by N, so its uncertainty is ΔT ≈ σ / N.",
+        "Substitute: ΔT ≈ 0.1 s / 25.",
+        "Evaluate: ΔT ≈ 0.004 s, much better than timing a single swing."
+      ]
+    },
+    "warm-pendulum-clock": {
+      "title": "A pendulum clock in a warm room",
+      "scenario": "A pendulum clock with a steel rod keeps perfect time at 20 °C. Steel expands by 1.2 × 10⁻⁵ of its length per °C. How many seconds a day does the clock lose at 30 °C?",
+      "given": "α = 1.2 × 10⁻⁵ per °C; ΔT = 10 °C; one day = 86 400 s",
+      "target": "Time lost per day",
+      "unit": "s",
+      "formula": "rate = 1/√(1 + αΔT); lost per day = 86 400 s × (1 − rate)",
+      "hint": "The period grows as the square root of the length, so the clock runs slow by the factor 1/√(1 + αΔT).",
+      "steps": [
+        "The rod grows by αΔT = 1.2 × 10⁻⁴, so the length becomes L(1 + 1.2 × 10⁻⁴).",
+        "The period grows as √L, so the clock’s rate becomes 1/√(1 + 1.2 × 10⁻⁴) ≈ 1 − 6.0 × 10⁻⁵.",
+        "Lost per day: 86 400 s × 6.0 × 10⁻⁵ ≈ 5.2 s.",
+        "Half of the 10.4 s you would get from the length change alone, because of the square root."
       ]
     },
     "pendulum-period": {
@@ -607,6 +655,51 @@ export const PROBLEM_COPY: Record<Locale, Readonly<Record<string, ProblemCopy>>>
         "Periksa: √(4,60² + 1,96²) ≈ 5,0 m = √(3,0² + 4,0²). Besarnya sama pada kedua sistem sumbu."
       ]
     },
+    "hand-timed-period": {
+      "title": "Periode dari pengukuran dengan tangan",
+      "scenario": "Anda mengukur waktu 20 ayunan penuh pendulum dengan stopwatch dan membaca 40,6 s. Berapa periodenya?",
+      "given": "20 ayunan dalam 40,6 s",
+      "target": "Periode",
+      "unit": "s",
+      "formula": "T = t_total / N",
+      "hint": "Satu ayunan memerlukan waktu total yang dibagi rata ke semua ayunan.",
+      "steps": [
+        "Periode adalah waktu untuk satu ayunan: T = t_total / N.",
+        "Substitusi: T = 40,6 s / 20.",
+        "Hitung: T = 2,03 s.",
+        "Mengukur 20 ayunan membagi galat pengukuran tangan sekitar 0,1 s ke semua ayunan, sehingga periode ini teliti hingga sekitar 0,005 s."
+      ]
+    },
+    "timing-uncertainty": {
+      "title": "Seberapa teliti periode yang diukur?",
+      "scenario": "Setiap mulai dan berhenti yang diukur dengan tangan memiliki galat acak sekitar 0,1 s. Anda mengukur 25 ayunan sekaligus lalu membaginya dengan 25. Berapa ketidakpastian periodenya?",
+      "given": "σ = 0,1 s; N = 25",
+      "target": "Ketidakpastian periode",
+      "unit": "s",
+      "formula": "ΔT ≈ σ / N",
+      "hint": "Galatnya ada pada waktu total; membagi total dengan N juga membagi galatnya dengan N.",
+      "steps": [
+        "Galat σ ada pada waktu total yang diukur.",
+        "Periode adalah total dibagi N, sehingga ketidakpastiannya ΔT ≈ σ / N.",
+        "Substitusi: ΔT ≈ 0,1 s / 25.",
+        "Hitung: ΔT ≈ 0,004 s, jauh lebih baik daripada mengukur satu ayunan."
+      ]
+    },
+    "warm-pendulum-clock": {
+      "title": "Jam pendulum di ruangan hangat",
+      "scenario": "Jam pendulum dengan batang baja tepat waktu pada 20 °C. Baja memuai 1,2 × 10⁻⁵ dari panjangnya per °C. Berapa detik sehari jam itu terlambat pada 30 °C?",
+      "given": "α = 1,2 × 10⁻⁵ per °C; ΔT = 10 °C; satu hari = 86 400 s",
+      "target": "Waktu terlambat per hari",
+      "unit": "s",
+      "formula": "laju = 1/√(1 + αΔT); terlambat per hari = 86 400 s × (1 − laju)",
+      "hint": "Periode bertambah sebanding dengan akar kuadrat panjang, sehingga jam melambat dengan faktor 1/√(1 + αΔT).",
+      "steps": [
+        "Batang bertambah sebesar αΔT = 1,2 × 10⁻⁴, sehingga panjangnya menjadi L(1 + 1,2 × 10⁻⁴).",
+        "Periode bertambah sebanding √L, sehingga laju jam menjadi 1/√(1 + 1,2 × 10⁻⁴) ≈ 1 − 6,0 × 10⁻⁵.",
+        "Terlambat per hari: 86 400 s × 6,0 × 10⁻⁵ ≈ 5,2 s.",
+        "Setengah dari 10,4 s yang didapat dari perubahan panjang saja, karena akar kuadrat."
+      ]
+    },
     "pendulum-period": {
       "title": "Perkirakan periode bandul",
       "scenario": "Sebuah bandul sederhana memiliki panjang 1,00 m. Untuk ayunan kecil di Bumi, gunakan g = 9,81 m/s². Perkirakan periodenya.",
@@ -1045,6 +1138,51 @@ export const PROBLEM_COPY: Record<Locale, Readonly<Record<string, ProblemCopy>>>
         "Δx′ = Δx cos θ + Δy sin θ = 3.0 × 0.866 + 4.0 × 0.500 ≈ 4.60 m です。",
         "同様に Δy′ = −Δx sin θ + Δy cos θ = −1.50 + 3.46 ≈ 1.96 m です。",
         "確認: √(4.60² + 1.96²) ≈ 5.0 m = √(3.0² + 4.0²)。大きさはどちらの座標軸でも同じです。"
+      ]
+    },
+    "hand-timed-period": {
+      "title": "手で測った時間から周期を求める",
+      "scenario": "振り子の 20 往復をストップウォッチで測ると 40.6 s でした。周期はいくらでしょうか。",
+      "given": "20 往復で 40.6 s",
+      "target": "周期",
+      "unit": "s",
+      "formula": "T = t_total / N",
+      "hint": "1 往復にかかる時間は、合計の時間を往復の回数で等分したものです。",
+      "steps": [
+        "周期は 1 往復の時間です：T = t_total / N。",
+        "代入すると T = 40.6 s / 20。",
+        "計算すると T = 2.03 s。",
+        "20 往復を測ると、手による約 0.1 s の誤差が 20 往復に分けられるので、この周期は約 0.005 s の精度です。"
+      ]
+    },
+    "timing-uncertainty": {
+      "title": "測った周期はどれくらい精密か",
+      "scenario": "手による始動と停止には、毎回約 0.1 s のランダムな誤差があります。25 往復をまとめて測り、25 で割ります。周期の不確かさはいくらでしょうか。",
+      "given": "σ = 0.1 s、N = 25",
+      "target": "周期の不確かさ",
+      "unit": "s",
+      "formula": "ΔT ≈ σ / N",
+      "hint": "誤差は合計の時間にあります。合計を N で割ると、その誤差も N で割られます。",
+      "steps": [
+        "誤差 σ は測った合計の時間にあります。",
+        "周期は合計を N で割ったものなので、その不確かさは ΔT ≈ σ / N です。",
+        "代入すると ΔT ≈ 0.1 s / 25。",
+        "計算すると ΔT ≈ 0.004 s で、1 往復だけを測るよりずっとよくなります。"
+      ]
+    },
+    "warm-pendulum-clock": {
+      "title": "暖かい部屋の振り子時計",
+      "scenario": "鋼の棒をもつ振り子時計が 20 °C で正確に時を刻んでいます。鋼は 1 °C あたり長さの 1.2 × 10⁻⁵ だけ伸びます。30 °C では 1 日に何秒遅れるでしょうか。",
+      "given": "α = 1.2 × 10⁻⁵ /°C、ΔT = 10 °C、1 日 = 86 400 s",
+      "target": "1 日あたりの遅れ",
+      "unit": "s",
+      "formula": "進み方 = 1/√(1 + αΔT)、1 日の遅れ = 86 400 s × (1 − 進み方)",
+      "hint": "周期は長さの平方根に比例するので、時計は 1/√(1 + αΔT) 倍の速さで進みます。",
+      "steps": [
+        "棒は αΔT = 1.2 × 10⁻⁴ だけ伸び、長さは L(1 + 1.2 × 10⁻⁴) になります。",
+        "周期は √L に比例するので、時計の進み方は 1/√(1 + 1.2 × 10⁻⁴) ≈ 1 − 6.0 × 10⁻⁵ になります。",
+        "1 日の遅れ：86 400 s × 6.0 × 10⁻⁵ ≈ 5.2 s。",
+        "平方根のため、長さの変化だけから考えた 10.4 s の半分になります。"
       ]
     },
     "pendulum-period": {

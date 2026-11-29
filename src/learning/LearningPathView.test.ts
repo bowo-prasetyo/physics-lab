@@ -123,7 +123,7 @@ describe('learning path: chapter review', () => {
   })
 
   it('is practice, not a test: it promises no score, in every language', async () => {
-    markExplored('/time/pendulum')
+    markExplored('/time/comparing-clocks') // the chapter's last step
     for (const [locale, noScore] of [['en', 'no score is kept'], ['id', 'tidak ada nilai yang dicatat'], ['ja', '得点は記録されず']] as const) {
       setLocale(locale)
       expect(await render('/learning?module=2')).toContain(noScore)

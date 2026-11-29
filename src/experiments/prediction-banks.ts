@@ -9,6 +9,7 @@ import type { Prediction } from '@/experiments/prediction'
 import { PREDICTIONS as spaceVsTime } from '@/experiments/space-vs-time/predictions'
 import { PREDICTIONS as displacement3d } from '@/experiments/displacement3d/predictions'
 import { PREDICTIONS as pendulum } from '@/experiments/pendulum/predictions'
+import { PREDICTIONS as comparingClocks } from '@/experiments/comparing-clocks/predictions'
 import { PREDICTIONS as newtonian } from '@/experiments/newtonian/predictions'
 import { PREDICTIONS as forceLab } from '@/experiments/force-lab/predictions'
 import { PREDICTIONS as momentumCollisions } from '@/experiments/momentum-collisions/predictions'
@@ -28,6 +29,7 @@ export const PREDICTION_BANKS: Readonly<Record<string, PredictionBank>> = {
   '/space/space-vs-time': spaceVsTime,
   '/space/displacement-3d': displacement3d,
   '/time/pendulum': pendulum,
+  '/time/comparing-clocks': comparingClocks,
   '/mechanics/newtonian': newtonian,
   '/mechanics/force-lab': forceLab,
   '/mechanics/momentum-collisions': momentumCollisions,

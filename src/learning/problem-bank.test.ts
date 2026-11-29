@@ -7,6 +7,7 @@ import {
   applyWorkEnergyTheorem, calculateForceLab, calculateLengthContraction, calculateMomentumCollision, exactPeriod, exactRange, gamma,
   gpsBreakdown, intervalSquared, KM_S_MPC_PER_GYR, lorentzBoost, schwarzschildRadius, smallAnglePeriod,
   SOLAR_MASS, vec3, vectorInFrame, weakFieldShift, BODIES, SECONDS_PER_DAY, centripetalAcceleration, circularSpeed, EARTH_GM, EARTH_RADIUS, launchOrbit, workByConstantForce,
+  clockError, pendulumRateError, periodFromTiming, periodUncertainty,
 } from '@/physics'
 import { BOUNDARY_EPSILON, PROBLEM_COPY, PROBLEM_SOURCES, RELATIVE_TOLERANCE, isNumericallyCorrect, isWithinTolerance, problemsFor } from './problem-bank'
 import { getLearningPath } from './learning-content'
@@ -121,6 +122,12 @@ describe('answers agree with the physics engine', () => {
     // The first-order correction is the problem's model; the exact period stays within the learner's tolerance.
     const exactPercent = 100 * (exactPeriod(1, 9.81, Math.PI / 6) / smallAnglePeriod(1, 9.81) - 1)
     agrees('pendulum-amplitude', exactPercent, RELATIVE_TOLERANCE)
+  })
+
+  it('Module 2: comparing clocks', () => {
+    agrees('hand-timed-period', periodFromTiming(40.6, 20))
+    agrees('timing-uncertainty', periodUncertainty(0.1, 25))
+    agrees('warm-pendulum-clock', -clockError(pendulumRateError(30), SECONDS_PER_DAY))
   })
 
   it('Module 3: forces, collisions and projectiles', () => {

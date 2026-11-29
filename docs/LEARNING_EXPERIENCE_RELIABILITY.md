@@ -5,7 +5,7 @@ These P0 checks complement scientific validation and localization; they do not r
 ## Automated browser coverage
 
 - The experiment route manifest is checked against the canonical IMPLEMENTED_EXPERIMENTS catalogue. A new experiment cannot silently escape browser coverage.
-- Chromium visits all 14 experiment routes at 390 × 844 mobile and 1365 × 900 desktop viewports.
+- Chromium visits every experiment route (15) at 390 × 844 mobile and 1365 × 900 desktop viewports.
 - Each route must render one primary heading, the four learning sections, a valid document language, no horizontal overflow, no uncaught page errors, and visible controls with accessible names.
 - Each experiment is exercised by activating its primary run/launch/measure action and verifying that learner-visible output changes.
 - Firefox and WebKit run representative 3D, mechanics, relativity, gravity and cosmology routes at the mobile viewport.

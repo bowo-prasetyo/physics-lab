@@ -26,6 +26,8 @@ const EVIDENCE: Readonly<Record<string, Evidence>> = {
   'Periodic motion, period and frequency': [['/time/pendulum', 'length']],
   'Pendulum dynamics and clock calibration': [['/time/pendulum', 'mass'], ['/time/pendulum', 'moon']],
   'Small-angle approximation and exact pendulum period': [['/time/pendulum', 'amplitude']],
+  'Comparing clocks: temperature drift of pendulum and quartz clocks, and the atomic second': [['/time/comparing-clocks', 'warm-room'], ['/time/comparing-clocks', 'pendulum-rate'], ['/time/comparing-clocks', 'quartz-cold']],
+  'Uncertainty of hand-timed measurements': [['/time/comparing-clocks', 'one-or-ten'], ['/time/comparing-clocks', 'average-or-many']],
   // Module 3
   'Newton’s second law: net force, mass and acceleration': [['/mechanics/newtonian', 'mass'], ['/mechanics/newtonian', 'force'], ['/mechanics/newtonian', 'ratio']],
   'Free-body diagrams and multiple forces': [['/mechanics/force-lab', 'held'], ['/mechanics/force-lab', 'incline-normal']],
