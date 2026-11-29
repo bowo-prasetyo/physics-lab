@@ -47,10 +47,11 @@ export const MODULES: readonly ModuleEntry[] = [
     number: 2,
     title: 'Understanding time',
     role: 'How time is measured: every clock is a physical process that repeats, and it keeps time only as well as its physics allows.',
-    coverage: ['Clocks as physical processes', 'Periodic motion, period and frequency', 'Pendulum dynamics and clock calibration', 'Small-angle approximation and exact pendulum period'],
-    plannedTopics: ['Other physical clock mechanisms and their comparison', 'A broader treatment of time measurement and uncertainty'],
+    coverage: ['Clocks as physical processes', 'Periodic motion, period and frequency', 'Pendulum dynamics and clock calibration', 'Small-angle approximation and exact pendulum period', 'Comparing clocks: temperature drift of pendulum and quartz clocks, and the atomic second', 'Uncertainty of hand-timed measurements'],
+    plannedTopics: ['Precision timekeeping in greater depth: atomic and optical clocks, ageing and other causes of drift'],
     experiments: [
       { title: 'Pendulum clocks', summary: 'Measure a pendulum’s period, take a pendulum clock to the Moon, and ask what a clock really measures.', path: '/time/pendulum' },
+      { title: 'Comparing clocks', summary: 'Time a pendulum by hand, then leave a pendulum clock, a quartz watch and an atomic clock in a warm or a cold room. Which can you trust?', path: '/time/comparing-clocks' },
     ],
   },
   {

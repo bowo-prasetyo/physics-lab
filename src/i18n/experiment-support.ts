@@ -152,6 +152,20 @@ const supportCopy: Record<string, LocalizedSupportCopy> = {
       reflect: 'この比較では何を一定に保っていますか。また、GPS の補正が重力だけによるものではないのはなぜでしょうか。'
     }
   },
+  'comparing-clocks': {
+    id: {
+      focus: 'Setiap jam menghitung suatu proses yang berulang, dan ketepatannya hanya sebaik kekebalan proses itu terhadap lingkungannya. Setiap pengukuran waktu memiliki ketidakpastian.',
+      prompt: 'Jika dua jam tidak sesuai, bagaimana Anda memutuskan jam mana yang salah, dan seberapa teliti Anda dapat mengukur waktu dengan tangan?',
+      action: 'Ukur waktu pendulum satu ayunan dan banyak ayunan sekaligus; lalu ubah suhu ruangan dan bandingkan seberapa jauh setiap jam bergeser.',
+      reflect: 'Mengapa detik didefinisikan dengan atom, bukan dengan pendulum atau kristal, dan apa yang membatasi pengukuran dengan tangan?'
+    },
+    ja: {
+      focus: 'どの時計も繰り返す過程を数えており、その過程が周囲の影響を受けにくいほど正確に時を刻みます。どの時間測定にも不確かさがあります。',
+      prompt: '2 つの時計が一致しないとき、どちらが間違っているかをどう判断しますか。また、手でどれだけ精密に時間を測れるでしょうか。',
+      action: '振り子を 1 往復ずつ、また多くの往復をまとめて測り、次に部屋の温度を変えて各時計のずれを比べてください。',
+      reflect: '1 秒が振り子や水晶ではなく原子で定義されているのはなぜでしょうか。また、手による測定を制限しているものは何でしょうか。'
+    }
+  },
   'circular-orbits': {
     id: {
       focus: 'Gerak melingkar memerlukan gaya resultan menuju pusat, m v²/r. Untuk orbit, gravitasilah yang memberikannya.',

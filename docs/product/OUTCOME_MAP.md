@@ -18,7 +18,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 
 ## Summary
 
-- **Every outcome but two is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it. Where the model still leaves something out, *Gap* says so. Outcomes 2.6 and 2.7 are planned: they were ratified ahead of the clock-comparison experiment that will test them.
+- **Every outcome is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it, and 2.6 and 2.7 are tested by *Comparing clocks*. Where a model still leaves something out, *Gap* says so.
 - **The pilot assesses only Modules 3 and 4.** Modules 1, 2, 5 and 6 have no assessment item. The pilot's Force Lab items on F = ma (3.1, 3.2) are tested by predictions in *Force, mass and acceleration*, not in Force Lab itself.
 - **Every prediction serves an outcome.** Momentum and collisions, the Geodesic Motion Lab, friction, the equivalence principle and relativistic momentum were covered topics with no outcome; the vision now has outcomes for them (1.6, 3.13–3.15, 4.7, 5.7–5.9), so the list at the end is empty.
 
@@ -43,9 +43,9 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 2.2 | Define and measure the period and frequency of periodic motion, and relate them mathematically. | `/time/pendulum#length` `/time/pendulum#frequency` | — | covered | — |
 | 2.3 | Describe how a pendulum's period depends on its length and release amplitude within the model's stated assumptions. | `/time/pendulum#length` `/time/pendulum#mass` `/time/pendulum#amplitude` | — | covered | — |
 | 2.4 | Compare idealised and more realistic pendulum behaviour, identifying when the small-angle approximation is appropriate. | `/time/pendulum#amplitude` `/time/pendulum#small-angle-limit` | — | covered | Damping and a rod with mass are outside the model; the explanation says so. |
-| 2.5 | Explain why a clock calibrated in one environment may not keep the same rate in another, and recognise that clock behaviour must be understood through the physical processes involved. | `/time/pendulum#moon` `/time/pendulum#time-itself` | — | covered | — |
-| 2.6 | Compare clocks built on different physical processes by how much their rates drift and why, and explain why the second is defined by an atomic transition rather than by a pendulum or a crystal. | — | — | planned | No experiment compares clocks yet; Pendulum clocks compares a pendulum only with an atomic reference. See the [clock-comparison brief](briefs/CLOCK_COMPARISON.md). |
-| 2.7 | Estimate the uncertainty of a time measurement from repeated readings, and explain why timing many periods at once gives a more precise period than timing one. | — | — | planned | Periods are measured by the simulation, without a learner's timing error. See the [clock-comparison brief](briefs/CLOCK_COMPARISON.md). |
+| 2.5 | Explain why a clock calibrated in one environment may not keep the same rate in another, and recognise that clock behaviour must be understood through the physical processes involved. | `/time/pendulum#moon` `/time/pendulum#time-itself` `/time/comparing-clocks#raised` | — | covered | — |
+| 2.6 | Compare clocks built on different physical processes by how much their rates drift and why, and explain why the second is defined by an atomic transition rather than by a pendulum or a crystal. | `/time/comparing-clocks#warm-room` `/time/comparing-clocks#pendulum-rate` `/time/comparing-clocks#quartz-cold` | — | covered | Each clock has one modelled cause of drift; ageing, air pressure and wear are named but not modelled. |
+| 2.7 | Estimate the uncertainty of a time measurement from repeated readings, and explain why timing many periods at once gives a more precise period than timing one. | `/time/comparing-clocks#one-or-ten` `/time/comparing-clocks#average-or-many` | — | covered | — |
 
 ### Module 3 — Understanding motion
 
@@ -83,7 +83,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 
 | # | Outcome | Experiment predictions | Pilot items | Status | Gap |
 |---|---|---|---|---|---|
-| 5.1 | Explain, within the stated static and spherically symmetric setting, how gravitational potential affects the rate of clocks at different heights. | `/gravity/clock-rates#mountain` | — | covered | — |
+| 5.1 | Explain, within the stated static and spherically symmetric setting, how gravitational potential affects the rate of clocks at different heights. | `/gravity/clock-rates#mountain` `/time/comparing-clocks#raised` | — | covered | — |
 | 5.2 | Compare gravitational and kinematic contributions to clock-rate differences in a practical system such as GPS. | `/gravity/clock-rates#gps` `/gravity/clock-rates#uncorrected` | — | covered | — |
 | 5.3 | Interpret the Schwarzschild exterior solution and identify the assumptions under which it applies. | `/gravity/clock-rates#horizon` `/gravity/clock-rates#compact` | — | covered | Rotation, flattening and the inside of a body are outside the model; the prediction tests that outside a spherical mass only its mass and the distance from its centre matter. |
 | 5.4 | Distinguish coordinate radial separation from proper ruler distance in curved spatial geometry. | `/gravity/clock-rates#ruler` | — | covered | — |

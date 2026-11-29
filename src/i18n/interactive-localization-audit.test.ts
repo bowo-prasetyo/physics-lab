@@ -22,6 +22,8 @@ const ROUTES = [
   { path: '/cosmology/evolving-space', name: 'evolving-space' },
   { path: '/mechanics/projectile', name: 'projectile' },
   { path: '/time/pendulum', name: 'pendulum' },
+  { path: '/time/comparing-clocks?level=beginner', name: 'comparing-clocks-beginner' },
+  { path: '/time/comparing-clocks?level=advanced', name: 'comparing-clocks-advanced' },
   { path: '/space/displacement-3d', name: 'displacement-3d' },
   // Each Force Lab difficulty is mounted independently so conditional lessons are checked.
   { path: '/mechanics/momentum-collisions?level=beginner', name: 'momentum-collisions-beginner' },

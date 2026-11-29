@@ -1,6 +1,6 @@
 # Design brief: comparing clocks
 
-**Status: proposal for the product owner's review.** This brief answers the roadmap's decision rules for the first-ranked gap, "Clocks beyond the pendulum, and how well a clock keeps time" (Module 2). It sets what the experiment must do; it is not a commitment to every detail. Building starts only once the product owner accepts it.
+**Status: accepted and built.** This brief answers the roadmap's decision rules for the first-ranked gap, "Clocks beyond the pendulum, and how well a clock keeps time" (Module 2). The product owner accepted it on 29 November 2026 and settled the open questions (below); the experiment is *Comparing clocks* (`/time/comparing-clocks`). Where the build differs from this brief, the code and the outcome map are the source.
 
 ## Why this experiment
 
@@ -64,7 +64,7 @@ Yes. It sits in Module 2 after Pendulum clocks and before Module 4. It turns "a 
 
 ## Empirical values to source before implementation
 
-The model needs these values, each with a source and uncertainty in the validation policy's table. The figures below are working values for design only.
+The model needs these values, each with a source and uncertainty in the validation policy's table. They are now sourced there; the build uses no Invar value, because it models only a steel rod.
 
 | Value | Working figure | Use |
 |---|---|---|
@@ -74,7 +74,9 @@ The model needs these values, each with a source and uncertainty in the validati
 | Typical human stopwatch reaction-time spread | about 0.1–0.2 s | Only if timing is simulated; otherwise measured from the learner |
 | Fractional uncertainty of a caesium standard | a stated order of magnitude from a primary-standard publication | The atomic clock's stated (not modelled) uncertainty |
 
-## Open questions for the product owner
+## Decisions (29 November 2026)
+
+The product owner chose: learners time the swings with their own presses, with a simulated timer as the accessible fallback; the bridge is a prediction; the experiment is “Comparing clocks”, second in Module 2. The questions as first asked:
 
 1. **Stopwatch:** use the learner's own presses (real data from their own reaction time, kept in page memory) with a simulated option, or simulated timing only? Recommended: the learner's own presses, with simulation as the accessible fallback.
 2. **Bridge:** make the last row a prediction using the existing gravitational-rate engine, or only a Meaning-section link? Recommended: a prediction, so the bridge is tested like everything else.

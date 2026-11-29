@@ -93,6 +93,10 @@ Values that come from measurement, with their source and uncertainty. The same n
 | Sun radius | 6.957 × 10⁸ m | IAU 2015 Resolution B3 nominal value |
 | Sirius B | 1.018 M☉, 0.0084 R☉ | Bond et al. 2017, ApJ 840, 70; mass ± 0.011 M☉ |
 | GPS orbital radius | 26 560 km | GPS interface specification IS-GPS-200 (semi-major axis) |
+| Linear expansion of a steel pendulum rod | 1.2 × 10⁻⁵ per K | A rounded teaching value: carbon and low-alloy steels range from about 10 to 13.6 × 10⁻⁶ per K near room temperature, depending on grade (engineering tables, e.g. AmesWeb, Linear Thermal Expansion Coefficient of Steel; Wikipedia gives 10.8 × 10⁻⁶ for carbon steel at 20 °C) |
+| Temperature curve of a 32 768 Hz tuning-fork quartz crystal | Δf/f = −0.034 ppm/K² × (T − 25 °C)² | Manufacturers' datasheets: parabolic coefficient −0.028 to −0.040 ppm/K², typically about −0.034 to −0.036, with turnover at 25 ± 5 °C (e.g. Epson ECX-306, Kyocera KX-327RT, ECS-.327-12.5-8X) |
+| Reaction-time error of a hand-timed start-and-stop measurement | random, standard deviation 0.10 s | Faux and Godolphin 2019, American Journal of Physics 87, 110: start-and-stop error modelled as N(0, 0.10²) s from 4 304 timekeepers' reaction times |
+| Systematic uncertainty of a caesium primary standard | about 1 × 10⁻¹⁶ | NIST-F2: Heavner et al. 2014, Metrologia 51, 174 (Type B 0.11 × 10⁻¹⁵); Gibble 2015 (arXiv:1505.00649) argues for about 1.1 × 10⁻¹⁶ including microwave lensing |
 | Hubble constant (model) | 67.66 km/s/Mpc | Planck 2018 VI, TT,TE,EE+lowE+lensing+BAO; ± 0.42 |
 | Matter density Ωₘ (model) | 0.3111 | Planck 2018 VI, same combination; ± 0.0056 |
 | Radiation density Ωᵣ (model) | 9.2 × 10⁻⁵ | Derived from T_CMB with three massless neutrino species (about 9 × 10⁻⁵ for h = 0.6766) |

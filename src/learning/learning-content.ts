@@ -168,6 +168,11 @@ export const STEP_COPY: Record<Locale, Readonly<Record<string, StepCopy>>> = {
       "idea": "Use repeated motion to measure time intervals and investigate what changes a clock’s period.",
       "prerequisite": "A period is the time for one complete cycle; frequency counts cycles per second."
     },
+    "/time/comparing-clocks": {
+      "focus": "A good clock ignores its surroundings",
+      "idea": "Time a pendulum by hand, then compare how far a pendulum clock, a quartz watch and an atomic clock drift in a warm or a cold room.",
+      "prerequisite": "Know what a period is, from “Pendulum clocks”. A clock that gains or loses a little every second is off by more and more as time passes."
+    },
     "/mechanics/newtonian": {
       "focus": "Acceleration responds to net force",
       "idea": "Change force and mass separately to test Newton’s second law.",
@@ -240,6 +245,11 @@ export const STEP_COPY: Record<Locale, Readonly<Record<string, StepCopy>>> = {
       "idea": "Gunakan gerak berulang untuk mengukur selang waktu dan selidiki hal yang mengubah periode jam.",
       "prerequisite": "Periode adalah waktu untuk satu siklus lengkap; frekuensi menghitung siklus per detik."
     },
+    "/time/comparing-clocks": {
+      "focus": "Jam yang baik tidak terpengaruh lingkungannya",
+      "idea": "Ukur waktu ayunan pendulum dengan tangan, lalu bandingkan seberapa jauh jam pendulum, jam kuarsa, dan jam atom bergeser di ruangan hangat atau dingin.",
+      "prerequisite": "Pahami apa itu periode, dari “Jam pendulum”. Jam yang maju atau mundur sedikit setiap detik akan makin meleset seiring berjalannya waktu."
+    },
     "/mechanics/newtonian": {
       "focus": "Percepatan dipengaruhi gaya resultan",
       "idea": "Ubah gaya dan massa secara terpisah untuk menguji hukum kedua Newton.",
@@ -311,6 +321,11 @@ export const STEP_COPY: Record<Locale, Readonly<Record<string, StepCopy>>> = {
       "focus": "時計は物理系である",
       "idea": "繰り返す運動で時間間隔を測り、時計の周期を変える要因を調べます。",
       "prerequisite": "周期は1回の完全なサイクルにかかる時間、振動数は1秒あたりのサイクル数です。"
+    },
+    "/time/comparing-clocks": {
+      "focus": "よい時計は周囲の影響を受けない",
+      "idea": "振り子の時間を手で測り、振り子時計・クオーツ時計・原子時計が暖かい部屋や寒い部屋でどれだけずれるかを比べます。",
+      "prerequisite": "「振り子時計」で学んだ周期を理解しておきましょう。1 秒ごとに少しずつ進んだり遅れたりする時計は、時間がたつほど大きくずれていきます。"
     },
     "/mechanics/newtonian": {
       "focus": "加速度は合力に応答する",
@@ -1043,11 +1058,53 @@ export const PRACTICE_BANK: readonly PracticeSource[] = [
       "slower-less"
     ],
     "answer": "slower-more"
+  },
+  {
+    "id": "stopwatch-precision",
+    "experiment": "/time/comparing-clocks",
+    "minLevel": "beginner",
+    "options": [
+      "tenth",
+      "hundredth",
+      "exact"
+    ],
+    "answer": "tenth"
+  },
+  {
+    "id": "summer-pendulum",
+    "experiment": "/time/comparing-clocks",
+    "minLevel": "intermediate",
+    "options": [
+      "slow",
+      "fast",
+      "same"
+    ],
+    "answer": "slow"
   }
 ]
 
 export const PRACTICE_COPY: Record<Locale, Readonly<Record<string, PracticeCopy>>> = {
   "en": {
+    "stopwatch-precision": {
+      "prompt": "A stopwatch shows hundredths of a second. You time one swing of a pendulum by pressing it yourself. Roughly how precise is your timing?",
+      "options": {
+        "tenth": "To about 0.1 s: your reaction time varies from press to press",
+        "hundredth": "To 0.01 s: that is what the display shows",
+        "exact": "Exact, if you watch carefully"
+      },
+      "hint": "Think about what limits the timing: the display, or the moment your finger presses.",
+      "explanation": "A hand-timed start and stop is typically off by about 0.1 s, because each press comes a little late by a reaction time that varies. The extra digits on the display do not make the timing more precise. Timing many swings and dividing shares the error among them."
+    },
+    "summer-pendulum": {
+      "prompt": "A grandfather clock with a steel pendulum keeps perfect time in winter. In a hot summer, it…",
+      "options": {
+        "slow": "Runs slow: the warm rod is longer, so each swing takes longer",
+        "fast": "Runs fast: heat speeds everything up",
+        "same": "Keeps time: only gravity sets the period"
+      },
+      "hint": "What happens to a steel rod when it warms, and how does a pendulum’s period depend on its length?",
+      "explanation": "Steel expands when warm, so the pendulum is slightly longer, and T = 2π√(L/g) grows with the length: the clock loses time. With a steel rod, 10 °C warmer costs about 5 seconds a day. Precision clocks used Invar or two-metal “gridiron” pendulums to cancel the effect."
+    },
     "velocity-addition-reading": {
       "prompt": "The object moves forwards at 0.5c inside the ship, which itself moves at 0.5c. What speed does the Earth measure for the object?",
       "options": {
@@ -1512,6 +1569,26 @@ export const PRACTICE_COPY: Record<Locale, Readonly<Record<string, PracticeCopy>
     }
   },
   "id": {
+    "stopwatch-precision": {
+      "prompt": "Sebuah stopwatch menampilkan seperseratus detik. Anda mengukur waktu satu ayunan pendulum dengan menekannya sendiri. Kira-kira seberapa teliti pengukuran Anda?",
+      "options": {
+        "tenth": "Sekitar 0,1 s: waktu reaksi Anda berbeda dari tekanan ke tekanan",
+        "hundredth": "Hingga 0,01 s: itulah yang ditampilkan layar",
+        "exact": "Tepat, jika Anda mengamati dengan cermat"
+      },
+      "hint": "Pikirkan apa yang membatasi pengukuran: layarnya, atau saat jari Anda menekan.",
+      "explanation": "Mulai dan berhenti yang diukur dengan tangan biasanya meleset sekitar 0,1 s, karena setiap tekanan datang sedikit terlambat sebesar waktu reaksi yang berubah-ubah. Angka tambahan pada layar tidak membuat pengukuran lebih teliti. Mengukur banyak ayunan lalu membaginya akan membagi galat itu."
+    },
+    "summer-pendulum": {
+      "prompt": "Jam lonceng dengan pendulum baja tepat waktu pada musim dingin. Pada musim panas yang terik, jam itu…",
+      "options": {
+        "slow": "Berjalan lambat: batang yang hangat lebih panjang, sehingga setiap ayunan lebih lama",
+        "fast": "Berjalan cepat: panas mempercepat segalanya",
+        "same": "Tetap tepat: hanya gravitasi yang menentukan periode"
+      },
+      "hint": "Apa yang terjadi pada batang baja saat menghangat, dan bagaimana periode pendulum bergantung pada panjangnya?",
+      "explanation": "Baja memuai saat hangat, sehingga pendulum sedikit lebih panjang, dan T = 2π√(L/g) bertambah seiring panjangnya: jam terlambat. Dengan batang baja, 10 °C lebih hangat membuat jam terlambat sekitar 5 detik sehari. Jam presisi memakai Invar atau pendulum “gridiron” dua logam untuk meniadakan efek ini."
+    },
     "velocity-addition-reading": {
       "prompt": "Benda bergerak maju 0,5c di dalam pesawat, yang juga bergerak 0,5c. Berapa kelajuan benda yang diukur dari Bumi?",
       "options": {
@@ -1976,6 +2053,26 @@ export const PRACTICE_COPY: Record<Locale, Readonly<Record<string, PracticeCopy>
     }
   },
   "ja": {
+    "stopwatch-precision": {
+      "prompt": "ストップウォッチは 100 分の 1 秒まで表示します。振り子の 1 往復を自分でボタンを押して測ります。計測はおよそどれくらい精密でしょうか。",
+      "options": {
+        "tenth": "約 0.1 s まで：反応時間が押すたびに変わるから",
+        "hundredth": "0.01 s まで：表示がそうなっているから",
+        "exact": "よく見ていれば正確に測れる"
+      },
+      "hint": "計測を制限しているのは表示でしょうか、それとも指が押す瞬間でしょうか。",
+      "explanation": "手による始動と停止は、押すたびに変わる反応時間だけ少し遅れるので、ふつう約 0.1 s ずれます。表示の桁が多くても計測が精密になるわけではありません。多くの往復をまとめて測って割れば、誤差もそれだけ分けられます。"
+    },
+    "summer-pendulum": {
+      "prompt": "鋼の振り子をもつ柱時計が、冬には正確に時を刻んでいます。暑い夏には…",
+      "options": {
+        "slow": "遅れる：暖まった棒は長くなり、1 往復に時間がかかるから",
+        "fast": "進む：熱ですべてが速くなるから",
+        "same": "正確なまま：周期を決めるのは重力だけだから"
+      },
+      "hint": "鋼の棒は暖まるとどうなるでしょうか。また、振り子の周期は長さとどう関係しているでしょうか。",
+      "explanation": "鋼は暖まると伸びるので振り子が少し長くなり、T = 2π√(L/g) は長さとともに大きくなります。つまり時計は遅れます。鋼の棒では 10 °C 暖かいと 1 日に約 5 秒遅れます。精密な時計では、インバーや 2 種類の金属を組み合わせた「すのこ形」振り子でこの効果を打ち消しました。"
+    },
     "velocity-addition-reading": {
       "prompt": "物体は船内で前向きに0.5cで動き、船自体も0.5cで動いています。地球から測った物体の速さはいくらですか？",
       "options": {

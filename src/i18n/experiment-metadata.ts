@@ -5,6 +5,7 @@ export type ExperimentMetadataId =
   | 'space-vs-time'
   | 'displacement3d'
   | 'pendulum'
+  | 'comparing-clocks'
   | 'newtonian'
   | 'force-lab'
   | 'momentum-collisions'
@@ -21,6 +22,7 @@ const experimentPaths: Record<ExperimentMetadataId, string> = {
   'space-vs-time': '/space/space-vs-time',
   displacement3d: '/space/displacement-3d',
   pendulum: '/time/pendulum',
+  'comparing-clocks': '/time/comparing-clocks',
   newtonian: '/mechanics/newtonian',
   'force-lab': '/mechanics/force-lab',
   'momentum-collisions': '/mechanics/momentum-collisions',
@@ -38,6 +40,7 @@ const moduleLabels: Record<ExperimentMetadataId, readonly [string, string, strin
   'space-vs-time': ['Space versus time', 'Ruang versus waktu', '空間と時間'],
   displacement3d: ['Displacement in 3D', 'Perpindahan dalam 3D', '3次元の変位'],
   pendulum: ['Pendulum clocks', 'Jam bandul', '振り子時計'],
+  'comparing-clocks': ['Comparing clocks', 'Membandingkan jam', '時計を比べる'],
   newtonian: ['Newtonian foundations', 'Dasar-dasar Newton', 'ニュートン力学の基礎'],
   'force-lab': ['Force Lab', 'Laboratorium Gaya', '力の実験室'],
   'momentum-collisions': ['Momentum and collisions', 'Momentum dan tumbukan', '運動量と衝突'],

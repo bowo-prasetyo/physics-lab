@@ -9,6 +9,6 @@ describe('browser experiment route coverage', () => {
     const routes = JSON.parse(readFileSync(join(__dirname, '..', 'scripts', 'experiment-routes.json'), 'utf8')) as { path: string }[]
     expect(routes.map((route) => route.path)).toEqual(IMPLEMENTED_EXPERIMENTS.map((experiment) => experiment.path))
     expect(new Set(routes.map((route) => route.path)).size).toBe(routes.length)
-    expect(routes).toHaveLength(14)
+    expect(routes).toHaveLength(15)
   })
 })
