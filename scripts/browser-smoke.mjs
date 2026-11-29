@@ -47,7 +47,8 @@ for(const {name,engine,paths,viewports:sizes} of engines){
     const blocking=audit.violations.filter(v=>['critical','serious'].includes(v.impact))
     assert.deepEqual(blocking.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),[],route.path+': serious or critical WCAG accessibility violations')
     const actionByText=page.locator('button:not(:disabled)').filter({hasText:/run|start|launch|measure|simulate|record|fire|drop|advance|play|move|release|resume|pause/i}).first()
-    const action=await actionByText.count()?actionByText:null
+    const actionByLabel=page.locator('button:not(:disabled)[aria-label*="Move 1 m"],button:not(:disabled)[aria-label*="Gerakkan 1 m"],button:not(:disabled)[aria-label*="1 m 移動"]').first()
+    const action=await actionByText.count()?actionByText:await actionByLabel.count()?actionByLabel:null
     const slider=action?null:page.locator('input[type="range"]:visible:enabled').first()
     assert.ok(action||await slider.count(),route.path+': experiment action or adjustable model control exists')
     const before=await page.locator('main').innerText()
