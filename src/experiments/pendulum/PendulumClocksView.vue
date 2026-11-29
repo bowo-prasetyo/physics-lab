@@ -237,6 +237,7 @@ function formatClock(seconds: number): string {
 }
 
 .lab-side {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -340,6 +341,10 @@ function formatClock(seconds: number): string {
 }
 
 select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font: inherit;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
