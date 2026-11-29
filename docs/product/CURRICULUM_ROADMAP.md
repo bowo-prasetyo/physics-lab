@@ -58,7 +58,7 @@ We are deliberately building ahead of evidence. Earlier versions of this roadmap
 
 This choice has a cost. Until a pilot runs, nothing here is known to improve understanding, and anything built now may have to change or go once results arrive. So building first comes with conditions:
 
-1. **Build only on the thread.** New work closes a gap in space, time and motion and passes the decision rules below. Nothing from "Later" until the thread has been measured.
+1. **Build only on the thread.** New work closes a gap in space, time and motion, taken from the top of the ranked list under *Next*, and passes the decision rules below. Nothing from "Later" until the thread has been measured.
 2. **Keep everything measurable.** Every new experiment ships with predictions that unlock only after the decisive run, practice at every level, and a lesson outline, so it can enter a pilot without rework.
 3. **Keep the pilot ready, not running.** The [assessment pilot](ASSESSMENT_PILOT_PLAN.md) (Force Lab and length contraction) stays maintained, so the first cohort can run as soon as a teacher can host a session.
 4. **Claim nothing we have not measured.** Product documents describe what exists and what it is designed to do, never that it works. Practice results are not evidence of learning.
@@ -67,9 +67,25 @@ This choice has a cost. Until a pilot runs, nothing here is known to improve und
 
 ### Next — close gaps on the thread
 
-Choose using the decision rules below, and the pilot's results once they exist. Candidates, each tied to an outcome in the vision:
+The gaps below are the ones the coverage table and `src/modules.ts` (*planned topics*) name, ranked. The ranking is a product judgement made without learner evidence: once the pilot or a facilitated session has run, its results reorder this list. Work from the top. An item enters development only after it passes the decision rules below, and if it needs an outcome the vision does not yet have, that outcome is ratified first, in a pull request of its own.
 
-1. **Modules 1–2: consolidation.** Add only spatial-geometry or clock-measurement lessons that solve observed learning gaps; do not add experiments merely to equalise module sizes.
+How the list is ranked, in order of weight:
+
+1. **The thread's structure.** A gap that a later module builds on comes before one at the end of the thread.
+2. **A learner question or misconception the product cannot yet address.** A gap with a well-known misconception, which a prediction can confront, comes before one that would only add content.
+3. **Improve before adding.** A gap that an existing experiment can close comes before one that needs a new experiment.
+4. **Validation cost.** A model with exact solutions and well-sourced values comes before one that needs approximations, real data sets or contested physics.
+
+| Rank | Gap | Module | Why here | Likely form | Outcome |
+|---|---|---|---|---|---|
+| 1 | Clocks beyond the pendulum, and how well a clock keeps time | 2 · Understanding time | Time is half the thread's name and rests on one experiment. Modules 4 and 5 assume learners accept that good clocks agree and that a clock's rate is limited by its physics; only the pendulum teaches it now. Common misconception: a clock that disagrees has found that "time" changed. | A new experiment comparing clocks built on different physics (a pendulum, a quartz crystal, an atomic transition) by their drift and stability, with measurement uncertainty. It ends where Modules 4 and 5 begin: clocks that disagree because they move or sit at different heights | 2.1 and 2.5 exist; one on measurement uncertainty needs ratifying |
+| 2 | Cosmic distance measures and horizons | 6 · Cosmology | The largest scale of "space" in the thread. Common misconceptions: a universe 13.8 billion years old has a 13.8-billion-light-year radius; nothing recedes faster than light; light from a galaxy receding faster than light can never reach us (some does). Evolving space already shows recession speeds above c, so it is the natural place. | An extension of Evolving space: a light ray drawn through the expanding model, comparing the distance now, the distance at emission and the light-travel distance, and showing which galaxies' light can ever reach us | 6.3 in part; one on distances and horizons needs ratifying |
+| 3 | 2D components and transformations in their own right, and spatial measurement beyond the vector examples | 1 · Understanding space | Outcome 1.3's own gap: components are only practised in 3D. A plane is where learners first meet rotations, and Module 4's Lorentz transformation is a hyperbolic relative of a rotation on a 2D spacetime diagram. Cheap: the engine and Displacement in 3D already do it. | Predictions in Displacement in 3D restricted to a plane (a 2D view, rotating the axes, components by sine and cosine), not a new experiment | 1.3, 1.4 |
+| 4 | Measured evidence that learners compare with a model themselves | 4 · Special relativity | The experiments already cite the measurements (muons, Bucherer, Alväger, GPS), so this is narrower than its catalogue entry. What is missing is a prediction where the learner reads real data against the model. Low cost, but needs published values with sources. | A prediction in an existing experiment that plots published measurements (for example particle lifetimes measured at different speeds) against the model's curve | 4.6 |
+| 5 | Where curvature comes from: the field equations and stress-energy | 5 · General relativity | Closes the question the geodesic and clock labs leave open, but needs the most prerequisites and the most careful validation, and only a qualitative treatment fits the thread's levels. | Probably Meaning and Advanced maths in the existing labs before any new experiment; a new experiment only if a prediction can be tested in a run | New outcome needed |
+| 6 | Beyond Schwarzschild; observational inference; the early universe and inflation; how far classical cosmology can be extrapolated towards the singularity | 5 and 6 | Each is valuable, but each costs a great deal to validate (rotating spacetimes, real data sets with their uncertainties, contested early-universe physics) and adds less to the thread than the items above. Kept visible so they are not forgotten, not planned. | Not yet designed | New outcomes needed |
+
+Not on the list: **Module 3** has no open gaps and should not grow; the vision's "mechanics serves the thread" rule applies. **Waves, optics and other new threads** stay under *Later*.
 
 ### Later — new threads, selectively
 
