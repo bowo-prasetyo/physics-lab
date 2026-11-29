@@ -57,6 +57,20 @@ export function observedTriangle(ss: readonly JourneySnapshot[]): boolean {
   return ss.some((s) => s.moves >= 2 && s.distance - norm(s.displacement) > 0.5)
 }
 
+/** A displacement of 12 m along z with 3 m and 4 m along x and y (either way round, either direction). */
+export function observedAngleWithZ(ss: readonly JourneySnapshot[]): boolean {
+  return ss.some((s) => {
+    const xy = [Math.abs(s.displacement.x), Math.abs(s.displacement.y)].sort((a, b) => a - b)
+    return Math.abs(s.displacement.z - 12) < 1e-9 && Math.abs((xy[0] as number) - 3) < 1e-9 && Math.abs((xy[1] as number) - 4) < 1e-9
+  })
+}
+
+export function angleWithZHint(ss: readonly JourneySnapshot[]): string | null {
+  if (observedAngleWithZ(ss) || ss.length === 0) return null
+  if (observedDiagonal(ss)) return 'Put the 12 m along z (up), with 3 m along x and 4 m along y, then read the angle with the z-axis.'
+  return 'From the start, move 3 m along x, 4 m along y and 12 m up along z (or load “3, 4, 12 diagonal”), then read the angle with the z-axis.'
+}
+
 export const PREDICTIONS: readonly Prediction<JourneySnapshot>[] = [
   {
     id: 'round-trip',
@@ -150,5 +164,21 @@ export const PREDICTIONS: readonly Prediction<JourneySnapshot>[] = [
       'straight worldline between two events has the longest proper time. That reversed inequality is why the travelling twin comes home ' +
       'younger.',
     observed: observedTriangle,
+  },
+  {
+    id: 'angle-z',
+    minLevel: 'advanced',
+    question: 'Your displacement is 3 m along x, 4 m along y and 12 m up along z, so |Δr| = 13 m. What angle does it make with the z-axis?',
+    task: 'Make that journey (or load “3, 4, 12 diagonal”) with the 12 m along z, and read the angles the displacement makes with the axes.',
+    options: [
+      { id: 'twenty-three', label: 'About 23°' },
+      { id: 'sixty-seven', label: 'About 67°' },
+      { id: 'fifty-one', label: 'About 51°' },
+    ],
+    correct: 'twenty-three',
+    explanation:
+      'The dot product of two vectors is a · b = |a||b| cos θ, and also the sum of the products of their components. With the unit vector along z, Δr · ẑ = Δz = 12 m, so cos θ = 12/13 and θ ≈ 22.6°: the displacement points mostly upwards. About 67° is the angle with the horizontal x–y plane, its complement. About 51° comes from dividing by the distance 3 + 4 + 12 = 19 m instead of the size of the displacement. A rotation of the axes changes the components but not a · b, which is why lengths and angles do not depend on the coordinates.',
+    observed: observedAngleWithZ,
+    hint: angleWithZHint,
   },
 ]

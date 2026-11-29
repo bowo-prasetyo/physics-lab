@@ -80,6 +80,36 @@ export function rulerDistanceHint(runs: readonly GravityRun[]): string | null {
   return null
 }
 
+const onSurface = (runs: readonly GravityRun[], body: GravityRun['body']) =>
+  clockRuns(runs).some((r) => r.body === body && Math.min(r.altitudeA, r.altitudeB) === 0 && r.tEnd > 0)
+
+/** Clocks run with one on the Sun’s surface and, separately, one on the surface of the white dwarf. */
+export function observedCompactStar(runs: readonly GravityRun[]): boolean {
+  return onSurface(runs, 'sun') && onSurface(runs, 'white-dwarf')
+}
+
+export function compactStarHint(runs: readonly GravityRun[]): string | null {
+  if (observedCompactStar(runs)) return null
+  if (onSurface(runs, 'sun')) return 'Now choose the white dwarf, put a clock on its surface, run the clocks and compare how much it is slowed.'
+  if (onSurface(runs, 'white-dwarf')) return 'Now choose the Sun, put a clock on its surface, run the clocks and compare how much it is slowed.'
+  if (runs.some((r) => r.tEnd > 0)) return 'Choose the Sun, put clock A on the surface and run the clocks; then do the same on the white dwarf.'
+  return null
+}
+
+/** Two Earth clocks less than a metre apart in height (try 33 cm), run for a day or more. */
+export function observedSmallHeight(runs: readonly GravityRun[]): boolean {
+  return clockRuns(runs).some((r) => r.body === 'earth' && Math.abs(r.altitudeB - r.altitudeA) > 0 && Math.abs(r.altitudeB - r.altitudeA) <= 1 && longEnough(r))
+}
+
+export function smallHeightHint(runs: readonly GravityRun[]): string | null {
+  if (observedSmallHeight(runs)) return null
+  const earth = clockRuns(runs).filter((r) => r.body === 'earth' && r.tEnd > 0)
+  if (earth.some((r) => Math.abs(r.altitudeB - r.altitudeA) > 0 && Math.abs(r.altitudeB - r.altitudeA) <= 1)) return 'Let the clocks run for at least one day of time-lapse.'
+  if (earth.length > 0) return 'Put clock A at sea level and clock B at 33 cm (use the buttons), then run the clocks for a day.'
+  if (runs.some((r) => r.tEnd > 0)) return 'Choose the Earth, put clock A at sea level and clock B at 33 cm, then run the clocks for a day.'
+  return null
+}
+
 export const PREDICTIONS: readonly Prediction<GravityRun>[] = [
   {
     id: 'mountain',
@@ -138,6 +168,22 @@ export const PREDICTIONS: readonly Prediction<GravityRun>[] = [
     hint: uncorrectedGpsHint,
   },
   {
+    id: 'compact',
+    minLevel: 'intermediate',
+    question: 'The white dwarf Sirius B has about the Sun’s mass, squeezed into a ball the size of the Earth. Compared with a clock on the Sun’s surface, a clock on its surface is slowed (relative to a clock far away)…',
+    task: 'Choose the Sun, put a clock on its surface and run the clocks. Then do the same on the white dwarf, and compare how much each surface clock is slowed.',
+    options: [
+      { id: 'same', label: 'By the same amount: the two masses are about the same' },
+      { id: 'more', label: 'More than 100 times as much: its surface is much closer to the centre' },
+      { id: 'unknown', label: 'There is no way to tell without knowing what the star is made of inside' },
+    ],
+    correct: 'more',
+    explanation:
+      'Outside a spherical, non-rotating mass, the Schwarzschild solution depends on only two things: the mass and the distance r from the centre. A surface clock is slowed by about GM/(rc²): about 2 parts in a million on the Sun, but 2.6 parts in 10 000 on Sirius B, whose surface is 120 times closer to the centre. What the star is made of makes no difference outside it, but the solution says nothing about the inside, where the matter is. It also leaves out rotation and any departure from a sphere, which are tiny for the Sun and for this white dwarf.',
+    observed: observedCompactStar,
+    hint: compactStarHint,
+  },
+  {
     id: 'horizon',
     minLevel: 'advanced',
     question: 'A clock is lowered slowly towards a black hole’s event horizon. Compared with a far-away clock, what happens to its rate as it gets very close?',
@@ -191,5 +237,22 @@ export const PREDICTIONS: readonly Prediction<GravityRun>[] = [
       'The rulers measure about 328 km, 24 % more. In Schwarzschild spacetime r is defined by the area of a sphere, 4πr², not by distances measured inwards: near the mass each step dr corresponds to a ruler length dr/√(1 − rₛ/r), so there is more room between two spheres than their radii suggest. Space itself is curved, and the effect grows towards the horizon. Far from the mass the two agree, as in Newtonian gravity.',
     observed: observedRulerDistance,
     hint: rulerDistanceHint,
+  },
+  {
+    id: 'established',
+    minLevel: 'advanced',
+    question: 'In 2010, two optical clocks, one 33 cm above the other, were found to tick at different rates, as this model predicts. What does that measurement establish?',
+    task: 'On the Earth, put clock A at sea level and clock B at 33 cm, and run the clocks for at least one day.',
+    options: [
+      { id: 'rates', label: 'That identical clocks at different heights tick at different rates, by the amount general relativity predicts' },
+      { id: 'flows', label: 'That time itself is something that flows faster higher up' },
+      { id: 'curved', label: 'That spacetime is a real, curved object, beyond any doubt' },
+      { id: 'faulty', label: 'That gravity disturbs the lower clock’s atoms, so it is faulty' },
+    ],
+    correct: 'rates',
+    explanation:
+      'The clocks measured a rate difference of about 4 parts in 10¹⁷, matching gh/c² for 33 cm: about 3 picoseconds (trillionths of a second) a day. That is the demonstrated effect, and it holds for every kind of good clock, which is why it is not a fault in one clock. Whether time “flows”, or whether curved spacetime is a real object rather than a description that predicts the measurements, are questions of interpretation: the measurement agrees with general relativity but does not decide them. Keep the two apart: what was measured, and what we take it to mean.',
+    observed: observedSmallHeight,
+    hint: smallHeightHint,
   },
 ]

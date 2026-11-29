@@ -87,6 +87,21 @@ export function momentumGrowthHint(runs: readonly Observation[]): string | null 
   return null
 }
 
+/** Momentum measured at about 0.90c and again at the slider’s top speed, 0.99c. */
+export function observedMomentumNearC(runs: readonly Observation[]): boolean {
+  const momentum = measuredIn(runs, 'momentum')
+  return momentum.some((o) => o.beta >= 0.9 - 1e-9 && o.beta <= 0.91 + 1e-9) && momentum.some((o) => o.beta >= 0.99 - 1e-9)
+}
+
+export function momentumNearCHint(runs: readonly Observation[]): string | null {
+  if (observedMomentumNearC(runs)) return null
+  const momentum = measuredIn(runs, 'momentum')
+  if (momentum.some((o) => o.beta >= 0.99 - 1e-9)) return 'Now measure the momentum at 0.90c (or 0.91c) and compare.'
+  if (momentum.length > 0) return 'Now measure the momentum at 0.99c, the top speed, and compare it with 0.90c.'
+  if (runs.length > 0) return 'Choose the “Momentum” situation, then measure at 0.90c and at 0.99c.'
+  return null
+}
+
 export function allScenariosHint(runs: readonly Observation[]): string | null {
   if (observedAllScenarios(runs)) return null
   const done = scenariosMeasuredFast(runs)
@@ -186,6 +201,22 @@ export const PREDICTIONS: readonly Prediction<Observation>[] = [
       'Momentum is p = γmv. Doubling the speed from 0.45c to 0.90c multiplies it about four times, from 0.50 mc to 2.06 mc, because γ grows from 1.12 to 2.29. As v approaches c, γ grows without limit, so momentum does too, although the speed can never reach c: pushing a particle harder in an accelerator adds momentum and energy, but hardly any speed. At low speeds γ ≈ 1 and p ≈ mv, the momentum conserved in everyday collisions; γmv is the quantity conserved at every speed.',
     observed: observedMomentumGrowth,
     hint: momentumGrowthHint,
+  },
+  {
+    id: 'momentum-near-c',
+    minLevel: 'advanced',
+    question: 'The ship speeds up from 0.90c to 0.99c, a speed only 10% higher. Its momentum, measured from the Earth,…',
+    task: 'Choose “Momentum” and make the measurement at 0.90c (or 0.91c) and at 0.99c.',
+    options: [
+      { id: 'ten', label: 'Rises by about 10%, like the speed' },
+      { id: 'triples', label: 'More than triples' },
+      { id: 'levels', label: 'Hardly changes: it levels off at a maximum, because nothing can reach c' },
+    ],
+    correct: 'triples',
+    explanation:
+      'p = γmv, and γ = 1/√(1 − v²/c²) grows faster and faster as v approaches c: from 2.29 at 0.90c to 7.09 at 0.99c, so the momentum goes from 2.06 mc to 7.02 mc, 3.4 times as much. At 0.999c it would be 22 mc, and at 0.9999c 71 mc. There is no maximum: γ has no upper limit, so neither does the momentum, while the speed creeps ever closer to c without reaching it. A force applied for longer always adds momentum, as Newton’s second law in the form F = dp/dt says, but it adds less and less speed.',
+    observed: observedMomentumNearC,
+    hint: momentumNearCHint,
   },
   {
     id: 'equivalence',

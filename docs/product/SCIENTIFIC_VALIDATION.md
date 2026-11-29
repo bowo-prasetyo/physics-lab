@@ -107,6 +107,7 @@ Values quoted in learner-facing evidence and explanations:
 | Light in flowing water is dragged by v(1 − 1/n²) | Fizeau 1851; the relativistic velocity addition to first order in v |
 | Fast electrons follow p = γmv, not mv | Bucherer 1908 |
 | LHC protons: about 7 000 mc at 0.999999991c | 6.8 TeV per proton (LHC Run 3, from 2022) and m_pc² = 0.938 GeV give γ ≈ 7 250 |
+| Optical clocks 33 cm apart in height tick at rates differing by (4.1 ± 1.6) × 10⁻¹⁷ | Chou, Hume, Rosenband and Wineland 2010, Science 329, 1630 |
 | All bodies fall alike to about one part in 10¹⁵ | MICROSCOPE final results, Touboul et al. 2022, PRL 129, 121102 |
 | Hubble’s 1929 diagram had 24 galaxies | Hubble 1929, PNAS 15, 168 |
 | H₀ from nearby supernovae is about 73 km/s/Mpc | Riess et al. 2022, ApJL 934, L7: 73.04 ± 1.04 |
