@@ -2,7 +2,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createApp, nextTick } from 'vue'
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import App from '@/App.vue'
 import { router } from '@/router'
 import { localizeForceLabText } from '@/experiments/force-lab/copy'
@@ -231,7 +231,16 @@ async function exercisePage(root: HTMLElement, route: string, locale: Locale, sn
 }
 
 describe('interactive runtime localization audit', () => {
-  it('exercises editable controls, disclosures, and safe workflow buttons in every locale', async () => {
+  // One test per route, each with its own time budget (the slowest, Evolving space, takes about 40 s locally): a single test over every route
+  // outgrew its timeout as experiments were added. The states they record are compared
+  // and reported, with every original assertion, in the final test below.
+  const snapshots = new Map<string, CopyRecord[]>()
+  const accessibilityIssues: Array<{ route: string; locale: Locale; state: string; element: string }> = []
+  const languageIssues: Array<{ route: string; locale: Locale; state: string; actual: string }> = []
+  const stats = { controls: 0, buttons: 0, disclosures: 0, states: 0, forceLabDifficultyChecks: 0 }
+  let originalResizeObserver: typeof ResizeObserver | undefined
+
+  beforeAll(() => {
     document.body.innerHTML = ''
     window.prompt = () => null
     window.matchMedia ??= ((media: string) => ({
@@ -240,49 +249,46 @@ describe('interactive runtime localization audit', () => {
       addEventListener: () => undefined, removeEventListener: () => undefined,
       dispatchEvent: () => false,
     })) as typeof window.matchMedia
-    const snapshots = new Map<string, CopyRecord[]>()
-    const accessibilityIssues: Array<{ route: string; locale: Locale; state: string; element: string }> = []
-    const languageIssues: Array<{ route: string; locale: Locale; state: string; actual: string }> = []
-    const stats = { controls: 0, buttons: 0, disclosures: 0, states: 0, forceLabDifficultyChecks: 0 }
-
-    const originalResizeObserver = globalThis.ResizeObserver
+    originalResizeObserver = globalThis.ResizeObserver
     globalThis.ResizeObserver = class {
       observe() {}
       unobserve() {}
       disconnect() {}
     } as unknown as typeof ResizeObserver
+  })
 
-    try {
-      for (const route of ROUTES) {
-        for (const locale of SUPPORTED_LOCALES) {
-          setLocale(locale)
-          await router.push(route.path)
-          const root = document.createElement('div')
-          document.body.append(root)
-          const app = createApp(App)
-          app.use(router)
-          app.mount(root)
-          await router.isReady()
-          await settle()
+  afterAll(() => {
+    setLocale('en')
+    if (originalResizeObserver) globalThis.ResizeObserver = originalResizeObserver
+    else delete (globalThis as { ResizeObserver?: typeof ResizeObserver }).ResizeObserver
+  })
 
-          try {
-            if ('difficultyLevel' in route) {
-              verifyForceLabDifficulty(root, route.difficultyLevel, locale)
-              stats.forceLabDifficultyChecks += 1
-            }
-            await exercisePage(root, route.name, locale, snapshots, stats, accessibilityIssues, languageIssues)
-          } finally {
-            app.unmount()
-            root.remove()
-          }
+  it.each(ROUTES)('exercises editable controls, disclosures, and safe workflow buttons on $name in every locale', async (route) => {
+    for (const locale of SUPPORTED_LOCALES) {
+      setLocale(locale)
+      await router.push(route.path)
+      const root = document.createElement('div')
+      document.body.append(root)
+      const app = createApp(App)
+      app.use(router)
+      app.mount(root)
+      await router.isReady()
+      await settle()
+
+      try {
+        if ('difficultyLevel' in route) {
+          verifyForceLabDifficulty(root, route.difficultyLevel, locale)
+          stats.forceLabDifficultyChecks += 1
         }
+        await exercisePage(root, route.name, locale, snapshots, stats, accessibilityIssues, languageIssues)
+      } finally {
+        app.unmount()
+        root.remove()
       }
-    } finally {
-      setLocale('en')
-      if (originalResizeObserver) globalThis.ResizeObserver = originalResizeObserver
-      else delete (globalThis as { ResizeObserver?: typeof ResizeObserver }).ResizeObserver
     }
+  }, 120_000)
 
+  it('keeps every exercised state localized, named and in the right document language, and writes the report', async () => {
     const candidateMap = new Map<string, Candidate>()
     for (const route of ROUTES) {
       const englishStates = [...snapshots.entries()]
@@ -364,5 +370,5 @@ describe('interactive runtime localization audit', () => {
     expect(stats.forceLabDifficultyChecks).toBe(3 * SUPPORTED_LOCALES.length)
     expect(stats.states).toBeGreaterThan(ROUTES.length * SUPPORTED_LOCALES.length)
     console.info('Interactive localization audit: ' + stats.states + ' states; ' + stats.controls + ' control changes; ' + stats.buttons + ' button activations; ' + candidates.length + ' unchanged-English candidates.')
-  }, 180_000)
+  })
 })
