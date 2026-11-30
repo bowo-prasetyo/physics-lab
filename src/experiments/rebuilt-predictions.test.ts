@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { LEVELS } from '@/levels'
 import type { Prediction } from '@/experiments/prediction'
 import { calculateForceLab, type ForceLabInput } from '@/physics/forceLab'
-import { calculateLengthContraction, calculateMomentumCollision, workOnForceLabBlock, kerrHorizonRadius, kerrIscoRadius } from '@/physics'
+import { calculateLengthContraction, calculateMomentumCollision, workOnForceLabBlock, kerrHorizonRadius, kerrIscoRadius, chirpMass, collapseTimeToCentre, newtonianFreeFallTime, schwarzschildRadius, SOLAR_MASS, SPEED_OF_LIGHT, timeToCoalescence } from '@/physics'
 import * as force from './force-lab/predictions'
 import * as length from './length-contraction/predictions'
 import * as momentum from './momentum-collisions/predictions'
@@ -176,6 +176,34 @@ describe('Geodesic Motion predictions', () => {
     expect(geodesic.observedFastSpin([orbit(8, 1)])).toBe(false)
     expect(geodesic.fastSpinHint([{ kind: 'spin', spin: 0.5 }])).not.toBeNull()
     expect(geodesic.fastSpinHint([])).toBeNull()
+  })
+
+  it('keeps binary and collapse runs apart, and needs the decisive ones', () => {
+    const binary = (mass: number): geodesic.InspiralRun => ({ kind: 'inspiral', mass })
+    const collapse: geodesic.CollapseRun = { kind: 'collapse', start: 5 }
+    expect(geodesic.observedAccelerometers([binary(10), collapse])).toBe(false)
+    expect(geodesic.observedFastSpin([binary(10), collapse])).toBe(false)
+    expect(geodesic.observedChirp([binary(10)])).toBe(true)
+    expect(geodesic.observedChirp([collapse])).toBe(false)
+    expect(geodesic.observedCollapse([collapse])).toBe(true)
+    expect(geodesic.observedCollapse([binary(10)])).toBe(false)
+    // GW150914: equal masses near 35 Suns rise from 35 Hz to 150 Hz in about 0.2 s; 10 or 60 Suns do not.
+    expect(geodesic.observedGw150914([binary(35)])).toBe(true)
+    expect(geodesic.observedGw150914([binary(30)])).toBe(true)
+    expect(geodesic.observedGw150914([binary(10), binary(60)])).toBe(false)
+    expect(geodesic.gw150914Hint([binary(10)])).not.toBeNull()
+    expect(geodesic.observedHeavier([binary(10), binary(20)])).toBe(true)
+    expect(geodesic.observedHeavier([binary(10), binary(15)])).toBe(false)
+    expect(geodesic.heavierHint([binary(10)])).not.toBeNull()
+  })
+
+  it('quotes the binary and collapse numbers the questions rely on', () => {
+    expect(geodesic.chirpDuration(35)).toBeCloseTo(0.163, 2)
+    const t = (m: number) => timeToCoalescence(chirpMass(m, m) * SOLAR_MASS, 35)
+    expect(t(20) / t(10)).toBeCloseTo(0.31, 2)
+    // Ten Suns: the image fades with an e-folding time of about 3√3 GM/c³ ≈ 0.26 ms, so within about a millisecond.
+    expect(3 * Math.sqrt(3) * schwarzschildRadius(10 * SOLAR_MASS) / 2 / SPEED_OF_LIGHT).toBeLessThan(3e-4)
+    expect(collapseTimeToCentre(5)).toBeCloseTo(newtonianFreeFallTime(5), 12)
   })
 
   it('quotes the Kerr radii the spin questions rely on', () => {
