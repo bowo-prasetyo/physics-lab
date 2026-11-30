@@ -122,7 +122,9 @@ const energy = computed(() => {
   const e = specificEnergy(ball.value, params.value.g)
   return { e, lost: e0 - e }
 })
-const bestAngle = computed(() => (advanced.value ? optimalAngle({ speed: speed.value, height: height.value, g: params.value.g, k: params.value.k }, 0.01) : null))
+// The best angle answers two predictions (from a height, and with air), so it appears only once the
+// current settings have been launched and landed; changing a setting hides it again until the next launch.
+const bestAngle = computed(() => (advanced.value && status.value === 'landed' ? optimalAngle({ speed: speed.value, height: height.value, g: params.value.g, k: params.value.k }, 0.01) : null))
 
 const fmt = (x: number, digits = 3) => significant(x, digits)
 const dropDifference = computed(() => {
