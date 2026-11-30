@@ -45,6 +45,9 @@ The physics-engine tests include independent or limiting checks for:
 - Clock rates inside a uniform body (interior Schwarzschild solution) against
   the exterior solution at the surface and the Newtonian potential in the weak
   field.
+- Kerr black holes: the horizon and the innermost stable circular orbits
+  (Bardeen–Press–Teukolsky) against the Schwarzschild values at zero spin and the
+  extreme-Kerr values at maximum spin (½ rₛ with the spin, 4.5 rₛ against it).
 - Hubble-diagram synthetic data, exact zero-scatter recovery, seeded
   reproducibility, finite-sample behaviour and the documented distance-error
   bias.
@@ -75,7 +78,9 @@ data. Real-data inference remains outside the current experiment's scope.
   or otherwise explicitly stated setups.
 - General-relativistic clock and orbit models use the Schwarzschild exterior
   of a static, spherical, non-rotating mass; the geodesic lab does not solve
-  Einstein's field equations.
+  Einstein's field equations. Its spinning-black-hole panel quotes closed-form
+  Kerr radii for circular equatorial orbits and integrates no orbit around a
+  spinning hole.
 - The cosmology lab uses homogeneous and isotropic FLRW/Friedmann models. Its
   early-time boundary is not a complete account of the origin of the universe.
 - Simulations are models, not measurements. Distinguish exact definitions,
@@ -122,6 +127,7 @@ Values quoted in learner-facing evidence and explanations:
 | Optical clocks 33 cm apart in height tick at rates differing by (4.1 ± 1.6) × 10⁻¹⁷ | Chou, Hume, Rosenband and Wineland 2010, Science 329, 1630 |
 | Gravitational waves from merging black holes, first detected in 2015 | Abbott et al. (LIGO Scientific and Virgo Collaborations) 2016, Physical Review Letters 116, 061102 |
 | Binary pulsars test the field equations' predicted orbital decay | Weisberg and Huang 2016, Astrophysical Journal 829, 55 (PSR B1913+16) |
+| Many black holes spin fast, estimated from the light of gas swirling into them | Reynolds 2021, Annual Review of Astronomy and Astrophysics 59, 117 (review of spin measurements) |
 | All bodies fall alike to about one part in 10¹⁵ | MICROSCOPE final results, Touboul et al. 2022, PRL 129, 121102 |
 | Hubble’s 1929 diagram had 24 galaxies | Hubble 1929, PNAS 15, 168 |
 | H₀ from nearby supernovae is about 73 km/s/Mpc | Riess et al. 2022, ApJL 934, L7: 73.04 ± 1.04 |

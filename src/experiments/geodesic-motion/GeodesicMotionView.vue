@@ -12,12 +12,12 @@ import { useLevel } from '@/composables/useLevel'
 import { useQuerySync, snapToRange } from '@/composables/useQuerySync'
 import { useLocale } from '@/composables/useLocale'
 import { atLeast, isLevel } from '@/levels'
-import { hoveringAccelerationFactor } from '@/physics'
+import { hoveringAccelerationFactor, kerrErgosphereEquatorialRadius, kerrHorizonRadius, kerrIscoRadius } from '@/physics'
 import { localizePredictions } from '@/i18n/experiment-content'
 import { getExperimentModuleEyebrow, experimentSectionLabel } from '@/i18n/experiment-metadata'
 import { calculateGeodesic, integrationFor, nearCircularShift, newtonianReference, periapsisShiftPerOrbit, type GeodesicRun } from './geodesic'
 import { localizeGeodesicText } from './copy'
-import { PREDICTIONS, type OrbitRun } from './predictions'
+import { PREDICTIONS, type LabRun, type OrbitRun } from './predictions'
 
 const route = useRoute()
 const level = useLevel()
@@ -47,7 +47,8 @@ interface Integrated { key: string; relativistic: GeodesicRun; newtonian: Geodes
 const setupKey = computed(() => `${radius.value}|${angular.value}|${radial.value}`)
 const latest = ref<Integrated | null>(null)
 const shown = computed(() => (latest.value?.key === setupKey.value ? latest.value : null))
-const runs = ref<OrbitRun[]>([])
+const runs = ref<LabRun[]>([])
+const orbitRuns = computed(() => runs.value.filter((r): r is OrbitRun => r.kind === 'orbit'))
 
 function runExperiment() {
   const settings = { initialRadius: radius.value, angularMomentumFactor: angular.value, radialVelocity: radial.value, ...integrationFor(radius.value) }
@@ -55,7 +56,7 @@ function runExperiment() {
   const shift = relativistic.captured ? null : periapsisShiftPerOrbit(relativistic)
   latest.value = { key: setupKey.value, relativistic, newtonian: newtonianReference(settings), shift }
   runs.value = [...runs.value, {
-    radius: radius.value, angular: angular.value, radialVelocity: radial.value,
+    kind: 'orbit', radius: radius.value, angular: angular.value, radialVelocity: radial.value,
     captured: relativistic.captured, periapses: relativistic.periapses, shiftPerOrbit: shift,
   }]
 }
@@ -66,6 +67,30 @@ const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => {
   const hint = p.hint?.(runs.value) ?? null
   return [p.id, hint === null ? null : tx(hint)]
 })))
+
+function clearOrbits() {
+  runs.value = runs.value.filter((r) => r.kind !== 'orbit')
+  latest.value = null
+}
+
+// A spinning (Kerr) black hole of the same mass: its radii are shown only
+// after the learner measures the hole at the current spin.
+const SPIN = { min: 0, max: 0.99, step: 0.01 }
+const spin = ref(0)
+const measuredSpin = ref<number | null>(null)
+const spinShown = computed(() => measuredSpin.value !== null && measuredSpin.value === spin.value)
+function measureSpin() {
+  measuredSpin.value = spin.value
+  runs.value = [...runs.value, { kind: 'spin', spin: spin.value }]
+}
+const kerr = computed(() => ({
+  horizon: kerrHorizonRadius(spin.value),
+  ergosphere: kerrErgosphereEquatorialRadius(spin.value),
+  prograde: kerrIscoRadius(spin.value, 'prograde'),
+  retrograde: kerrIscoRadius(spin.value, 'retrograde'),
+}))
+/** Radius scale of the spinning-hole diagram: 5 rₛ to the edge. */
+const kx = (r: number) => r / 5 * 180
 
 const intermediate = computed(() => atLeast(level.value, 'intermediate'))
 const advanced = computed(() => atLeast(level.value, 'advanced'))
@@ -156,18 +181,58 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
           <p class="small muted">{{ tx('Schwarzschild radii') }}: rₛ = 2GM/c²</p>
         </aside>
       </div>
-      <div v-if="runs.length && intermediate" class="card runs">
-        <div class="runs-heading"><h3>{{ tx('Recorded orbits') }}</h3><button class="btn btn-small" type="button" @click="runs = []; latest = null">{{ tx('Clear orbits') }}</button></div>
+      <div v-if="orbitRuns.length && intermediate" class="card runs">
+        <div class="runs-heading"><h3>{{ tx('Recorded orbits') }}</h3><button class="btn btn-small" type="button" @click="clearOrbits">{{ tx('Clear orbits') }}</button></div>
         <div class="table-scroll">
           <table>
             <thead><tr><th>#</th><th>{{ tx('Initial orbital radius') }}</th><th>{{ tx('Angular momentum') }}</th><th>{{ tx('Initial radial velocity') }}</th><th>{{ tx('Periapsis shift per orbit') }}</th></tr></thead>
             <tbody>
-              <tr v-for="(run, i) in runs" :key="i">
+              <tr v-for="(run, i) in orbitRuns" :key="i">
                 <td>{{ i + 1 }}</td><td>{{ fixed(run.radius, 1) }} rₛ</td><td>{{ fixed(run.angular, 3) }}</td><td>{{ fixed(run.radialVelocity, 3) }}</td>
                 <td>{{ run.captured ? tx('Captured') : run.shiftPerOrbit === null ? '—' : deg(run.shiftPerOrbit) }}</td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+      <div v-if="intermediate" class="card spin-card">
+        <h3>{{ tx('A spinning black hole') }}</h3>
+        <p class="small muted">{{ tx('Real black holes spin. Give the same mass a spin, measure the hole, and compare its horizon and innermost stable circular orbits with those of a black hole without spin.') }}</p>
+        <div class="spin-grid">
+          <div>
+            <svg viewBox="0 0 400 400" role="img" :aria-label="tx('A spinning black hole')">
+              <g class="orbit-grid">
+                <circle v-for="r in [1, 2, 3, 4, 5]" :key="r" cx="200" cy="200" :r="kx(r)" />
+              </g>
+              <template v-if="spinShown">
+                <circle class="kerr-ergo" cx="200" cy="200" :r="kx(kerr.ergosphere)" />
+                <circle class="kerr-horizon" cx="200" cy="200" :r="kx(kerr.horizon)" />
+                <circle class="kerr-pro" cx="200" cy="200" :r="kx(kerr.prograde)" />
+                <circle class="kerr-retro" cx="200" cy="200" :r="kx(kerr.retrograde)" />
+                <circle class="kerr-reference" cx="200" cy="200" :r="kx(3)" />
+              </template>
+              <text v-else class="pending-text" x="200" y="40" text-anchor="middle">{{ tx('Measure the hole to draw its radii.') }}</text>
+            </svg>
+            <div v-if="spinShown" class="orbit-legend">
+              <span><i class="legend-kerr-horizon"></i>{{ tx('Horizon') }}</span>
+              <span><i class="legend-kerr-ergo"></i>{{ tx('Ergosphere (equator)') }}</span>
+              <span><i class="legend-kerr-pro"></i>{{ tx('Innermost stable orbit, with the spin') }}</span>
+              <span><i class="legend-kerr-retro"></i>{{ tx('Innermost stable orbit, against the spin') }}</span>
+              <span><i class="legend-kerr-reference"></i>{{ tx('Innermost stable orbit without spin (3 rₛ)') }}</span>
+            </div>
+          </div>
+          <div class="controls">
+            <label class="control-label" for="geodesic-spin"><span>{{ tx('Spin χ') }}</span><strong>{{ fixed(spin, 2) }}</strong></label>
+            <input id="geodesic-spin" v-model.number="spin" type="range" v-bind="SPIN" />
+            <button class="btn btn-primary" type="button" @click="measureSpin">{{ tx('Measure the hole') }}</button>
+            <div v-if="spinShown" class="readouts spin-readouts" aria-live="polite">
+              <div><span>{{ tx('Horizon') }}</span><strong>{{ fixed(kerr.horizon, 2) }} rₛ</strong><small>{{ tx('Without spin') }}: {{ fixed(1, 2) }} rₛ</small></div>
+              <div><span>{{ tx('Innermost stable orbit, with the spin') }}</span><strong>{{ fixed(kerr.prograde, 2) }} rₛ</strong><small>{{ tx('Without spin') }}: {{ fixed(3, 2) }} rₛ</small></div>
+              <div><span>{{ tx('Innermost stable orbit, against the spin') }}</span><strong>{{ fixed(kerr.retrograde, 2) }} rₛ</strong><small>{{ tx('Without spin') }}: {{ fixed(3, 2) }} rₛ</small></div>
+            </div>
+            <p v-else class="pending">{{ tx('Measure the hole to see its radii at this spin.') }}</p>
+            <p class="small muted">{{ tx('χ = cJ/(GM²) runs from 0 (no spin) to 1, the most a black hole can spin. Radii are in Schwarzschild radii of the same mass, in the equatorial plane.') }}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -194,6 +259,11 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
           <h3>{{ tx('Newtonian limit') }}</h3>
           <p>{{ tx('The Newtonian limit is recovered far from the mass, where the relativistic correction becomes small.') }}</p>
           <MathFormula display tex="\ddot r_{\rm GR}=\ddot r_{\rm Newton}-\frac{3L^2}{2r^4}, \qquad \Delta\phi \approx \frac{3\pi r_s}{r} \;\; (r \gg r_s)" />
+          <h3>{{ tx('A spinning black hole: the Kerr solution') }}</h3>
+          <p>{{ tx('In 1963 Roy Kerr found the exact solution of the field equations for a spinning black hole. With the spin χ = cJ/(GM²) and lengths in units of GM/c², its horizon and its innermost stable circular orbits in the equatorial plane are') }}</p>
+          <MathFormula display tex="r_+ = 1+\sqrt{1-\chi^2}, \qquad r_{\rm isco} = 3+Z_2 \mp \sqrt{(3-Z_1)(3+Z_1+2Z_2)}" />
+          <MathFormula display tex="Z_1 = 1+(1-\chi^2)^{1/3}\left[(1+\chi)^{1/3}+(1-\chi)^{1/3}\right], \qquad Z_2=\sqrt{3\chi^2+Z_1^2}" />
+          <p>{{ tx('The upper sign is for an orbit with the spin, the lower for one against it. With χ = 0 both give the Schwarzschild values, a horizon at 2 and a stable orbit at 6, that is 1 rₛ and 3 rₛ.') }}</p>
         </template>
       </section>
     </details>
@@ -222,6 +292,7 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
         </div>
         <h3>{{ tx('What this model assumes') }}</h3>
         <p>{{ tx('The model describes a test particle in the vacuum exterior of a static, spherical, non-rotating mass (Schwarzschild geometry). It uses an equatorial timelike geodesic and ignores the particle’s back-reaction, radiation, other bodies, spin, and the interior of the mass.') }}</p>
+        <p v-if="intermediate">{{ tx('The spinning-hole panel uses closed-form results of the Kerr solution for circular orbits in the equatorial plane; it does not integrate orbits around a spinning hole, or out of that plane.') }}</p>
         <p>{{ tx('The plotted Newtonian curve is a comparison model with the same initial radius, radial velocity and angular momentum; it is not a second relativistic observer.') }}</p>
         <p>{{ tx('The Schwarzschild radius is a horizon, not a solid surface. The exterior-coordinate model is not continued through it.') }}</p>
       </section>
@@ -268,6 +339,22 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
 .controls input[type=range] { width:100%; accent-color:var(--accent); }
 .controls button { margin-top:8px; }
 .runs { margin-top:16px; }
+.spin-card { margin-top:16px; }
+.spin-card h3 { margin:0 0 4px; }
+.spin-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(230px,1fr); gap:16px; align-items:start; margin-top:12px; }
+.spin-grid svg { display:block; width:100%; max-width:400px; margin:0 auto; }
+.spin-readouts { grid-template-columns:1fr; }
+.spin-readouts small { display:block; margin-top:2px; color:var(--text-muted); font-size:.75rem; }
+.kerr-ergo { fill:var(--surface-2); stroke:var(--text-muted); stroke-dasharray:2 3; }
+.kerr-horizon { fill:var(--text); }
+.kerr-pro,.kerr-retro,.kerr-reference { fill:none; stroke-width:2.4; }
+.kerr-pro { stroke:var(--accent); }
+.kerr-retro { stroke:var(--accent); stroke-dasharray:8 4; }
+.kerr-reference { stroke:var(--text-muted); stroke-dasharray:3 4; stroke-width:1.5; }
+.orbit-legend .legend-kerr-horizon { border-top:6px solid var(--text); }
+.orbit-legend .legend-kerr-ergo { border-color:var(--text-muted); border-top-style:dotted; }
+.orbit-legend .legend-kerr-retro { border-top-style:dashed; }
+.orbit-legend .legend-kerr-reference { border-color:var(--text-muted); border-top-style:dotted; }
 .runs-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .runs-heading h3 { margin:0; }
 .table-scroll { overflow-x:auto; }
@@ -276,5 +363,5 @@ th, td { white-space:nowrap; }
 .btn-small { min-height:32px; padding:0 10px; font-size:.85rem; }
 .small { font-size:.85rem; margin:0; }
 .nav-links { display:inline-flex; flex-wrap:wrap; gap:16px; }
-@media(max-width:760px) { .experiment-grid { grid-template-columns:1fr; } }
+@media(max-width:760px) { .experiment-grid,.spin-grid { grid-template-columns:1fr; } }
 </style>

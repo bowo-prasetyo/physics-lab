@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { LEVELS } from '@/levels'
 import type { Prediction } from '@/experiments/prediction'
 import { calculateForceLab, type ForceLabInput } from '@/physics/forceLab'
-import { calculateLengthContraction, calculateMomentumCollision, workOnForceLabBlock } from '@/physics'
+import { calculateLengthContraction, calculateMomentumCollision, workOnForceLabBlock, kerrHorizonRadius, kerrIscoRadius } from '@/physics'
 import * as force from './force-lab/predictions'
 import * as length from './length-contraction/predictions'
 import * as momentum from './momentum-collisions/predictions'
@@ -132,7 +132,7 @@ describe('Momentum predictions', () => {
 describe('Geodesic Motion predictions', () => {
   const orbit = (radius: number, angular: number, radialVelocity = 0): geodesic.OrbitRun => {
     const relativistic = calculateGeodesic({ initialRadius: radius, angularMomentumFactor: angular, radialVelocity, ...integrationFor(radius) })
-    return { radius, angular, radialVelocity, captured: relativistic.captured, periapses: relativistic.periapses, shiftPerOrbit: relativistic.captured ? null : periapsisShiftPerOrbit(relativistic) }
+    return { kind: 'orbit', radius, angular, radialVelocity, captured: relativistic.captured, periapses: relativistic.periapses, shiftPerOrbit: relativistic.captured ? null : periapsisShiftPerOrbit(relativistic) }
   }
 
   it('has a question for every level', () => checkBank(geodesic.PREDICTIONS))
@@ -165,5 +165,24 @@ describe('Geodesic Motion predictions', () => {
     expect(geodesic.observedDistanceTrend([orbit(8, 0.985), orbit(9, 0.985)])).toBe(false)
     expect(geodesic.observedWeakField([orbit(10, 0.995)])).toBe(true)
     expect(geodesic.observedWeakField([orbit(8, 0.995)])).toBe(false)
+  })
+
+  it('keeps spinning-hole measurements apart from orbit runs', () => {
+    const fast: geodesic.SpinRun = { kind: 'spin', spin: 0.95 }
+    expect(geodesic.observedAccelerometers([fast])).toBe(false)
+    expect(geodesic.observedPerturbedOrbit([fast])).toBe(false)
+    expect(geodesic.observedFastSpin([fast])).toBe(true)
+    expect(geodesic.observedFastSpin([{ kind: 'spin', spin: 0.5 }])).toBe(false)
+    expect(geodesic.observedFastSpin([orbit(8, 1)])).toBe(false)
+    expect(geodesic.fastSpinHint([{ kind: 'spin', spin: 0.5 }])).not.toBeNull()
+    expect(geodesic.fastSpinHint([])).toBeNull()
+  })
+
+  it('quotes the Kerr radii the spin questions rely on', () => {
+    expect(kerrHorizonRadius(1)).toBe(0.5)
+    expect(kerrIscoRadius(0.9, 'prograde')).toBeLessThan(1.2)
+    expect(kerrIscoRadius(0.99, 'prograde')).toBeLessThan(1)
+    expect(kerrIscoRadius(1, 'retrograde')).toBeCloseTo(4.5, 10)
+    expect(kerrIscoRadius(1, 'retrograde') / kerrIscoRadius(1, 'prograde')).toBeCloseTo(9, 10)
   })
 })
