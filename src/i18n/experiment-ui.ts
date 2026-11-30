@@ -5,6 +5,21 @@ import type { Locale } from './locales'
  * Physics values, units, IDs and calculations are deliberately not transformed.
  */
 const text: Record<string, readonly [string, string]> = {
+  "Light from a distant galaxy": ["Cahaya dari galaksi jauh", "遠い銀河からの光"],
+  "In our universe: light that set off from a galaxy some time ago and reaches us today. Three different distances describe it.": ["Di alam semesta kita: cahaya yang berangkat dari sebuah galaksi beberapa waktu lalu dan sampai kepada kita hari ini. Tiga jarak yang berbeda menggambarkannya.", "私たちの宇宙で、ある銀河から少し前に出発し、今日私たちに届く光です。3 つの異なる距離で表されます。"],
+  "The light set off this long ago": ["Cahaya berangkat selama ini yang lalu", "光が出発したのはこれだけ前"],
+  "Distance when the light left": ["Jarak saat cahaya berangkat", "光が出発したときの距離"],
+  "Distance the light travelled (look-back time × c)": ["Jarak yang ditempuh cahaya (waktu tengok-balik × c)", "光が進んだ距離（さかのぼり時間 × c）"],
+  "Distance now": ["Jarak sekarang", "現在の距離"],
+  "Redshift of this light, z": ["Pergeseran merah cahaya ini, z", "この光の赤方偏移 z"],
+  "Farthest matter whose light can have reached us, its distance now": ["Materi terjauh yang cahayanya dapat sampai kepada kita, jaraknya sekarang", "光が私たちに届きうる最も遠い物質の、現在の距離"],
+  "Event horizon: light we send now reaches only galaxies closer than": ["Horizon peristiwa: cahaya yang kita kirim sekarang hanya sampai ke galaksi yang lebih dekat daripada", "事象の地平線：今送った光が届くのは、これより近い銀河だけ"],
+  "A message sent now to the distant galaxy above": ["Pesan yang dikirim sekarang ke galaksi jauh di atas", "上の遠い銀河へ今送るメッセージ"],
+  "arrives, eventually": ["akhirnya sampai", "いつかは届く"],
+  "never arrives": ["tidak pernah sampai", "決して届かない"],
+  "Under “Light from a distant galaxy”, move the look-back time to the oldest light (13.5 billion years or more) and read its distance now.": ["Di bagian “Cahaya dari galaksi jauh”, geser waktu tengok-balik ke cahaya tertua (13,5 miliar tahun atau lebih), lalu baca jaraknya sekarang.", "「遠い銀河からの光」で、さかのぼり時間を最も古い光（135 億年以上）に動かし、その現在の距離を読みましょう。"],
+  "Set the look-back time to 10 billion years and compare the three distances.": ["Atur waktu tengok-balik ke 10 miliar tahun, lalu bandingkan ketiga jarak.", "さかのぼり時間を 100 億年にして、3 つの距離を比べましょう。"],
+  "Move the distant galaxy to 20 billion light-years today, and read under “Light from a distant galaxy” whether a message sent now can reach it.": ["Pindahkan galaksi jauh ke 20 miliar tahun cahaya hari ini, lalu baca di bagian “Cahaya dari galaksi jauh” apakah pesan yang dikirim sekarang dapat sampai ke sana.", "遠い銀河を現在 200 億光年の距離に動かし、「遠い銀河からの光」で、今送るメッセージが届くかどうかを読みましょう。"],
   "Now release the same pendulum from 40° or more and compare the measured period with the formula again.": ["Sekarang lepaskan pendulum yang sama dari 40° atau lebih, lalu bandingkan lagi periode terukur dengan rumusnya.", "次は同じ振り子を 40° 以上から放し、測定した周期をもう一度公式と比べましょう。"],
   "Release the pendulum from between 20° and 25°, compare the measured period with the small-swing formula, then try 40° or more.": ["Lepaskan pendulum dari antara 20° dan 25°, bandingkan periode terukur dengan rumus ayunan kecil, lalu coba 40° atau lebih.", "振り子を 20° から 25° の間で放し、測定した周期を小振幅の公式と比べてから、40° 以上でも試しましょう。"],
   "Measured frequency f = 1/T": ["Frekuensi terukur f = 1/T", "測定した振動数 f = 1/T"],

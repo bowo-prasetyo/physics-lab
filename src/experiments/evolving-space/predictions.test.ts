@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LEVELS } from '@/levels'
+import { localizeExperimentText } from '@/i18n/experiment-ui'
 import {
   OUR_ACCELERATION_TIME,
   PREDICTIONS,
@@ -100,5 +101,34 @@ describe('the breakdown prediction', () => {
     expect(observedBreakdown(record([], [{ model: 'our', t: 0 }]))).toBe(true)
     expect(observedBreakdown(record([], [{ model: 'our', t: 13.8 }]))).toBe(false)
     expect(observedBreakdown(record([], [{ model: 'lambda', t: -20 }]))).toBe(false)
+  })
+})
+
+describe('distances and horizons', () => {
+  const withLookbacks = (lookbacks: number[]): SpaceRecord => ({ runs: [], snapshots: [], lookbacks })
+
+  it('observable universe: needs the oldest light (13.5 Gyr or more)', async () => {
+    const { observedOldestLight, oldestLightHint } = await import('./predictions')
+    expect(observedOldestLight(withLookbacks([5, 13.6]))).toBe(true)
+    expect(observedOldestLight(withLookbacks([5, 13]))).toBe(false)
+    expect(oldestLightHint(withLookbacks([5]))).toMatch(/13\.5/)
+    expect(localizeExperimentText(oldestLightHint(withLookbacks([5])), 'ja')).not.toBe(oldestLightHint(withLookbacks([5])))
+  })
+
+  it('three distances: needs light about 10 Gyr old', async () => {
+    const { observedTenBillion, tenBillionHint } = await import('./predictions')
+    expect(observedTenBillion(withLookbacks([10]))).toBe(true)
+    expect(observedTenBillion(withLookbacks([8, 12]))).toBe(false)
+    expect(localizeExperimentText(tenBillionHint(withLookbacks([8])), 'id')).not.toBe(tenBillionHint(withLookbacks([8])))
+  })
+
+  it('event horizon: needs the distant galaxy beyond about 16.6 Gly today', async () => {
+    const { OUR_EVENT_HORIZON, observedBeyondHorizon, beyondHorizonHint } = await import('./predictions')
+    expect(OUR_EVENT_HORIZON).toBeCloseTo(16.6, 1)
+    expect(observedBeyondHorizon(record([], [{ target: 20 }]))).toBe(true)
+    expect(observedBeyondHorizon(record([], [{ target: 15 }]))).toBe(false)
+    const hint = beyondHorizonHint(record([], [{ target: 5 }]))
+    expect(hint).toMatch(/20 billion/)
+    expect(localizeExperimentText(hint, 'ja')).not.toBe(hint)
   })
 })
