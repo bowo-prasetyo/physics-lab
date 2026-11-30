@@ -78,6 +78,9 @@ const EVIDENCE: Readonly<Record<string, Evidence>> = {
   'Limits of classical evolution as the scale factor approaches zero': [['/cosmology/evolving-space', 'breakdown']],
   'Accelerating and decelerating expansion': [['/cosmology/evolving-space', 'acceleration']],
   'The Hubble diagram: estimating H₀ from scattered data': [['/cosmology/evolving-space', 'hubble-diagram'], ['/cosmology/evolving-space', 'estimate']],
+  'Inferring parameters from real measurements: fitting Pantheon+ supernovae': [['/cosmology/evolving-space', 'supernovae'], ['/cosmology/evolving-space', 'matter-fraction']],
+  'The early universe: what tests each era, from the CMB to the Planck temperature': [['/cosmology/evolving-space', 'first-minutes'], ['/cosmology/evolving-space', 'breakdown']],
+  'The horizon problem and why inflation is proposed': [['/cosmology/evolving-space', 'horizon-problem']],
 }
 
 describe('coverage claims are backed by experiments', () => {

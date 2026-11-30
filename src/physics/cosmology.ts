@@ -288,3 +288,47 @@ export function eventHorizon(c: Cosmology): number {
   // Beyond x = 40 (a ≈ 2 × 10¹⁷) the integrand e^(−x)/H is below 10⁻¹⁷ of its value today.
   return simpson((x) => 1 / (Math.exp(x) * hubbleRate(c, Math.exp(x))), 0, 40, 8000)
 }
+
+/** Scale factor below which radiation alone sets the expansion closely enough for the closed form t = a²/(2H₀√Ωᵣ). */
+const A_RADIATION_ONLY = 1e-8
+
+/**
+ * Time since a = 0 (Gyr) when the scale factor was a: t = ∫₀ᵃ da′ / (a′ H(a′)).
+ * Below a = 10⁻⁸ the expansion is radiation-dominated and the integral is the
+ * closed form a²/(2H₀√Ωᵣ). The model keeps today's particle content, so times
+ * before about a second are indicative only.
+ */
+export function cosmicTime(c: Cosmology, a: number): number {
+  validateCosmology(c)
+  validateScaleFactor(a)
+  if (c.omegaR <= 0) throw new RangeError('the early-time closed form needs radiation (Ωᵣ > 0)')
+  const h0 = hubbleRateToday(c)
+  const early = Math.min(a, A_RADIATION_ONLY)
+  const closed = early ** 2 / (2 * h0 * Math.sqrt(c.omegaR))
+  if (a <= A_RADIATION_ONLY) return closed
+  return closed + simpson((x) => 1 / hubbleRate(c, Math.exp(x)), Math.log(A_RADIATION_ONLY), Math.log(a))
+}
+
+/** Scale factor when the background radiation had temperature T (K): a = T₀/T. */
+export function scaleFactorAtTemperature(temperature: number): number {
+  if (!(Number.isFinite(temperature) && temperature >= CMB_TEMPERATURE_TODAY)) throw new RangeError('temperature must be at least today’s')
+  return CMB_TEMPERATURE_TODAY / temperature
+}
+
+/**
+ * The horizon problem. Comoving distance light could cover from a = 0 until
+ * the scale factor a (Gly), in a model without inflation.
+ */
+export function comovingHorizonAt(c: Cosmology, a: number): number {
+  return particleHorizon(c) - comovingDistance(c, a)
+}
+
+/**
+ * Angle on our sky today (degrees) of the horizon at the moment light left a
+ * source at scale factor a: θ = χ_h(a)/χ(a) in a flat model. Two points on
+ * that light's sky farther apart than this had never been in contact by then,
+ * unless something like inflation preceded the model's early history.
+ */
+export function horizonAngleAt(c: Cosmology, a: number): number {
+  return (comovingHorizonAt(c, a) / comovingDistance(c, a)) * (180 / Math.PI)
+}

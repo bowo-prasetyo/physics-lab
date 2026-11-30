@@ -25,7 +25,51 @@ const merged = (records: readonly SpaceRecord[]): SpaceRecord => ({
   snapshots: records.flatMap((r) => r.snapshots),
   hubbleCounts: records.flatMap((r) => r.hubbleCounts ?? []),
   lookbacks: records.flatMap((r) => r.lookbacks ?? []),
+  fits: records.flatMap((r) => r.fits ?? []),
+  eras: records.flatMap((r) => r.eras ?? []),
+  horizons: records.flatMap((r) => r.horizons ?? []),
 })
+
+/** Fitted the matter-only model (Ωₘ = 1) to the supernovae. */
+export function observedSupernovae(record: SpaceRecord): boolean {
+  return (record.fits ?? []).some((m) => m >= 0.995)
+}
+
+export function supernovaeHint(record: SpaceRecord): string | null {
+  if (observedSupernovae(record) || (record.fits ?? []).length === 0) return null
+  return 'Set matter to 1.00 (no dark energy) and fit the model to the supernovae.'
+}
+
+/** Fitted a model with Ωₘ between 0.28 and 0.38, and compared it with one at least 0.1 away. */
+export function observedMatterFraction(record: SpaceRecord): boolean {
+  const fits = record.fits ?? []
+  return fits.some((m) => m >= 0.28 && m <= 0.38 && fits.some((n) => Math.abs(n - m) >= 0.1))
+}
+
+export function matterFractionHint(record: SpaceRecord): string | null {
+  if (observedMatterFraction(record) || (record.fits ?? []).length === 0) return null
+  return 'Fit several matter fractions and find the one with the smallest misfit χ².'
+}
+
+/** Went back to the era of the first nuclei. */
+export function observedFirstMinutes(record: SpaceRecord): boolean {
+  return (record.eras ?? []).includes('nuclei')
+}
+
+export function firstMinutesHint(record: SpaceRecord): string | null {
+  if (observedFirstMinutes(record) || (record.eras ?? []).length === 0) return null
+  return 'Go back to “The first nuclei” and read what tests that era.'
+}
+
+/** Measured the horizon for the CMB's light (z ≥ 1000). */
+export function observedHorizonProblem(record: SpaceRecord): boolean {
+  return (record.horizons ?? []).some((z) => z >= 1000)
+}
+
+export function horizonProblemHint(record: SpaceRecord): string | null {
+  if (observedHorizonProblem(record) || (record.horizons ?? []).length === 0) return null
+  return 'Choose the CMB’s light (z = 1090) and measure the horizon.'
+}
 
 /** Our universe’s event horizon today (Gly): about 16.6. */
 export const OUR_EVENT_HORIZON = eventHorizon(cosmologyById('our'))
@@ -410,5 +454,69 @@ export const PREDICTIONS: readonly Prediction<SpaceRecord>[] = [
       'In our universe the expansion is speeding up, driven by dark energy. Light we send now can only ever reach galaxies that are closer than about 16.6 billion light-years today: the event horizon. Beyond it, the space between us and the galaxy grows so fast, for ever, that the message never catches up. By the same argument, nothing that happens there now will ever be seen here. In a universe whose expansion keeps slowing down, there is no event horizon: every message arrives in the end. This is a prediction of the ΛCDM model, which assumes dark energy stays constant into the far future.',
     observed: (r) => observedBeyondHorizon(merged(r)),
     hint: (r) => beyondHorizonHint(merged(r)),
+  },
+  {
+    id: 'supernovae',
+    minLevel: 'intermediate',
+    question: 'Some exploding stars, Type Ia supernovae, all reach nearly the same peak brightness, so how bright one looks tells you how far away it is. Compared with a universe whose expansion has only ever slowed down (matter only), supernovae about 5 billion light-years away look…',
+    task: 'In “Measured: distant supernovae”, set matter to 1.00 (no dark energy), fit the model, and compare it with the measured supernovae at large redshift.',
+    options: [
+      { id: 'fainter', label: 'Fainter: they are farther away than a slowing universe allows' },
+      { id: 'brighter', label: 'Brighter: gravity has pulled them closer' },
+      { id: 'same', label: 'Just as bright as a slowing universe predicts' },
+    ],
+    correct: 'fainter',
+    explanation:
+      'Matched to the nearby supernovae, the matter-only model predicts supernovae near redshift 0.5 about 0.3 magnitudes brighter than they are measured: they are about a quarter fainter, and so about 15% farther away. Their light has travelled for longer than a slowing universe allows, because the expansion has sped up. Two teams found this in 1998 (Riess et al.; Perlmutter et al.), and it earned the 2011 Nobel Prize in Physics. These points are 1 580 real supernovae from the Pantheon+ compilation, grouped by redshift.',
+    observed: (r) => observedSupernovae(merged(r)),
+    hint: (r) => supernovaeHint(merged(r)),
+  },
+  {
+    id: 'matter-fraction',
+    minLevel: 'advanced',
+    question: 'Assume the universe is flat and contains only matter and dark energy. Fit that model to the supernovae. The best fit has matter making up…',
+    task: 'Fit several matter fractions, including one between 0.28 and 0.38, and compare their misfit χ².',
+    options: [
+      { id: 'third', label: 'About a third, with dark energy the other two thirds' },
+      { id: 'all', label: 'All of it: dark energy only adds a small correction' },
+      { id: 'none', label: 'Almost none: the supernovae need dark energy alone' },
+    ],
+    correct: 'third',
+    explanation:
+      'The misfit is smallest near Ωₘ ≈ 0.33. The published Pantheon+ analysis, with all the correlations and systematic uncertainties this panel leaves out, finds Ωₘ = 0.334 ± 0.018; the cosmic microwave background, a completely different measurement, gives 0.315 ± 0.007 (Planck 2018). This is inference: a parameter is the value that makes a model agree best with data, and it is only as good as the model’s assumptions. Here those are a flat universe, a dark energy that stays constant, and supernovae that are as alike at large distances as nearby.',
+    observed: (r) => observedMatterFraction(merged(r)),
+    hint: (r) => matterFractionHint(merged(r)),
+  },
+  {
+    id: 'first-minutes',
+    minLevel: 'intermediate',
+    question: 'Cosmologists are confident about what happened when the universe was only a few minutes old. What evidence reaches back that far?',
+    task: 'In “How far back can we test it?”, go back to “The first nuclei” and read what tests that era.',
+    options: [
+      { id: 'elements', label: 'The amounts of helium and deuterium made then, which we measure today' },
+      { id: 'light', label: 'Light from that time, which telescopes see directly' },
+      { id: 'none', label: 'None: everything before the first stars is extrapolation' },
+    ],
+    correct: 'elements',
+    explanation:
+      'No light reaches us from the first minutes: the universe was opaque until about 380 000 years, when the light we now see as the cosmic microwave background set off. The evidence from the first minutes is a relic. In about three minutes, at around a billion degrees, protons and neutrons fused into the lightest nuclei, and the model predicts how much: about a quarter of the mass in helium, and a few deuterium nuclei for every 100 000 hydrogen. The oldest gas we can measure matches. Earlier still, the laws are tested in particle colliders but the universe itself leaves no direct trace; near the Planck temperature, no tested physics applies at all.',
+    observed: (r) => observedFirstMinutes(merged(r)),
+    hint: (r) => firstMinutesHint(merged(r)),
+  },
+  {
+    id: 'horizon-problem',
+    minLevel: 'advanced',
+    question: 'The cosmic microwave background has the same temperature in every direction, to about 1 part in 100 000. In the model with no inflation, how far apart on our sky could two spots be and still have exchanged any signal before that light left?',
+    task: 'In “The horizon problem”, choose the CMB’s light (z = 1090) and measure the horizon.',
+    options: [
+      { id: 'degree', label: 'About a degree: far smaller than the sky' },
+      { id: 'whole', label: 'Any distance: everything was together at the Big Bang' },
+      { id: 'half', label: 'About half the sky' },
+    ],
+    correct: 'degree',
+    explanation:
+      'By the time the CMB’s light left, light could have crossed only a region that now spans about a degree of our sky. Spots farther apart had never been in contact, yet they have the same temperature: the horizon problem. The Big Bang was not one point that everything left together; in the model, all of space was already there, just denser. Inflation proposes a very brief, very fast accelerating expansion before the hot early universe, which would have taken one small region in contact and stretched it across everything we see. It also predicts a nearly flat universe and fluctuations of almost equal strength on all scales, as measured (Planck 2018: nₛ = 0.965 ± 0.004). Its other clear prediction, primordial gravitational waves, has not yet been seen, and other proposals exist: inflation is the leading explanation, not established physics.',
+    observed: (r) => observedHorizonProblem(merged(r)),
+    hint: (r) => horizonProblemHint(merged(r)),
   },
 ]

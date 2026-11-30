@@ -32,5 +32,6 @@ export * from './timeDilationData'
 export * from './kerr'
 export * from './gravitationalWaves'
 export * from './collapse'
+export * from './supernovae'
 
 export * from './energy'

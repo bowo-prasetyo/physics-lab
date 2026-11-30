@@ -103,7 +103,16 @@ export interface SpaceRecord {
   readonly hubbleCounts?: readonly number[]
   /** Look-back times (Gyr) the learner set in “Light from a distant galaxy”. */
   readonly lookbacks?: readonly number[]
+  /** Matter fractions Ωₘ of the flat models fitted in “Measured: distant supernovae”. */
+  readonly fits?: readonly number[]
+  /** Eras visited in “How far back can we test it?”. */
+  readonly eras?: readonly EraId[]
+  /** Redshifts of the light whose horizon was measured in “The horizon problem”. */
+  readonly horizons?: readonly number[]
 }
+
+/** Eras of the early universe, each set by the temperature of its radiation. */
+export type EraId = 'cmb' | 'nuclei' | 'colliders' | 'planck'
 
 /** Look-back time of the light in “Light from a distant galaxy” (Gyr, in our universe). */
 export const LOOKBACK_RANGE = { min: 0.5, max: 13.7, step: 0.1 } as const
