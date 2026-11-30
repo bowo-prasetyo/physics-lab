@@ -30,8 +30,8 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 |---|---|---|---|---|---|
 | 1.1 | Describe an object's position relative to a stated origin and coordinate system. | `/space/space-vs-time#rest` `/space/displacement-3d#shift` | — | covered | — |
 | 1.2 | Distinguish distance travelled (path length) from displacement (change in position). | `/space/displacement-3d#round-trip` `/space/displacement-3d#triangle` `/space/space-vs-time#reverse` | — | covered | — |
-| 1.3 | Represent position and displacement using components in one, two, or three dimensions. | `/space/displacement-3d#diagonal` `/space/displacement-3d#rotation` | — | covered | Components are read in 3D; no prediction is set in 1D or 2D components on their own. |
-| 1.4 | Explain how a change of coordinate origin or orientation changes coordinate descriptions without changing the underlying geometric displacement. | `/space/displacement-3d#shift` `/space/displacement-3d#rotation` | — | covered | — |
+| 1.3 | Represent position and displacement using components in one, two, or three dimensions. | `/space/displacement-3d#diagonal` `/space/displacement-3d#rotation` `/space/displacement-3d#flat` `/space/displacement-3d#turned-components` | — | covered | No prediction is set in 1D components on their own; *Space versus time* uses 1D positions throughout. |
+| 1.4 | Explain how a change of coordinate origin or orientation changes coordinate descriptions without changing the underlying geometric displacement. | `/space/displacement-3d#shift` `/space/displacement-3d#rotation` `/space/displacement-3d#turned-components` | — | covered | — |
 | 1.5 | Use diagrams, vectors, and the Pythagorean relationship or dot product, at an appropriate level, to reason about spatial measurements. | `/space/displacement-3d#diagonal` `/space/displacement-3d#angle-z` | — | covered | — |
 | 1.6 | Read velocity as the slope of a position–time graph. | `/space/space-vs-time#double` | — | covered | — |
 

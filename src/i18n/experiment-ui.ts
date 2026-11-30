@@ -5,6 +5,10 @@ import type { Locale } from './locales'
  * Physics values, units, IDs and calculations are deliberately not transformed.
  */
 const text: Record<string, readonly [string, string]> = {
+  "4 east, 3 north": ["4 timur, 3 utara", "東へ 4・北へ 3"],
+  "Stay on the ground (no moves along z): move 4 m east and 3 m north, or load “4 east, 3 north”, and use the “From above” view.": ["Tetap di permukaan tanah (tanpa gerak sepanjang z): bergeraklah 4 m ke timur dan 3 m ke utara, atau muat “4 timur, 3 utara”, lalu gunakan tampilan “Dari atas”.", "地面にとどまり（z 方向には動かない）、東へ 4 m、北へ 3 m 移動するか「東へ 4・北へ 3」を読み込んで、「上から」の視点を使いましょう。"],
+  "From the start, move 4 m east only (four moves along +x), so the displacement is 4 m along x.": ["Dari titik awal, bergeraklah 4 m ke timur saja (empat langkah sepanjang +x), sehingga perpindahannya 4 m sepanjang x.", "出発点から東へ 4 m だけ移動し（+x 方向に 4 回）、変位を x 方向に 4 m にしましょう。"],
+  "Now turn the second coordinate system’s axes by +30° about z (no tilt) and read Δr′.": ["Sekarang putar sumbu sistem koordinat kedua sebesar +30° terhadap z (tanpa kemiringan), lalu baca Δr′.", "次に 2 つ目の座標系の軸を z 軸のまわりに +30° 回し（傾けずに）、Δr′ を読みましょう。"],
   "Light from a distant galaxy": ["Cahaya dari galaksi jauh", "遠い銀河からの光"],
   "In our universe: light that set off from a galaxy some time ago and reaches us today. Three different distances describe it.": ["Di alam semesta kita: cahaya yang berangkat dari sebuah galaksi beberapa waktu lalu dan sampai kepada kita hari ini. Tiga jarak yang berbeda menggambarkannya.", "私たちの宇宙で、ある銀河から少し前に出発し、今日私たちに届く光です。3 つの異なる距離で表されます。"],
   "The light set off this long ago": ["Cahaya berangkat selama ini yang lalu", "光が出発したのはこれだけ前"],

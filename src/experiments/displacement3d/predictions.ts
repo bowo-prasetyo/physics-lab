@@ -71,6 +71,33 @@ export function angleWithZHint(ss: readonly JourneySnapshot[]): string | null {
   return 'From the start, move 3 m along x, 4 m along y and 12 m up along z (or load “3, 4, 12 diagonal”), then read the angle with the z-axis.'
 }
 
+const close = (a: number, b: number) => Math.abs(a - b) < 1e-9
+
+/** A journey in the flat x–y plane whose displacement has components 4 m and 3 m (either way round, either direction). */
+export function observedFlat(ss: readonly JourneySnapshot[]): boolean {
+  return ss.some((s) => {
+    const c = [Math.abs(s.displacement.x), Math.abs(s.displacement.y)].sort((a, b) => a - b)
+    return close(s.displacement.z, 0) && close(c[0] as number, 3) && close(c[1] as number, 4)
+  })
+}
+
+export function flatHint(ss: readonly JourneySnapshot[]): string | null {
+  if (observedFlat(ss) || ss.length === 0) return null
+  return 'Stay on the ground (no moves along z): move 4 m east and 3 m north, or load “4 east, 3 north”, and use the “From above” view.'
+}
+
+/** A displacement of exactly 4 m along +x, seen in axes turned by +30° about z (and not tilted). */
+export function observedTurnedComponents(ss: readonly JourneySnapshot[]): boolean {
+  return ss.some((s) => close(s.displacement.x, 4) && close(s.displacement.y, 0) && close(s.displacement.z, 0) && s.frame.yawDeg === 30 && s.frame.pitchDeg === 0)
+}
+
+export function turnedComponentsHint(ss: readonly JourneySnapshot[]): string | null {
+  if (observedTurnedComponents(ss) || ss.length === 0) return null
+  const along = ss.some((s) => close(s.displacement.x, 4) && close(s.displacement.y, 0) && close(s.displacement.z, 0))
+  if (!along) return 'From the start, move 4 m east only (four moves along +x), so the displacement is 4 m along x.'
+  return 'Now turn the second coordinate system’s axes by +30° about z (no tilt) and read Δr′.'
+}
+
 export const PREDICTIONS: readonly Prediction<JourneySnapshot>[] = [
   {
     id: 'round-trip',
@@ -90,6 +117,39 @@ export const PREDICTIONS: readonly Prediction<JourneySnapshot>[] = [
       'is the straight arrow from start to finish.',
     observed: observedRoundTrip,
     hint: roundTripHint,
+  },
+  {
+    id: 'flat',
+    minLevel: 'beginner',
+    question: 'On flat ground you walk 4 m east, then 3 m north. How far are you from where you started, in a straight line?',
+    task: 'Without moving up or down, move 4 m east and 3 m north (or load “4 east, 3 north”). Use the “From above” view to see the flat x–y plane, and read the size of the displacement.',
+    options: [
+      { id: 'seven', label: '7 m: 4 + 3' },
+      { id: 'five', label: '5 m' },
+      { id: 'one', label: '1 m: 4 − 3' },
+    ],
+    correct: 'five',
+    explanation:
+      'The two moves are at right angles, so they are the two short sides of a right-angled triangle, and the straight line back is its longest side: √(4² + 3²) = √25 = 5 m. The displacement’s components are 4 m along x and 3 m along y; its size comes from Pythagoras, not from adding them. You walked 7 m, but that is the distance travelled, not the displacement. In three dimensions the same idea adds a third square, as in “3, 4, 12 diagonal”.',
+    observed: observedFlat,
+    hint: flatHint,
+  },
+  {
+    id: 'turned-components',
+    minLevel: 'intermediate',
+    question: 'Your displacement is 4 m along x. You turn the second coordinate system’s axes by 30° about z. What are its components along the new axes, (x′, y′)?',
+    task: 'Move 4 m east only, so Δr = (4, 0, 0). Turn the second system’s axes by +30° about z, with no tilt, and read Δr′. The “From above” view shows both sets of axes in the plane.',
+    options: [
+      { id: 'cos-sin', label: '(3.46, −2.00) m' },
+      { id: 'unchanged', label: '(4.00, 0) m: the arrow has not moved' },
+      { id: 'swapped', label: '(2.00, −3.46) m' },
+      { id: 'sign', label: '(3.46, +2.00) m' },
+    ],
+    correct: 'cos-sin',
+    explanation:
+      'Each new component is the part of the arrow along a new axis: x′ = 4 cos 30° ≈ 3.46 m and y′ = −4 sin 30° = −2.00 m. The y′ component is negative because turning the axes anticlockwise makes the arrow point clockwise of the new x′ axis. Swapping cos and sin, or forgetting the minus sign, are the usual slips. Nothing about the arrow itself changed: its length is still √(3.46² + 2.00²) = 4 m. The components are a description that depends on the axes; the displacement does not.',
+    observed: observedTurnedComponents,
+    hint: turnedComponentsHint,
   },
   {
     id: 'diagonal',

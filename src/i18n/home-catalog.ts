@@ -26,7 +26,7 @@ interface CatalogueCopy {
 const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
   id: {
     modules: {
-      1: { title: 'Memahami ruang', role: 'Di mana benda berada: posisi, jarak, dan perpindahan, serta mana yang bergantung pada pilihan koordinat Anda.', plannedTopics: ['Geometri koordinat 2D dan transformasi secara lebih mendalam', 'Pengukuran dan geometri ruang di luar contoh vektor saat ini'] },
+      1: { title: 'Memahami ruang', role: 'Di mana benda berada: posisi, jarak, dan perpindahan, serta mana yang bergantung pada pilihan koordinat Anda.', plannedTopics: ['Pengukuran dan geometri ruang di luar contoh vektor saat ini'] },
       2: { title: 'Memahami waktu', role: 'Cara waktu diukur: setiap jam adalah proses fisika yang berulang, dan ketepatannya bergantung pada fisika di baliknya.', plannedTopics: ['Pengukuran waktu presisi secara lebih mendalam: jam atom dan jam optik, penuaan, dan penyebab pergeseran lainnya'] },
       3: { title: 'Memahami gerak', role: 'Bagaimana gerak dalam ruang berubah terhadap waktu, dan mengapa: gaya, momentum, dan kerangka acuan. Gambaran Newton inilah yang kelak direvisi oleh relativitas.', plannedTopics: [] },
       4: { title: 'Relativitas khusus', role: 'Mendekati kecepatan cahaya, pengukuran waktu dan panjang bergantung pada pengamat, dan ruang serta waktu menyatu menjadi ruang-waktu.', plannedTopics: ['Hubungan yang lebih jelas antara pengukuran kerangka inersial dan bukti eksperimen'] },
@@ -53,7 +53,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
   },
   ja: {
     modules: {
-      1: { title: '空間を理解する', role: '物はどこにあるか：位置、距離、変位、そしてそのうちどれが座標の選び方に左右されるか。', plannedTopics: ['2次元座標幾何と変換のより詳しい学習', '現在のベクトル例を超えた空間測定と幾何'] },
+      1: { title: '空間を理解する', role: '物はどこにあるか：位置、距離、変位、そしてそのうちどれが座標の選び方に左右されるか。', plannedTopics: ['現在のベクトル例を超えた空間測定と幾何'] },
       2: { title: '時間を理解する', role: '時間はどう測るのか：どの時計も繰り返す物理過程であり、その精度は背後にある物理で決まります。', plannedTopics: ['精密な時間計測をより深く：原子時計と光時計、経年変化、その他のずれの原因'] },
       3: { title: '運動を理解する', role: '空間内の運動が時間とともにどう変わり、それはなぜか：力、運動量、基準系。このニュートン的な描像を、のちに相対性理論が修正します。', plannedTopics: [] },
       4: { title: '特殊相対性理論', role: '光速に近づくと、時間と長さの測定は観測者によって変わり、空間と時間は時空へと結び付きます。', plannedTopics: ['慣性系での測定と実験的証拠の明確な関連付け'] },

@@ -34,6 +34,7 @@ export const PRESETS: readonly Preset[] = [
   { id: 'round-trip', label: 'Round trip', points: [vec3(), vec3(3, 0, 0), vec3(3, 4, 0), vec3(3, 4, 2), vec3()] },
   { id: 'diagonal', label: '3, 4, 12 diagonal', points: [vec3(), vec3(3, 0, 0), vec3(3, 4, 0), vec3(3, 4, 12)] },
   { id: 'staircase', label: 'Staircase', points: [vec3(), vec3(2, 0, 0), vec3(2, 0, 1), vec3(4, 0, 1), vec3(4, 0, 2), vec3(6, 0, 2), vec3(6, 0, 3)] },
+  { id: 'flat', label: '4 east, 3 north', points: [vec3(), vec3(4, 0, 0), vec3(4, 3, 0)] },
 ]
 
 /** What the predictions need: the state of the journey and frame at one moment. */
