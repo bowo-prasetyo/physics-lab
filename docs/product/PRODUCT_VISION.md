@@ -223,8 +223,10 @@ After completing this module, learners should be able to:
 4. Compare the qualitative evolution of simple matter-, radiation-, and dark-energy-dominated cosmological models.
 5. Explain how the contents of a model universe affect whether expansion accelerates or decelerates.
 6. Identify where a classical cosmological model ceases to provide a reliable description, and avoid treating a mathematical boundary as a complete physical account of the earliest universe.
+7. Distinguish a distant galaxy's distance today, its distance when its light left and the distance the light travelled, and explain why the observable universe is larger than its age times the speed of light.
+8. Explain why, in an accelerating universe, light sent today can never reach galaxies beyond a certain distance (the event horizon), and recognise that this rests on the model's assumption about dark energy.
 
-**Current foundation:** numerical FLRW/Friedmann evolution, scale factor, redshift, Hubble quantities, model comparisons, acceleration, stated limits as the scale factor approaches zero, and a Hubble diagram of illustrative nearby galaxies from which learners estimate H₀ and its uncertainty. The experiment is an educational model, not a complete treatment of observational cosmology or the quantum-gravity regime.
+**Current foundation:** numerical FLRW/Friedmann evolution, scale factor, redshift, Hubble quantities, model comparisons, acceleration, stated limits as the scale factor approaches zero, a Hubble diagram of illustrative nearby galaxies from which learners estimate H₀ and its uncertainty, and the distances to light received today (at emission, travelled and now) with the particle and event horizons of our universe. The experiment is an educational model, not a complete treatment of observational cosmology or the quantum-gravity regime.
 
 ## Related product documents
 

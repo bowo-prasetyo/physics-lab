@@ -101,7 +101,12 @@ export interface SpaceRecord {
   readonly snapshots: readonly SpaceSnapshot[]
   /** How many galaxies were in the Hubble diagram after each observation. */
   readonly hubbleCounts?: readonly number[]
+  /** Look-back times (Gyr) the learner set in “Light from a distant galaxy”. */
+  readonly lookbacks?: readonly number[]
 }
+
+/** Look-back time of the light in “Light from a distant galaxy” (Gyr, in our universe). */
+export const LOOKBACK_RANGE = { min: 0.5, max: 13.7, step: 0.1 } as const
 
 /** Galaxies added to the Hubble diagram by one observation, and the most it holds. */
 export const HUBBLE_BATCH = 8
@@ -109,7 +114,7 @@ export const HUBBLE_MAX = 32
 
 export const TARGET_RANGE = { min: 0.5, max: 40, step: 0.5 } as const
 
-export function useEvolvingSpace(initial: { model: ModelId; t?: number; target: number }) {
+export function useEvolvingSpace(initial: { model: ModelId; t?: number; target: number; lookback?: number }) {
   const model = ref<ModelId>(initial.model)
   const cosmology = computed(() => cosmologyById(model.value))
   const expansion = computed(() => solveExpansion(cosmology.value))
@@ -125,6 +130,11 @@ export function useEvolvingSpace(initial: { model: ModelId; t?: number; target: 
   /** Galaxies observed so far for the Hubble diagram, and the count after each observation. */
   const galaxiesObserved = ref(0)
   const hubbleCounts = ref<number[]>([])
+  const lookback = ref(initial.lookback ?? 5)
+  const lookbacks = ref<number[]>([])
+  watch(lookback, (value) => {
+    lookbacks.value = [...lookbacks.value.slice(-199), value]
+  })
   let runStart = t.value
 
   const snapshot = () => {
@@ -204,9 +214,10 @@ export function useEvolvingSpace(initial: { model: ModelId; t?: number; target: 
     return onset === null ? null : expansion.value.timeAt(onset)
   })
 
-  const record = computed<SpaceRecord>(() => ({ runs: runs.value, snapshots: snapshots.value, hubbleCounts: hubbleCounts.value }))
+  const record = computed<SpaceRecord>(() => ({ runs: runs.value, snapshots: snapshots.value, hubbleCounts: hubbleCounts.value, lookbacks: lookbacks.value }))
 
   return {
+    lookback,
     model,
     cosmology,
     expansion,

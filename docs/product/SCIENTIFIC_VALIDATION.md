@@ -40,6 +40,8 @@ The physics-engine tests include independent or limiting checks for:
   proper radial distance and the weak-field limit.
 - FLRW expansion against exact radiation-only, matter-only, de Sitter and
   flat matter-plus-cosmological-constant solutions.
+- Comoving distances, particle horizons and event horizons against the exact
+  matter-only, radiation-only and de Sitter results.
 - Hubble-diagram synthetic data, exact zero-scatter recovery, seeded
   reproducibility, finite-sample behaviour and the documented distance-error
   bias.

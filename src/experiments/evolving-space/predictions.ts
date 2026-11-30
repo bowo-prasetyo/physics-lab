@@ -1,7 +1,7 @@
 /** Predict–observe–explain prompts for “Evolving space” (see experiments/prediction.ts). */
 
 import type { Prediction } from '@/experiments/prediction'
-import { accelerationOnset, recessionSpeed, solveExpansion } from '@/physics'
+import { accelerationOnset, eventHorizon, recessionSpeed, solveExpansion } from '@/physics'
 import { A_BREAKDOWN, CENTRE_GALAXY, cosmologyById, type ModelId, type SpaceRecord } from './useEvolvingSpace'
 
 // Each model's solution never changes, so solve it once.
@@ -24,7 +24,41 @@ const merged = (records: readonly SpaceRecord[]): SpaceRecord => ({
   runs: records.flatMap((r) => r.runs),
   snapshots: records.flatMap((r) => r.snapshots),
   hubbleCounts: records.flatMap((r) => r.hubbleCounts ?? []),
+  lookbacks: records.flatMap((r) => r.lookbacks ?? []),
 })
+
+/** Our universe’s event horizon today (Gly): about 16.6. */
+export const OUR_EVENT_HORIZON = eventHorizon(cosmologyById('our'))
+
+/** Looked at light that left almost at the start: 13.5 billion years ago or more. */
+export function observedOldestLight(record: SpaceRecord): boolean {
+  return (record.lookbacks ?? []).some((lb) => lb >= 13.5)
+}
+
+export function oldestLightHint(record: SpaceRecord): string | null {
+  if (observedOldestLight(record) || (record.lookbacks ?? []).length === 0) return null
+  return 'Under “Light from a distant galaxy”, move the look-back time to the oldest light (13.5 billion years or more) and read its distance now.'
+}
+
+/** Looked at light that left about 10 billion years ago. */
+export function observedTenBillion(record: SpaceRecord): boolean {
+  return (record.lookbacks ?? []).some((lb) => lb >= 9.5 && lb <= 10.5)
+}
+
+export function tenBillionHint(record: SpaceRecord): string | null {
+  if (observedTenBillion(record) || (record.lookbacks ?? []).length === 0) return null
+  return 'Set the look-back time to 10 billion years and compare the three distances.'
+}
+
+/** Set the distant galaxy beyond our universe’s event horizon. */
+export function observedBeyondHorizon(record: SpaceRecord): boolean {
+  return record.snapshots.some((s) => s.target > OUR_EVENT_HORIZON)
+}
+
+export function beyondHorizonHint(record: SpaceRecord): string | null {
+  if (observedBeyondHorizon(record) || record.snapshots.length === 0) return null
+  return 'Move the distant galaxy to 20 billion light-years today, and read under “Light from a distant galaxy” whether a message sent now can reach it.'
+}
 
 /** Looked at a Hubble diagram of at least 16 galaxies. */
 export function observedHubbleDiagram(record: SpaceRecord): boolean {
@@ -220,6 +254,22 @@ export const PREDICTIONS: readonly Prediction<SpaceRecord>[] = [
     hint: (r) => halfSizeHint(merged(r)),
   },
   {
+    id: 'observable',
+    minLevel: 'beginner',
+    question: 'The universe is about 13.8 billion years old. How far away is the most distant matter whose light can have reached us, measured today?',
+    task: 'Under “Light from a distant galaxy”, move the look-back time to the oldest light (13.5 billion years or more) and read how far away its source is now.',
+    options: [
+      { id: 'age', label: '13.8 billion light-years: light has had 13.8 billion years to travel' },
+      { id: 'forty-six', label: 'About 46 billion light-years' },
+      { id: 'no-limit', label: 'There is no limit: we can see infinitely far' },
+    ],
+    correct: 'forty-six',
+    explanation:
+      'Light can have travelled for at most 13.8 billion years, but while it travelled, the space behind it went on expanding, carrying its source much farther away. The oldest light we see, the cosmic microwave background, left matter that is now about 45 billion light-years away, and the limit for light from the very beginning, the particle horizon, is about 46 billion light-years. That is the radius of the observable universe. It does not mean anything travelled faster than light through space: the distances grew, as in Hubble’s law. What lies beyond is not seen, not necessarily absent.',
+    observed: (r) => observedOldestLight(merged(r)),
+    hint: (r) => oldestLightHint(merged(r)),
+  },
+  {
     id: 'three-histories',
     minLevel: 'intermediate',
     question: 'Three model universes expand at the same rate today: one holds only matter, one only radiation, one only dark energy. Run each one backwards. Which has the longest past?',
@@ -235,6 +285,23 @@ export const PREDICTIONS: readonly Prediction<SpaceRecord>[] = [
       'Going back in time, matter and radiation become denser, and their gravity was slowing the expansion, so in the past it was faster than today and the Big Bang is closer than 1/H₀ (14.5 billion years): 2/3 of that, 9.6 billion years, with matter only, and 1/2, 7.2 billion years, with radiation only, which thins out faster and decelerates more strongly. Dark energy does not thin out as space grows, so it gives a steady rate: distances shrink by the same factor in every 14.5 billion years into the past and never reach zero. That model has no beginning. Our universe mixes all three, and its history follows whichever one dominated at the time.',
     observed: (r) => observedThreeHistories(merged(r)),
     hint: (r) => threeHistoriesHint(merged(r)),
+  },
+  {
+    id: 'three-distances',
+    minLevel: 'intermediate',
+    question: 'Light from a galaxy set off 10 billion years ago and reaches us today. Which of these distances is the largest?',
+    task: 'Under “Light from a distant galaxy”, set the look-back time to 10 billion years and compare the three distances.',
+    options: [
+      { id: 'then', label: 'The galaxy’s distance when the light left' },
+      { id: 'travel', label: 'The distance the light travelled: 10 billion light-years' },
+      { id: 'now', label: 'The galaxy’s distance now' },
+      { id: 'same', label: 'All three are the same: 10 billion light-years' },
+    ],
+    correct: 'now',
+    explanation:
+      'When the light left, the galaxy was only about 5.8 billion light-years away. The light then travelled for 10 billion years, so it covered 10 billion light-years, but the space it crossed kept expanding, so the gap it had already crossed grew behind it. Meanwhile the galaxy, carried by the expansion, ended up about 16 billion light-years away. So “10 billion light-years away” is ambiguous: astronomers quote a redshift (here z ≈ 1.7) and say which distance they mean. Oddly, the farther back you look, the distance when the light left does not keep growing: it peaks near 5.8 billion light-years, because the universe was smaller then.',
+    observed: (r) => observedTenBillion(merged(r)),
+    hint: (r) => tenBillionHint(merged(r)),
   },
   {
     id: 'faster',
@@ -327,5 +394,21 @@ export const PREDICTIONS: readonly Prediction<SpaceRecord>[] = [
       'As a approaches 0 the model’s density and temperature grow without limit, and its readouts stop: here at a = 10⁻⁶, earlier than the model formally ends. Classical general relativity predicts its own failure there; quantum effects of gravity should matter long before a = 0. The Big Bang in the model is not an explosion from a point into empty space: the model describes all of space being denser everywhere at once, and it says nothing about what, if anything, came before. Bounces and other beginnings are proposals, not results of this model.',
     observed: (r) => observedBreakdown(merged(r)),
     hint: (r) => breakdownHint(merged(r)),
+  },
+  {
+    id: 'event-horizon',
+    minLevel: 'advanced',
+    question: 'A galaxy is 20 billion light-years away today. We send it a radio message now. Will the message ever arrive?',
+    task: 'Move the distant galaxy to more than 17 billion light-years today, and read under “Light from a distant galaxy” whether a message sent now can reach it.',
+    options: [
+      { id: 'yes', label: 'Yes, eventually: light always gets there in the end' },
+      { id: 'no', label: 'No, never: the speeding-up expansion carries it away too fast' },
+      { id: 'twenty', label: 'Yes, in 20 billion years' },
+    ],
+    correct: 'no',
+    explanation:
+      'In our universe the expansion is speeding up, driven by dark energy. Light we send now can only ever reach galaxies that are closer than about 16.6 billion light-years today: the event horizon. Beyond it, the space between us and the galaxy grows so fast, for ever, that the message never catches up. By the same argument, nothing that happens there now will ever be seen here. In a universe whose expansion keeps slowing down, there is no event horizon: every message arrives in the end. This is a prediction of the ΛCDM model, which assumes dark energy stays constant into the far future.',
+    observed: (r) => observedBeyondHorizon(merged(r)),
+    hint: (r) => beyondHorizonHint(merged(r)),
   },
 ]

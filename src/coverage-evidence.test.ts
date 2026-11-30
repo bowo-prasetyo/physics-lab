@@ -65,6 +65,7 @@ const EVIDENCE: Readonly<Record<string, Evidence>> = {
   'Periapsis precession and the Newtonian limit': [['/gravity/geodesic-motion', 'distance'], ['/gravity/geodesic-motion', 'mercury']],
   'The equivalence principle: free fall cancels gravity locally': [['/gravity/geodesic-motion', 'accelerometer']],
   // Module 6
+  'Cosmic distances and horizons: distance at emission, light-travel distance and distance now; particle and event horizons': [['/cosmology/evolving-space', 'observable'], ['/cosmology/evolving-space', 'three-distances'], ['/cosmology/evolving-space', 'event-horizon']],
   'Scale factor in homogeneous and isotropic FLRW models': [['/cosmology/evolving-space', 'centre'], ['/cosmology/evolving-space', 'bound']],
   'Redshift and Hubble expansion': [['/cosmology/evolving-space', 'faster']],
   'Matter-, radiation- and dark-energy-dominated model histories': [['/cosmology/evolving-space', 'age']],

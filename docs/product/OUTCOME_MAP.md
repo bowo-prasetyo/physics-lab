@@ -1,6 +1,6 @@
 # Outcome map: outcomes → experiments → assessment
 
-**Status: outcomes ratified by the product owner on 29 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
+**Status: outcomes ratified by the product owner on 29 November 2026; 6.7 and 6.8 on 30 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
 
 This map links each learning outcome in [the product vision](PRODUCT_VISION.md) to the experiment predictions that let learners test it, and to the [assessment pilot](ASSESSMENT_PILOT_PLAN.md) items that assess it. It answers a different question from the catalogue's coverage list in `src/modules.ts`, which records *topics*. An outcome is something a learner should be able to *do*, and a topic can be covered while an outcome that uses it is not.
 
@@ -18,7 +18,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 
 ## Summary
 
-- **Every outcome is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it, and 2.6 and 2.7 are tested by *Comparing clocks*. Where a model still leaves something out, *Gap* says so.
+- **Every outcome is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it, 2.6 and 2.7 are tested by *Comparing clocks*, and 6.7 and 6.8 by the distances and horizons in *Evolving space*. Where a model still leaves something out, *Gap* says so.
 - **The pilot assesses only Modules 3 and 4.** Modules 1, 2, 5 and 6 have no assessment item. The pilot's Force Lab items on F = ma (3.1, 3.2) are tested by predictions in *Force, mass and acceleration*, not in Force Lab itself.
 - **Every prediction serves an outcome.** Momentum and collisions, the Geodesic Motion Lab, friction, the equivalence principle and relativistic momentum were covered topics with no outcome; the vision now has outcomes for them (1.6, 3.13–3.15, 4.7, 5.7–5.9), so the list at the end is empty.
 
@@ -103,6 +103,8 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 6.4 | Compare the qualitative evolution of simple matter-, radiation-, and dark-energy-dominated cosmological models. | `/cosmology/evolving-space#age` `/cosmology/evolving-space#three-histories` | — | covered | — |
 | 6.5 | Explain how the contents of a model universe affect whether expansion accelerates or decelerates. | `/cosmology/evolving-space#acceleration` | — | covered | — |
 | 6.6 | Identify where a classical cosmological model ceases to provide a reliable description, and avoid treating a mathematical boundary as a complete physical account of the earliest universe. | `/cosmology/evolving-space#breakdown` | — | covered | — |
+| 6.7 | Distinguish a distant galaxy's distance today, its distance when its light left and the distance the light travelled, and explain why the observable universe is larger than its age times the speed of light. | `/cosmology/evolving-space#observable` `/cosmology/evolving-space#three-distances` | — | covered | — |
+| 6.8 | Explain why, in an accelerating universe, light sent today can never reach galaxies beyond a certain distance (the event horizon), and recognise that this rests on the model's assumption about dark energy. | `/cosmology/evolving-space#event-horizon` | — | covered | The horizon depends on dark energy staying constant; the explanation says so, but no prediction varies that assumption. |
 ## Predictions not tied to any outcome
 
 None at present. When a new prediction tests something no outcome asks for, list it here with a suggested outcome, in a table with the columns *Prediction*, *What it tests* and *Suggested outcome*. Adding the outcome to the vision is a product decision.

@@ -13,7 +13,7 @@ import InfoCallout from '@/components/InfoCallout.vue'
 import GalaxyField from '@/components/GalaxyField.vue'
 import ScaleFactorChart from '@/components/ScaleFactorChart.vue'
 import EvolvingSpaceMath from './EvolvingSpaceMath.vue'
-import { PREDICTIONS, expansionOf } from './predictions'
+import { OUR_EVENT_HORIZON, PREDICTIONS, expansionOf } from './predictions'
 import {
   A_BREAKDOWN,
   A_FIRST_GALAXIES,
@@ -23,11 +23,13 @@ import {
   GRID_ROWS,
   GRID_SPACING,
   HUBBLE_MAX,
+  LOOKBACK_RANGE,
   TARGET_RANGE,
+  cosmologyById,
   isModelId,
   useEvolvingSpace,
 } from './useEvolvingSpace'
-import { COSMOLOGIES, HUBBLE_SAMPLE_SEED, fitHubbleConstant, illustrativeHubbleSample } from '@/physics'
+import { COSMOLOGIES, HUBBLE_SAMPLE_SEED, comovingDistance, fitHubbleConstant, illustrativeHubbleSample, particleHorizon, redshift } from '@/physics'
 import { snapToRange, useQuerySync } from '@/composables/useQuerySync'
 import { useLevel } from '@/composables/useLevel'
 import { atLeast, isLevel } from '@/levels'
@@ -44,22 +46,24 @@ const num = (value: unknown) => (typeof value === 'string' && value.trim() !== '
 
 // A setup can be shared as a link, e.g. #/cosmology/evolving-space?level=advanced&model=our&t=13.8
 if (isLevel(route.query.level)) level.value = route.query.level
-const { model, cosmology, expansion, t, direction, running, home, target, readings, accelerationTime, record, run, stop, setTime, setHome, galaxiesObserved, observeGalaxies, clearGalaxies } =
+const { model, cosmology, expansion, t, direction, running, home, target, lookback, readings, accelerationTime, record, run, stop, setTime, setHome, galaxiesObserved, observeGalaxies, clearGalaxies } =
   useEvolvingSpace({
     model: isModelId(route.query.model) ? route.query.model : 'our',
     t: num(route.query.t),
     target: snapToRange(route.query.d, TARGET_RANGE, 5),
+    lookback: snapToRange(route.query.lb, LOOKBACK_RANGE, 5),
   })
 
 useQuerySync({
-  sources: [model, level, target, running, t],
-  write: () => ({ level: level.value, model: model.value, t: t.value.toFixed(2), d: String(target.value) }),
+  sources: [model, level, target, lookback, running, t],
+  write: () => ({ level: level.value, model: model.value, t: t.value.toFixed(2), d: String(target.value), lb: String(lookback.value) }),
   read: (query) => {
     if (isLevel(query.level)) level.value = query.level
     if (isModelId(query.model)) model.value = query.model
     const time = num(query.t)
     if (time !== undefined) setTime(time)
     target.value = snapToRange(query.d, TARGET_RANGE, target.value)
+    lookback.value = snapToRange(query.lb, LOOKBACK_RANGE, lookback.value)
   },
 })
 
@@ -115,6 +119,19 @@ const lineTo = (slope: number) => {
 }
 
 const sig = (x: number, digits = 3) => significant(x, digits)
+
+// Light from a distant galaxy, always in our universe: the three distances for light that left a look-back time ago.
+const OUR = cosmologyById('our')
+const OUR_EXPANSION = expansionOf('our')
+const OUR_PARTICLE_HORIZON = particleHorizon(OUR)
+const light = computed(() => {
+  const a = OUR_EXPANSION.scaleFactorAt(OUR_EXPANSION.tToday - lookback.value)
+  const now = comovingDistance(OUR, a)
+  return { z: redshift(a), then: a * now, travelled: lookback.value, now }
+})
+const LIGHT_SCALE = 50 // Gly at the full width of a bar
+const bar = (gly: number) => `${Math.min(100, (100 * gly) / LIGHT_SCALE)}%`
+const messageArrives = computed(() => target.value < OUR_EVENT_HORIZON)
 const expansionWord = computed(() => {
   const q = readings.value.q
   if (q === null) return '—'
@@ -258,6 +275,44 @@ const expansionWord = computed(() => {
             <dd class="num">{{ hubbleFit === null ? '—' : intermediate ? `${formatNumber(hubbleFit.h0, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} ± ${formatNumber(hubbleFit.standardError, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} km/s/Mpc` : `${formatNumber(Math.round(hubbleFit.h0))} km/s/Mpc` }}</dd>
           </div>
           <div v-if="advanced"><dt>{{ tx('The model’s H₀ (dashed)') }}</dt><dd class="num">{{ cosmology.h0 }} km/s/Mpc</dd></div>
+        </dl>
+      </div>
+
+      <div class="card light-card">
+        <h3>{{ tx('Light from a distant galaxy') }}</h3>
+        <p class="muted small">{{ tx('In our universe: light that set off from a galaxy some time ago and reaches us today. Three different distances describe it.') }}</p>
+        <ParameterSlider
+          v-model="lookback"
+          :label="tx('The light set off this long ago')"
+          symbol="t_0 - t_e"
+          unit="Gyr"
+          v-bind="LOOKBACK_RANGE"
+          :signed="false"
+        />
+        <dl class="light-bars">
+          <div>
+            <dt>{{ tx('Distance when the light left') }}</dt>
+            <dd><span class="bar then" :style="{ width: bar(light.then) }"></span><span class="num">{{ sig(light.then) }} Gly</span></dd>
+          </div>
+          <div>
+            <dt>{{ tx('Distance the light travelled (look-back time × c)') }}</dt>
+            <dd><span class="bar travelled" :style="{ width: bar(light.travelled) }"></span><span class="num">{{ sig(light.travelled) }} Gly</span></dd>
+          </div>
+          <div>
+            <dt>{{ tx('Distance now') }}</dt>
+            <dd><span class="bar now" :style="{ width: bar(light.now) }"></span><span class="num">{{ sig(light.now) }} Gly</span></dd>
+          </div>
+        </dl>
+        <dl class="readouts hubble-readouts">
+          <div><dt>{{ tx('Redshift of this light, z') }}</dt><dd class="num">{{ sig(light.z) }}</dd></div>
+          <div><dt>{{ tx('Farthest matter whose light can have reached us, its distance now') }}</dt><dd class="num">{{ sig(OUR_PARTICLE_HORIZON) }} Gly</dd></div>
+          <template v-if="advanced">
+            <div><dt>{{ tx('Event horizon: light we send now reaches only galaxies closer than') }}</dt><dd class="num">{{ sig(OUR_EVENT_HORIZON) }} Gly</dd></div>
+            <div :class="{ ftl: !messageArrives }">
+              <dt>{{ tx('A message sent now to the distant galaxy above') }} {{ `(${sig(target)} Gly)` }}</dt>
+              <dd>{{ tx(messageArrives ? 'arrives, eventually' : 'never arrives') }}</dd>
+            </div>
+          </template>
         </dl>
       </div>
     </section>
@@ -499,6 +554,16 @@ input[type='range'] {
 .hubble-fit { stroke: var(--text); stroke-width: 2; }
 .hubble-model { stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 6 5; }
 .hubble-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.light-card { margin-top: 16px; }
+.light-bars { display: grid; gap: 10px; margin: 12px 0; }
+.light-bars div { display: grid; gap: 4px; }
+.light-bars dt { font-size: .86rem; color: var(--text-muted); }
+.light-bars dd { display: flex; align-items: center; gap: 8px; margin: 0; }
+.light-bars .bar { display: block; height: 12px; min-width: 2px; border-radius: 6px; }
+.light-bars .then { background: var(--series-2, var(--brand-amber-ink)); }
+.light-bars .travelled { background: var(--text-muted); }
+.light-bars .now { background: var(--accent); }
+.light-bars .num { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 .hubble-readouts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 .hubble-readouts div { flex-direction: column; justify-content: flex-start; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
 .hubble-readouts dd { text-align: left; }

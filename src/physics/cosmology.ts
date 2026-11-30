@@ -231,3 +231,60 @@ function interpolate(xs: Float64Array, ys: Float64Array, x: number): number {
   const f = (x - x0) / (x1 - x0)
   return (ys[lo] as number) * (1 - f) + (ys[hi] as number) * f
 }
+
+/**
+ * Simpson's rule for ∫ f(x) dx on [x0, x1] with n (even) intervals. The
+ * distance integrands below are smooth in x = ln a, so a few thousand
+ * intervals are accurate to well under 10⁻⁶ of the result.
+ */
+function simpson(f: (x: number) => number, x0: number, x1: number, n = 4000): number {
+  const h = (x1 - x0) / n
+  let sum = f(x0) + f(x1)
+  for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(x0 + i * h)
+  return (sum * h) / 3
+}
+
+/**
+ * Comoving distance (Gly) to a source whose light, emitted when the scale
+ * factor was a, reaches us today: χ = c ∫ₐ¹ da′ / (a′² H(a′)), written as
+ * ∫ d(ln a′) / (a′ H(a′)). It is the source's proper distance today.
+ */
+export function comovingDistance(c: Cosmology, a: number): number {
+  validateCosmology(c)
+  validateScaleFactor(a)
+  if (a > 1) throw new RangeError('light received today was emitted at a ≤ 1')
+  if (a === 1) return 0
+  return simpson((x) => 1 / (Math.exp(x) * hubbleRate(c, Math.exp(x))), Math.log(a), 0)
+}
+
+/** Proper distance (Gly) of the same source when the light left it: a χ. */
+export function distanceAtEmission(c: Cosmology, a: number): number {
+  return a * comovingDistance(c, a)
+}
+
+/** Scale factor below which the horizon integrals' remaining contribution is negligible (< 10⁻⁴ Gly here). */
+const A_HORIZON = 1e-10
+
+/**
+ * Particle horizon today (Gly): the comoving distance light can have covered
+ * since a = 0, so the present distance of the farthest matter whose light can
+ * have reached us. Infinite in a model without a Big Bang.
+ */
+export function particleHorizon(c: Cosmology): number {
+  validateCosmology(c)
+  if (c.omegaR <= 0 && c.omegaM <= 0) return Number.POSITIVE_INFINITY
+  return comovingDistance(c, A_HORIZON)
+}
+
+/**
+ * Event horizon today (Gly): c ∫₁^∞ da / (a² H(a)). Light we send now can
+ * reach only galaxies closer than this; light they send now can reach us only
+ * from inside it. Finite only when a cosmological constant makes the
+ * expansion accelerate for ever; infinite otherwise.
+ */
+export function eventHorizon(c: Cosmology): number {
+  validateCosmology(c)
+  if (c.omegaL <= 0) return Number.POSITIVE_INFINITY
+  // Beyond x = 40 (a ≈ 2 × 10¹⁷) the integrand e^(−x)/H is below 10⁻¹⁷ of its value today.
+  return simpson((x) => 1 / (Math.exp(x) * hubbleRate(c, Math.exp(x))), 0, 40, 8000)
+}
