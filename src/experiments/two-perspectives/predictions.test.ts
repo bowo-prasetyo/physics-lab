@@ -96,3 +96,20 @@ describe('derivations', () => {
     expect(derivation('flashes', 'lorentz', 0)).not.toMatch(/-0\.000/)
   })
 })
+
+describe('published muon measurements', () => {
+  it('muon data: unlocked by comparing with the measurements, which agree with relativity and not with Galilean physics', async () => {
+    const { observedMuonData, muonDataHint } = await import('./predictions')
+    const { TIME_DILATION_MEASUREMENTS, discrepancy, GALILEAN_DILATION_FACTOR } = await import('@/physics')
+    const { localizeExperimentText } = await import('@/i18n/experiment-ui')
+    expect(observedMuonData([obs('clock', 0.9), { scenario: 'muon-data', beta: 0 }])).toBe(true)
+    expect(observedMuonData([obs('clock', 0.9)])).toBe(false)
+    const hint = muonDataHint([obs('clock', 0.9)])!
+    expect(hint).toMatch(/Compare with the measurements/)
+    for (const locale of ['id', 'ja'] as const) expect(localizeExperimentText(hint, locale)).not.toBe(hint)
+    for (const m of TIME_DILATION_MEASUREMENTS) {
+      expect(discrepancy(m, m.predicted, m.predictedUncertainty)).toBeLessThan(1)
+      expect(discrepancy(m, GALILEAN_DILATION_FACTOR)).toBeGreaterThan(9)
+    }
+  })
+})

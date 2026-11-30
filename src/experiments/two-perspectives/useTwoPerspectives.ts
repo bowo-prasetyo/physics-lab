@@ -9,9 +9,13 @@ import { DESCRIPTIONS, predict, type Description, type Scenario } from '@/physic
 export const BETA_RANGE = { min: 0, max: 0.99, step: 0.01 } as const
 export const SCENARIOS: readonly Scenario[] = ['light', 'probe', 'flashes', 'clock', 'momentum']
 
-/** A measurement the student made: which scenario, at which speed. */
+/**
+ * A measurement the student made: which scenario, at which speed. “muon-data”
+ * records that they compared the descriptions with the published muon
+ * measurements (its speed is not used).
+ */
 export interface Observation {
-  readonly scenario: Scenario
+  readonly scenario: Scenario | 'muon-data'
   readonly beta: number
 }
 
@@ -45,10 +49,17 @@ export function useTwoPerspectives(initial: { scenario: Scenario; beta: number }
     observations.value = [...observations.value, { scenario: scenario.value, beta: beta.value }]
   }
 
+  /** Whether the published muon measurements are shown on the comparison chart. */
+  const dataShown = ref(false)
+  function compareWithData() {
+    dataShown.value = true
+    observations.value = [...observations.value, { scenario: 'muon-data', beta: 0 }]
+  }
+
   // A new setup needs a new measurement.
   watch([scenario, beta], () => {
     measured.value = false
   })
 
-  return { scenario, beta, measured, observations, predictions, measurement, measure }
+  return { scenario, beta, measured, observations, predictions, measurement, measure, dataShown, compareWithData }
 }

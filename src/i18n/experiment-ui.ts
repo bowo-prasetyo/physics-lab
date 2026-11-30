@@ -5,6 +5,19 @@ import type { Locale } from './locales'
  * Physics values, units, IDs and calculations are deliberately not transformed.
  */
 const text: Record<string, readonly [string, string]> = {
+  "Measured: fast muons": ["Hasil pengukuran: muon cepat", "測定結果：高速のミューオン"],
+  "Muons decay. Fast ones survive longer than muons at rest by a dilation factor. Two published experiments measured it; each point is plotted at the factor relativity predicted for that experiment.": ["Muon meluruh. Muon yang cepat bertahan lebih lama daripada muon yang diam sebesar suatu faktor dilatasi. Dua eksperimen yang telah dipublikasikan mengukurnya; setiap titik digambar pada faktor yang diprediksi relativitas untuk eksperimen itu.", "ミューオンは崩壊します。速いミューオンは、静止したミューオンより、ある遅れの因子だけ長く生き延びます。公表された 2 つの実験がこれを測定しました。各点は、その実験について相対性理論が予測した因子の位置に描かれています。"],
+  "Measured dilation factor against predicted dilation factor": ["Faktor dilatasi terukur terhadap faktor dilatasi yang diprediksi", "予測された遅れの因子に対する測定された遅れの因子"],
+  "Predicted dilation factor": ["Faktor dilatasi yang diprediksi", "予測された遅れの因子"],
+  "Measured dilation factor": ["Faktor dilatasi terukur", "測定された遅れの因子"],
+  "Space + time and spacetime: measured = predicted": ["Ruang + waktu dan ruang-waktu: terukur = diprediksi", "空間＋時間と時空：測定値 = 予測値"],
+  "Galilean: a factor of 1 at every speed": ["Galilea: faktor 1 pada setiap kelajuan", "ガリレイ：どの速さでも因子は 1"],
+  "Compare with the measurements": ["Bandingkan dengan hasil pengukuran", "測定結果と比べる"],
+  "Predicted by relativity": ["Diprediksi relativitas", "相対性理論による予測"],
+  "Source": ["Sumber", "出典"],
+  "Atmospheric muons, Mount Washington": ["Muon atmosfer, Gunung Washington", "大気ミューオン、ワシントン山"],
+  "Muons in the CERN storage ring": ["Muon dalam cincin penyimpanan CERN", "CERN の蓄積リングのミューオン"],
+  "Under “Measured: fast muons”, press “Compare with the measurements”.": ["Di bagian “Hasil pengukuran: muon cepat”, tekan “Bandingkan dengan hasil pengukuran”.", "「測定結果：高速のミューオン」で「測定結果と比べる」を押しましょう。"],
   "4 east, 3 north": ["4 timur, 3 utara", "東へ 4・北へ 3"],
   "Stay on the ground (no moves along z): move 4 m east and 3 m north, or load “4 east, 3 north”, and use the “From above” view.": ["Tetap di permukaan tanah (tanpa gerak sepanjang z): bergeraklah 4 m ke timur dan 3 m ke utara, atau muat “4 timur, 3 utara”, lalu gunakan tampilan “Dari atas”.", "地面にとどまり（z 方向には動かない）、東へ 4 m、北へ 3 m 移動するか「東へ 4・北へ 3」を読み込んで、「上から」の視点を使いましょう。"],
   "From the start, move 4 m east only (four moves along +x), so the displacement is 4 m along x.": ["Dari titik awal, bergeraklah 4 m ke timur saja (empat langkah sepanjang +x), sehingga perpindahannya 4 m sepanjang x.", "出発点から東へ 4 m だけ移動し（+x 方向に 4 回）、変位を x 方向に 4 m にしましょう。"],

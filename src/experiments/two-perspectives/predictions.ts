@@ -102,6 +102,16 @@ export function momentumNearCHint(runs: readonly Observation[]): string | null {
   return null
 }
 
+/** Compared the descriptions with the published muon measurements. */
+export function observedMuonData(runs: readonly Observation[]): boolean {
+  return runs.some((o) => o.scenario === 'muon-data')
+}
+
+export function muonDataHint(runs: readonly Observation[]): string | null {
+  if (observedMuonData(runs) || runs.length === 0) return null
+  return 'Under “Measured: fast muons”, press “Compare with the measurements”.'
+}
+
 export function allScenariosHint(runs: readonly Observation[]): string | null {
   if (observedAllScenarios(runs)) return null
   const done = scenariosMeasuredFast(runs)
@@ -217,6 +227,23 @@ export const PREDICTIONS: readonly Prediction<Observation>[] = [
       'p = γmv, and γ = 1/√(1 − v²/c²) grows faster and faster as v approaches c: from 2.29 at 0.90c to 7.09 at 0.99c, so the momentum goes from 2.06 mc to 7.02 mc, 3.4 times as much. At 0.999c it would be 22 mc, and at 0.9999c 71 mc. There is no maximum: γ has no upper limit, so neither does the momentum, while the speed creeps ever closer to c without reaching it. A force applied for longer always adds momentum, as Newton’s second law in the form F = dp/dt says, but it adds less and less speed.',
     observed: observedMomentumNearC,
     hint: momentumNearCHint,
+  },
+  {
+    id: 'muon-data',
+    minLevel: 'intermediate',
+    question: 'Two experiments timed how long fast muons survive: on Mount Washington in 1963, and in a storage ring at CERN in 1977. Plotted against each description’s prediction, which predictions do the measurements agree with?',
+    task: 'Under “Measured: fast muons”, press “Compare with the measurements” and compare the points, with their error bars, with the two prediction lines.',
+    options: [
+      { id: 'galilean', label: 'The Galilean prediction: moving clocks keep the same rate (a factor of 1)' },
+      { id: 'relativity', label: 'Space + time (Lorentz) and spacetime alike: they predict the same factor' },
+      { id: 'spacetime', label: 'Only the spacetime description' },
+      { id: 'between', label: 'Neither: the measurements fall between the predictions' },
+    ],
+    correct: 'relativity',
+    explanation:
+      'Both points lie on the relativistic line, within their error bars. Frisch and Smith measured a factor of 8.8 ± 0.8, where relativity predicted 8.4 ± 2 for their muons; at CERN, muons with γ = 29.33 lived 29.32 ± 0.03 times longer than at rest, agreeing to about 0.1 %. The Galilean factor of 1 is ruled out by many error bars in both. The Lorentz and spacetime descriptions make identical predictions here, as everywhere, so a measurement can tell either of them from Galilean physics, but not one from the other. A measurement also only ever agrees “within its uncertainty”: a theory is never proved, only tested, and these tests have been passed again and again.',
+    observed: observedMuonData,
+    hint: muonDataHint,
   },
   {
     id: 'equivalence',

@@ -15,7 +15,7 @@ import TwoPerspectivesMath from './TwoPerspectivesMath.vue'
 import { PREDICTIONS } from './predictions'
 import { DESCRIPTION_INFO, SCENARIO_INFO, derivation } from './content'
 import { BETA_RANGE, SCENARIOS, isScenario, useTwoPerspectives } from './useTwoPerspectives'
-import { DESCRIPTIONS, predict, type Description } from '@/physics'
+import { DESCRIPTIONS, GALILEAN_DILATION_FACTOR, TIME_DILATION_MEASUREMENTS, predict, type Description } from '@/physics'
 import { snapToRange, useQuerySync } from '@/composables/useQuerySync'
 import { useLevel } from '@/composables/useLevel'
 import { atLeast, isLevel } from '@/levels'
@@ -30,7 +30,7 @@ const tx = (value: string) => localizeExperimentText(value, locale.value) ?? val
 
 // A setup can be shared as a link, e.g. #/relativity/two-perspectives?level=advanced&scenario=flashes&beta=0.6
 if (isLevel(route.query.level)) level.value = route.query.level
-const { scenario, beta, measured, observations, predictions, measurement, measure } = useTwoPerspectives({
+const { scenario, beta, measured, observations, predictions, measurement, measure, dataShown, compareWithData } = useTwoPerspectives({
   scenario: isScenario(route.query.scenario) ? route.query.scenario : 'light',
   beta: snapToRange(route.query.beta, BETA_RANGE, 0.5),
 })
@@ -50,6 +50,12 @@ const observed = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id,
 const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, localizeExperimentText(p.hint?.(observations.value) ?? null, locale.value)])))
 
 const info = computed(() => SCENARIO_INFO[scenario.value])
+
+// Measured against predicted dilation factors for fast muons: relativity predicts the line y = x, Galilean physics y = 1.
+const DATA_MAX = 32
+const dx = (f: number) => 56 + (f / DATA_MAX) * 500
+const dy = (f: number) => 262 - (f / DATA_MAX) * 240
+const DATA_TICKS = [0, 8, 16, 24, 32]
 const showWorkingOpen = computed(() => atLeast(level.value, 'intermediate'))
 
 const format = (value: number) => `${fixed(value, info.value.digits)} ${info.value.unit}`
@@ -157,6 +163,49 @@ const chartSeries = computed<ChartSeries[]>(() =>
           :marker="beta"
           :measured="measured ? measurement : null"
         />
+      </div>
+
+      <div class="card data-card">
+        <h3>{{ tx('Measured: fast muons') }}</h3>
+        <p class="muted small">{{ tx('Muons decay. Fast ones survive longer than muons at rest by a dilation factor. Two published experiments measured it; each point is plotted at the factor relativity predicted for that experiment.') }}</p>
+        <svg class="data-plot" viewBox="0 0 600 300" role="img" :aria-label="tx('Measured dilation factor against predicted dilation factor')">
+          <g class="data-grid">
+            <line v-for="f in DATA_TICKS" :key="'gx' + f" :x1="dx(f)" :x2="dx(f)" :y1="dy(0)" :y2="dy(DATA_MAX)" />
+            <line v-for="f in DATA_TICKS" :key="'gy' + f" :x1="dx(0)" :x2="dx(DATA_MAX)" :y1="dy(f)" :y2="dy(f)" />
+          </g>
+          <line class="data-axis" :x1="dx(0)" :y1="dy(0)" :x2="dx(DATA_MAX)" :y2="dy(0)" />
+          <line class="data-axis" :x1="dx(0)" :y1="dy(0)" :x2="dx(0)" :y2="dy(DATA_MAX)" />
+          <text v-for="f in DATA_TICKS" :key="'tx' + f" class="data-tick" :x="dx(f)" :y="dy(0) + 16" text-anchor="middle">{{ f }}</text>
+          <text v-for="f in DATA_TICKS" :key="'ty' + f" class="data-tick" :x="dx(0) - 6" :y="dy(f) + 4" text-anchor="end">{{ f }}</text>
+          <text class="data-label" :x="dx(DATA_MAX / 2)" y="296" text-anchor="middle">{{ tx('Predicted dilation factor') }}</text>
+          <text class="data-label" x="14" :y="dy(DATA_MAX / 2)" text-anchor="middle" :transform="`rotate(-90 14 ${dy(DATA_MAX / 2)})`">{{ tx('Measured dilation factor') }}</text>
+          <line class="line-relativity" :x1="dx(0)" :y1="dy(0)" :x2="dx(DATA_MAX)" :y2="dy(DATA_MAX)" />
+          <line class="line-galilean" :x1="dx(0)" :y1="dy(GALILEAN_DILATION_FACTOR)" :x2="dx(DATA_MAX)" :y2="dy(GALILEAN_DILATION_FACTOR)" />
+          <template v-if="dataShown">
+            <g v-for="m in TIME_DILATION_MEASUREMENTS" :key="m.id" class="data-point">
+              <line :x1="dx(m.predicted - m.predictedUncertainty)" :x2="dx(m.predicted + m.predictedUncertainty)" :y1="dy(m.measured)" :y2="dy(m.measured)" />
+              <line :x1="dx(m.predicted)" :x2="dx(m.predicted)" :y1="dy(m.measured - m.measuredUncertainty)" :y2="dy(m.measured + m.measuredUncertainty)" />
+              <circle :cx="dx(m.predicted)" :cy="dy(m.measured)" r="5" />
+            </g>
+          </template>
+        </svg>
+        <div class="data-legend">
+          <span><i class="legend-relativity"></i>{{ tx('Space + time and spacetime: measured = predicted') }}</span>
+          <span><i class="legend-galilean"></i>{{ tx('Galilean: a factor of 1 at every speed') }}</span>
+        </div>
+        <button v-if="!dataShown" class="btn btn-primary" type="button" @click="compareWithData">{{ tx('Compare with the measurements') }}</button>
+        <div v-else class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">{{ tx('Experiment') }}</th><th scope="col">{{ tx('Predicted by relativity') }}</th><th scope="col">{{ tx('Measured') }}</th></tr></thead>
+            <tbody>
+              <tr v-for="m in TIME_DILATION_MEASUREMENTS" :key="m.id">
+                <th scope="row">{{ tx(m.label) }} ({{ m.year }})<span class="source">{{ tx('Source') }}: {{ m.reference }}</span></th>
+                <td class="num">{{ m.predictedUncertainty > 0 ? `${formatNumber(m.predicted)} ± ${formatNumber(m.predictedUncertainty)}` : formatNumber(m.predicted) }}</td>
+                <td class="num">{{ `${fixed(m.measured, m.measuredUncertainty < 0.1 ? 2 : 1)} ± ${fixed(m.measuredUncertainty, m.measuredUncertainty < 0.1 ? 2 : 1)}` }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -354,6 +403,26 @@ section[aria-labelledby='experiment-title'] {
   margin-top: auto;
 }
 
+.data-card { display: grid; gap: 10px; }
+.data-card h3 { margin: 0; }
+.data-card .btn { justify-self: start; }
+.data-plot { display: block; width: 100%; max-height: 340px; }
+.data-grid line { stroke: var(--grid); stroke-width: 1; }
+.data-axis { stroke: var(--axis); stroke-width: 1.5; }
+.data-tick, .data-label { fill: var(--text-muted); font-size: 12px; }
+.line-relativity { stroke: var(--accent); stroke-width: 2.5; }
+.line-galilean { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.data-point line { stroke: var(--text); stroke-width: 2; }
+.data-point circle { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.data-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--text-muted); }
+.data-legend span { display: flex; align-items: center; gap: 6px; }
+.data-legend i { display: inline-block; width: 22px; border-top: 3px solid var(--accent); }
+.data-legend .legend-galilean { border-color: var(--warn); border-top-style: dashed; }
+.data-card .table-scroll { overflow-x: auto; }
+.data-card table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.data-card th, .data-card td { padding: 4px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.data-card td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-card .source { display: block; margin-top: 2px; font-weight: 400; font-size: .78rem; color: var(--text-muted); }
 .chart-card h3 {
   margin-bottom: 8px;
 }
