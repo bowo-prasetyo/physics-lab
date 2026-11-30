@@ -48,6 +48,11 @@ The physics-engine tests include independent or limiting checks for:
 - Kerr black holes: the horizon and the innermost stable circular orbits
   (Bardeen–Press–Teukolsky) against the Schwarzschild values at zero spin and the
   extreme-Kerr values at maximum spin (½ rₛ with the spin, 4.5 rₛ against it).
+- Gravitational-wave inspiral against Peters' orbital-decay time, the cycle count
+  against a numerical integral of f dt, and GW150914's reported rise time and
+  cycles from its measured chirp mass.
+- Oppenheimer–Snyder collapse against the radial-geodesic equations, Newton's
+  free-fall time, and a static clock's redshift at the start.
 - Hubble-diagram synthetic data, exact zero-scatter recovery, seeded
   reproducibility, finite-sample behaviour and the documented distance-error
   bias.
@@ -80,7 +85,8 @@ data. Real-data inference remains outside the current experiment's scope.
   of a static, spherical, non-rotating mass; the geodesic lab does not solve
   Einstein's field equations. Its spinning-black-hole panel quotes closed-form
   Kerr radii for circular equatorial orbits and integrates no orbit around a
-  spinning hole.
+  spinning hole. The binary panel is a leading-order (quadrupole) inspiral and
+  stops short of the merger; the collapse panel is pressureless dust.
 - The cosmology lab uses homogeneous and isotropic FLRW/Friedmann models. Its
   early-time boundary is not a complete account of the origin of the universe.
 - Simulations are models, not measurements. Distinguish exact definitions,
@@ -126,6 +132,8 @@ Values quoted in learner-facing evidence and explanations:
 | LHC protons: about 7 000 mc at 0.999999991c | 6.8 TeV per proton (LHC Run 3, from 2022) and m_pc² = 0.938 GeV give γ ≈ 7 250 |
 | Optical clocks 33 cm apart in height tick at rates differing by (4.1 ± 1.6) × 10⁻¹⁷ | Chou, Hume, Rosenband and Wineland 2010, Science 329, 1630 |
 | Gravitational waves from merging black holes, first detected in 2015 | Abbott et al. (LIGO Scientific and Virgo Collaborations) 2016, Physical Review Letters 116, 061102 |
+| GW150914 rose from 35 Hz to 150 Hz in about 0.2 s and about 8 cycles; chirp mass about 30 M☉; masses 36 and 29 M☉, final 62 M☉, about 410 Mpc (1.3 billion light-years) away | Abbott et al. (LIGO Scientific and Virgo Collaborations) 2016, Physical Review Letters 116, 061102 |
+| Merging neutron stars GW170817 were in the detectors' band for about 100 s and were also seen in light | Abbott et al. 2017, Physical Review Letters 119, 161101 |
 | Binary pulsars test the field equations' predicted orbital decay | Weisberg and Huang 2016, Astrophysical Journal 829, 55 (PSR B1913+16) |
 | Many black holes spin fast, estimated from the light of gas swirling into them | Reynolds 2021, Annual Review of Astronomy and Astrophysics 59, 117 (review of spin measurements) |
 | All bodies fall alike to about one part in 10¹⁵ | MICROSCOPE final results, Touboul et al. 2022, PRL 129, 121102 |

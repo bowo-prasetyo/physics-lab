@@ -30,7 +30,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
       2: { title: 'Memahami waktu', role: 'Cara waktu diukur: setiap jam adalah proses fisika yang berulang, dan ketepatannya bergantung pada fisika di baliknya.', plannedTopics: ['Pengukuran waktu presisi secara lebih mendalam: jam atom dan jam optik, penuaan, dan penyebab pergeseran lainnya'] },
       3: { title: 'Memahami gerak', role: 'Bagaimana gerak dalam ruang berubah terhadap waktu, dan mengapa: gaya, momentum, dan kerangka acuan. Gambaran Newton inilah yang kelak direvisi oleh relativitas.', plannedTopics: [] },
       4: { title: 'Relativitas khusus', role: 'Mendekati kecepatan cahaya, pengukuran waktu dan panjang bergantung pada pengamat, dan ruang serta waktu menyatu menjadi ruang-waktu.', plannedTopics: [] },
-      5: { title: 'Relativitas umum', role: 'Gravitasi sebagai geometri ruang-waktu: jam pada ketinggian berbeda berjalan dengan laju berbeda, dan jatuh bebas mengikuti lintasan yang paling lurus.', plannedTopics: ['Ruang-waktu dinamis: gelombang gravitasi dan keruntuhan'] },
+      5: { title: 'Relativitas umum', role: 'Gravitasi sebagai geometri ruang-waktu: jam pada ketinggian berbeda berjalan dengan laju berbeda, dan jatuh bebas mengikuti lintasan yang paling lurus.', plannedTopics: ['Penggabungan dan dering lubang hitam, yang memerlukan relativitas numerik'] },
       6: { title: 'Kosmologi', role: 'Ruang dan waktu pada skala terbesar: bagaimana pengembangan alam semesta berevolusi, dan di mana model kita tidak lagi dapat diandalkan.', plannedTopics: ['Bukti observasi dan inferensi parameter dalam kosmologi modern', 'Pembahasan lebih mendalam tentang alam semesta awal dan inflasi', 'Status dan batas ekstrapolasi kosmologi klasik menuju singularitas awal'] },
     },
     experiments: {
@@ -57,7 +57,7 @@ const copy: Record<Exclude<Locale, 'en'>, CatalogueCopy> = {
       2: { title: '時間を理解する', role: '時間はどう測るのか：どの時計も繰り返す物理過程であり、その精度は背後にある物理で決まります。', plannedTopics: ['精密な時間計測をより深く：原子時計と光時計、経年変化、その他のずれの原因'] },
       3: { title: '運動を理解する', role: '空間内の運動が時間とともにどう変わり、それはなぜか：力、運動量、基準系。このニュートン的な描像を、のちに相対性理論が修正します。', plannedTopics: [] },
       4: { title: '特殊相対性理論', role: '光速に近づくと、時間と長さの測定は観測者によって変わり、空間と時間は時空へと結び付きます。', plannedTopics: [] },
-      5: { title: '一般相対性理論', role: '時空の幾何としての重力：高さの異なる時計は異なる速さで進み、自由落下は最もまっすぐな経路をたどります。', plannedTopics: ['動的な時空：重力波と重力崩壊'] },
+      5: { title: '一般相対性理論', role: '時空の幾何としての重力：高さの異なる時計は異なる速さで進み、自由落下は最もまっすぐな経路をたどります。', plannedTopics: ['数値相対論が必要なブラックホールの合体とリングダウン'] },
       6: { title: '宇宙論', role: '最大のスケールでの空間と時間：宇宙そのものの膨張がどう進むのか、そしてモデルがどこで信頼できなくなるのか。', plannedTopics: ['現代宇宙論における観測的証拠とパラメーター推定', '初期宇宙とインフレーションの詳しい考察', '初期特異点に向けた古典宇宙論の外挿の位置付けと限界'] },
     },
     experiments: {

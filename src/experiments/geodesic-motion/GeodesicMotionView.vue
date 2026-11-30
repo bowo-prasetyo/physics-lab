@@ -17,6 +17,8 @@ import { localizePredictions } from '@/i18n/experiment-content'
 import { getExperimentModuleEyebrow, experimentSectionLabel } from '@/i18n/experiment-metadata'
 import { calculateGeodesic, integrationFor, nearCircularShift, newtonianReference, periapsisShiftPerOrbit, type GeodesicRun } from './geodesic'
 import { localizeGeodesicText } from './copy'
+import CollapsePanel from './CollapsePanel.vue'
+import InspiralPanel from './InspiralPanel.vue'
 import { PREDICTIONS, type LabRun, type OrbitRun } from './predictions'
 
 const route = useRoute()
@@ -82,6 +84,9 @@ const spinShown = computed(() => measuredSpin.value !== null && measuredSpin.val
 function measureSpin() {
   measuredSpin.value = spin.value
   runs.value = [...runs.value, { kind: 'spin', spin: spin.value }]
+}
+function record(run: LabRun) {
+  runs.value = [...runs.value, run]
 }
 const kerr = computed(() => ({
   horizon: kerrHorizonRadius(spin.value),
@@ -235,6 +240,8 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
           </div>
         </div>
       </div>
+      <InspiralPanel v-if="intermediate" :advanced="advanced" @run="record" />
+      <CollapsePanel v-if="intermediate" :advanced="advanced" @run="record" />
     </section>
 
     <details class="lesson-disclosure">
@@ -264,6 +271,14 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
           <MathFormula display tex="r_+ = 1+\sqrt{1-\chi^2}, \qquad r_{\rm isco} = 3+Z_2 \mp \sqrt{(3-Z_1)(3+Z_1+2Z_2)}" />
           <MathFormula display tex="Z_1 = 1+(1-\chi^2)^{1/3}\left[(1+\chi)^{1/3}+(1-\chi)^{1/3}\right], \qquad Z_2=\sqrt{3\chi^2+Z_1^2}" />
           <p>{{ tx('The upper sign is for an orbit with the spin, the lower for one against it. With χ = 0 both give the Schwarzschild values, a horizon at 2 and a stable orbit at 6, that is 1 rₛ and 3 rₛ.') }}</p>
+          <h3>{{ tx('Gravitational waves from a binary') }}</h3>
+          <p>{{ tx('At leading order, two masses m₁ and m₂ on a circular orbit radiate waves at twice the orbital frequency, and the time left before they coalesce depends on the frequency f and the chirp mass 𝓜 alone:') }}</p>
+          <MathFormula display tex="\mathcal{M}=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}, \qquad \tau=\frac{5}{256}\left(\frac{G\mathcal{M}}{c^3}\right)^{-5/3}(\pi f)^{-8/3}" />
+          <h3>{{ tx('Collapse from two viewpoints') }}</h3>
+          <p>{{ tx('The surface of a ball of dust that starts at rest at radius R follows a radial geodesic. With a parameter η running from 0 to π, its radius and the time on a surface clock are') }}</p>
+          <MathFormula display tex="r=\frac{R}{2}(1+\cos\eta), \qquad \tau=\sqrt{\frac{R^3}{8GM}}\,(\eta+\sin\eta)" />
+          <p>{{ tx('Light it sends outward reaches a distant telescope stretched by a factor that grows without limit at the horizon, with E = √(1 − rₛ/R):') }}</p>
+          <MathFormula display tex="1+z=\frac{E+\sqrt{E^2-1+r_s/r}}{1-r_s/r}" />
         </template>
       </section>
     </details>
@@ -278,6 +293,7 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
             <ul>
               <li>{{ tx('The Newtonian limit is recovered far from the mass, where the relativistic correction becomes small.') }}</li>
               <li>{{ tx('All bodies fall with the same acceleration, whatever they are made of: the MICROSCOPE satellite confirmed this to about one part in 10¹⁵. That is why a freely falling laboratory can cancel gravity locally, the equivalence principle on which general relativity is built.') }}</li>
+              <li v-if="intermediate">{{ tx('Gravitational waves were first detected in 2015, from two black holes of about 36 and 29 solar masses merging about 1.3 billion light-years away. In 2017 two merging neutron stars were heard for about 100 seconds and also seen in light.') }}</li>
               <li>{{ tx('Mercury’s periapsis advances by 43 arcseconds per century more than Newtonian gravity predicts; general relativity accounts for it. Much larger shifts are measured in binary pulsars, and stars orbiting the black hole at the centre of our galaxy show the same effect.') }}</li>
             </ul>
           </InfoCallout>
@@ -292,6 +308,7 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
         </div>
         <h3>{{ tx('What this model assumes') }}</h3>
         <p>{{ tx('The model describes a test particle in the vacuum exterior of a static, spherical, non-rotating mass (Schwarzschild geometry). It uses an equatorial timelike geodesic and ignores the particle’s back-reaction, radiation, other bodies, spin, and the interior of the mass.') }}</p>
+        <p v-if="intermediate">{{ tx('The binary panel uses the leading-order inspiral of two equal, non-spinning black holes; the merger and ringdown need numerical relativity and are not modelled. The collapse panel uses the exact Oppenheimer–Snyder solution for pressureless dust, which real stars are not.') }}</p>
         <p v-if="intermediate">{{ tx('The spinning-hole panel uses closed-form results of the Kerr solution for circular orbits in the equatorial plane; it does not integrate orbits around a spinning hole, or out of that plane.') }}</p>
         <p>{{ tx('The plotted Newtonian curve is a comparison model with the same initial radius, radial velocity and angular momentum; it is not a second relativistic observer.') }}</p>
         <p>{{ tx('The Schwarzschild radius is a horizon, not a solid surface. The exterior-coordinate model is not continued through it.') }}</p>

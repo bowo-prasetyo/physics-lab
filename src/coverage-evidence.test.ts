@@ -68,6 +68,8 @@ const EVIDENCE: Readonly<Record<string, Evidence>> = {
   'The equivalence principle: free fall cancels gravity locally': [['/gravity/geodesic-motion', 'accelerometer']],
   'Matter as the source of curvature: exterior and uniform-interior solutions': [['/gravity/clock-rates', 'squeeze'], ['/gravity/clock-rates', 'centre']],
   'Spinning black holes: the horizon and innermost stable orbits of the Kerr solution': [['/gravity/geodesic-motion', 'spin-horizon'], ['/gravity/geodesic-motion', 'spin-prograde'], ['/gravity/geodesic-motion', 'spin-retrograde']],
+  'Gravitational waves: the inspiral chirp of a binary, and the masses of GW150914': [['/gravity/geodesic-motion', 'chirp'], ['/gravity/geodesic-motion', 'gw150914'], ['/gravity/geodesic-motion', 'heavier']],
+  'Gravitational collapse to a black hole, seen from the surface and from far away': [['/gravity/geodesic-motion', 'frozen'], ['/gravity/geodesic-motion', 'collapse-time']],
   // Module 6
   'Cosmic distances and horizons: distance at emission, light-travel distance and distance now; particle and event horizons': [['/cosmology/evolving-space', 'observable'], ['/cosmology/evolving-space', 'three-distances'], ['/cosmology/evolving-space', 'event-horizon']],
   'Scale factor in homogeneous and isotropic FLRW models': [['/cosmology/evolving-space', 'centre'], ['/cosmology/evolving-space', 'bound']],

@@ -30,5 +30,7 @@ export * from './circularOrbits'
 export * from './clocks'
 export * from './timeDilationData'
 export * from './kerr'
+export * from './gravitationalWaves'
+export * from './collapse'
 
 export * from './energy'
