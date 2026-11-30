@@ -211,8 +211,9 @@ After completing this module, learners should be able to:
 7. Describe free fall in Schwarzschild spacetime as motion along a timelike geodesic, and compare its orbits with Newtonian ones.
 8. Explain periapsis precession and how it falls off with distance, recovering the Newtonian limit far from the mass.
 9. State the equivalence principle: an accelerometer in free fall reads zero, while one held at rest in a gravitational field does not.
+10. Explain that in general relativity matter and energy are the source of spacetime curvature, so that outside a spherical body only its total mass matters, while a clock's rate depends on the potential set by all the matter around it, not on the local pull of gravity.
 
-**Current foundation:** Schwarzschild clock rates, light-signal comparisons, spatial ruler distance, horizon behaviour, GPS corrections, timelike geodesics (free-fall orbits, measured periapsis precession and the Newtonian limit), and the equivalence principle (an orbiting spacecraft's accelerometer reads zero; a hovering one's does not). The field equations still need a dedicated learning experience.
+**Current foundation:** Schwarzschild clock rates, light-signal comparisons, spatial ruler distance, horizon behaviour, GPS corrections, timelike geodesics (free-fall orbits, measured periapsis precession and the Newtonian limit), and the equivalence principle (an orbiting spacecraft's accelerometer reads zero; a hovering one's does not). Matter as the source of curvature is explored through the field equations' static, spherical solutions: a clock inside and outside a uniform planet that can be squeezed. The field equations in general, beyond these solutions, are not.
 
 ### Module 6 — Cosmology
 

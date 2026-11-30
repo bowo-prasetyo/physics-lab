@@ -42,6 +42,9 @@ The physics-engine tests include independent or limiting checks for:
   flat matter-plus-cosmological-constant solutions.
 - Comoving distances, particle horizons and event horizons against the exact
   matter-only, radiation-only and de Sitter results.
+- Clock rates inside a uniform body (interior Schwarzschild solution) against
+  the exterior solution at the surface and the Newtonian potential in the weak
+  field.
 - Hubble-diagram synthetic data, exact zero-scatter recovery, seeded
   reproducibility, finite-sample behaviour and the documented distance-error
   bias.
@@ -117,6 +120,8 @@ Values quoted in learner-facing evidence and explanations:
 | Fast electrons follow p = γmv, not mv | Bucherer 1908 |
 | LHC protons: about 7 000 mc at 0.999999991c | 6.8 TeV per proton (LHC Run 3, from 2022) and m_pc² = 0.938 GeV give γ ≈ 7 250 |
 | Optical clocks 33 cm apart in height tick at rates differing by (4.1 ± 1.6) × 10⁻¹⁷ | Chou, Hume, Rosenband and Wineland 2010, Science 329, 1630 |
+| Gravitational waves from merging black holes, first detected in 2015 | Abbott et al. (LIGO Scientific and Virgo Collaborations) 2016, Physical Review Letters 116, 061102 |
+| Binary pulsars test the field equations' predicted orbital decay | Weisberg and Huang 2016, Astrophysical Journal 829, 55 (PSR B1913+16) |
 | All bodies fall alike to about one part in 10¹⁵ | MICROSCOPE final results, Touboul et al. 2022, PRL 129, 121102 |
 | Hubble’s 1929 diagram had 24 galaxies | Hubble 1929, PNAS 15, 168 |
 | H₀ from nearby supernovae is about 73 km/s/Mpc | Riess et al. 2022, ApJL 934, L7: 73.04 ± 1.04 |

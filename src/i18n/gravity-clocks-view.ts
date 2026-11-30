@@ -2,6 +2,20 @@ import type { Locale } from './locales'
 
 /** Visible prose and control labels for the Gravity Clocks experiment. */
 const translations: Record<string, readonly [string, string]> = {
+  "Inside a planet: where does the curvature come from?": ["Di dalam planet: dari mana kelengkungan berasal?", "惑星の内部：曲がりはどこから来るのか？"],
+  "A planet with the Earth’s mass and the same density all the way through. Move a clock inside or outside it, or squeeze the planet smaller while keeping all its mass.": ["Sebuah planet bermassa sama dengan Bumi dan berkerapatan sama di seluruh bagiannya. Pindahkan jam ke dalam atau ke luar planet, atau mampatkan planet menjadi lebih kecil sambil mempertahankan seluruh massanya.", "地球と同じ質量をもち、どこでも密度が同じ惑星です。時計を惑星の内側や外側に動かしたり、質量をすべて保ったまま惑星を小さく押し縮めたりしてみましょう。"],
+  "Clock’s distance from the centre": ["Jarak jam dari pusat", "中心から時計までの距離"],
+  "Planet’s radius, with the same mass": ["Jari-jari planet, dengan massa yang sama", "惑星の半径（質量は同じ）"],
+  "Where the clock is": ["Posisi jam", "時計の位置"],
+  "inside the planet": ["di dalam planet", "惑星の内側"],
+  "outside the planet": ["di luar planet", "惑星の外側"],
+  "Mass closer to the centre than the clock": ["Massa yang lebih dekat ke pusat daripada jam", "時計より中心に近い質量"],
+  "Local pull of gravity, g": ["Tarikan gravitasi setempat, g", "その場所での重力の引き g"],
+  "Run this clock for a day": ["Jalankan jam ini selama satu hari", "この時計を 1 日動かす"],
+  "Slowed, compared with a clock far away (μs per day)": ["Melambat, dibandingkan jam yang jauh (μs per hari)", "遠くの時計と比べた遅れ（1 日あたり μs）"],
+  "Ahead (+) of or behind (−) a clock on this planet’s surface (μs per day)": ["Lebih maju (+) atau tertinggal (−) dari jam di permukaan planet ini (μs per hari)", "この惑星の表面の時計より進む（+）か遅れる（−）か（1 日あたり μs）"],
+  "R⊕ is the Earth’s radius. The model assumes a perfectly uniform, spherical, non-rotating planet; the real Earth is denser towards its core.": ["R⊕ adalah jari-jari Bumi. Model ini mengandaikan planet yang benar-benar seragam, bulat, dan tidak berotasi; Bumi yang sebenarnya lebih rapat ke arah intinya.", "R⊕ は地球の半径です。このモデルは完全に一様で球形の、自転しない惑星を仮定しています。実際の地球は中心核に近いほど密度が高くなっています。"],
+  "Einstein’s field equations, which make matter and energy the source of this curvature, have passed every test so far: in the Solar System, in binary pulsars, and in the gravitational waves from merging black holes, first detected in 2015.": ["Persamaan medan Einstein, yang menjadikan materi dan energi sebagai sumber kelengkungan ini, telah lulus setiap uji sejauh ini: di Tata Surya, pada pulsar ganda, dan pada gelombang gravitasi dari lubang hitam yang bergabung, yang pertama kali terdeteksi pada 2015.", "物質とエネルギーをこの曲がりの源とするアインシュタイン方程式は、これまでのすべての検証に合格してきました。太陽系で、連星パルサーで、そして 2015 年に初めて検出された、合体するブラックホールからの重力波で。"],
   "Module 5 · General relativity · Gravity and clock rates": ["Modul 5 · Relativitas umum · Gravitasi dan laju jam","モジュール5 · 一般相対性理論 · 重力と時計の進み方"],
   "Gravity and clock rates": ["Gravitasi dan laju jam","重力と時計の進み方"],
   "Two identical clocks at different heights above a mass. Does gravity change how fast they tick, and what does that mean for the GPS in your phone?": ["Dua jam identik berada pada ketinggian berbeda di atas suatu massa. Apakah gravitasi mengubah laju detiknya, dan apa artinya bagi GPS di ponsel Anda?","質量の上方で異なる高さに置かれた2つの同一の時計。重力は時計の進み方を変えるのでしょうか。また、それはスマートフォンのGPSにとって何を意味するのでしょうか。"],

@@ -110,6 +110,30 @@ export function smallHeightHint(runs: readonly GravityRun[]): string | null {
   return null
 }
 
+const interiorRuns = (runs: readonly GravityRun[]) => runs.filter((r) => r.mode === 'interior' && r.interior)
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-9
+
+/** The same outside position (at least 1 Earth radius out) run for the full-size planet and for one squeezed to 0.6 of its radius or less. */
+export function observedSqueeze(runs: readonly GravityRun[]): boolean {
+  const inner = interiorRuns(runs)
+  return inner.some((a) => a.interior!.position >= 1 && near(a.interior!.radius, 1) && inner.some((b) => near(b.interior!.position, a.interior!.position) && b.interior!.radius <= 0.6 + 1e-9))
+}
+
+export function squeezeHint(runs: readonly GravityRun[]): string | null {
+  if (observedSqueeze(runs) || interiorRuns(runs).length === 0) return null
+  return 'Under “Inside a planet”, put the clock 1.5 Earth radii from the centre and run it for a day, once at full size and once with the planet squeezed to half its radius.'
+}
+
+/** A clock at the very centre of the planet, run for a day. */
+export function observedCentre(runs: readonly GravityRun[]): boolean {
+  return interiorRuns(runs).some((r) => r.interior!.position === 0)
+}
+
+export function centreHint(runs: readonly GravityRun[]): string | null {
+  if (observedCentre(runs) || interiorRuns(runs).length === 0) return null
+  return 'Under “Inside a planet”, move the clock to the centre (0 Earth radii) and run it for a day.'
+}
+
 export const PREDICTIONS: readonly Prediction<GravityRun>[] = [
   {
     id: 'mountain',
@@ -254,5 +278,37 @@ export const PREDICTIONS: readonly Prediction<GravityRun>[] = [
       'The clocks measured a rate difference of about 4 parts in 10¹⁷, matching gh/c² for 33 cm: about 3 picoseconds (trillionths of a second) a day. That is the demonstrated effect, and it holds for every kind of good clock, which is why it is not a fault in one clock. Whether time “flows”, or whether curved spacetime is a real object rather than a description that predicts the measurements, are questions of interpretation: the measurement agrees with general relativity but does not decide them. Keep the two apart: what was measured, and what we take it to mean.',
     observed: observedSmallHeight,
     hint: smallHeightHint,
+  },
+  {
+    id: 'squeeze',
+    minLevel: 'intermediate',
+    question: 'The Earth is squeezed to half its radius, keeping all its mass. A clock 1.5 Earth radii from the centre, outside the planet both before and after, now runs…',
+    task: 'Under “Inside a planet”, put the clock 1.5 Earth radii from the centre and run it for a day at full size; then squeeze the planet to half its radius (0.6 or less) and run it again.',
+    options: [
+      { id: 'same', label: 'At exactly the same rate' },
+      { id: 'slower', label: 'Slower: the mass is packed more tightly, so it curves spacetime more' },
+      { id: 'faster', label: 'Faster: the surface is now farther away' },
+    ],
+    correct: 'same',
+    explanation:
+      'In general relativity, matter and energy are the source of spacetime’s curvature, through Einstein’s field equations. Outside a spherical body their solution is always the same Schwarzschild spacetime, fixed by the total mass alone (Birkhoff’s theorem), so how the mass is arranged inside makes no difference out here. What changes is closer in: the squeezed planet’s new surface lies deeper in the well, and a clock there is slowed twice as much. The same theorem is why a black hole and a star of equal mass have the same field far away.',
+    observed: observedSqueeze,
+    hint: squeezeHint,
+  },
+  {
+    id: 'centre',
+    minLevel: 'advanced',
+    question: 'At the centre of a uniform planet, gravity’s pull is zero: the mass around you pulls equally in every direction. Compared with a clock on the surface, a clock at the centre…',
+    task: 'Under “Inside a planet”, move the clock to the centre (0 Earth radii) and run it for a day. Compare it with a clock on the surface, and look at the local gravity.',
+    options: [
+      { id: 'faster', label: 'Runs faster: with no gravity there, it is like a clock far away' },
+      { id: 'slower', label: 'Runs slower' },
+      { id: 'same', label: 'Runs at the same rate as on the surface' },
+    ],
+    correct: 'slower',
+    explanation:
+      'A clock’s rate depends on how deep it sits in the gravitational potential, not on the local pull. The pull is the slope of the potential, and at the centre the slope is zero, but the potential is at its lowest, because all the planet’s matter is around it. For a uniform planet the centre clock is slowed 1.5 times as much as a surface clock: for an Earth-sized one, about 30 microseconds a day behind it. In the field equations, every bit of matter contributes to the curvature that sets clock rates, not only the matter beneath you. The real Earth is denser towards its core than this uniform model.',
+    observed: observedCentre,
+    hint: centreHint,
   },
 ]

@@ -5,6 +5,8 @@ import type { Locale } from './locales'
  * Physics values, units, IDs and calculations are deliberately not transformed.
  */
 const text: Record<string, readonly [string, string]> = {
+  "Under “Inside a planet”, put the clock 1.5 Earth radii from the centre and run it for a day, once at full size and once with the planet squeezed to half its radius.": ["Di bagian “Di dalam planet”, letakkan jam 1,5 jari-jari Bumi dari pusat dan jalankan selama satu hari, sekali pada ukuran penuh dan sekali dengan planet dimampatkan menjadi setengah jari-jarinya.", "「惑星の内部」で、時計を中心から地球半径の 1.5 倍の位置に置き、元の大きさのときと、惑星を半径の半分に押し縮めたときに、それぞれ 1 日動かしましょう。"],
+  "Under “Inside a planet”, move the clock to the centre (0 Earth radii) and run it for a day.": ["Di bagian “Di dalam planet”, pindahkan jam ke pusat (0 jari-jari Bumi) dan jalankan selama satu hari.", "「惑星の内部」で、時計を中心（地球半径 0）に動かし、1 日動かしましょう。"],
   "Measured: fast muons": ["Hasil pengukuran: muon cepat", "測定結果：高速のミューオン"],
   "Muons decay. Fast ones survive longer than muons at rest by a dilation factor. Two published experiments measured it; each point is plotted at the factor relativity predicted for that experiment.": ["Muon meluruh. Muon yang cepat bertahan lebih lama daripada muon yang diam sebesar suatu faktor dilatasi. Dua eksperimen yang telah dipublikasikan mengukurnya; setiap titik digambar pada faktor yang diprediksi relativitas untuk eksperimen itu.", "ミューオンは崩壊します。速いミューオンは、静止したミューオンより、ある遅れの因子だけ長く生き延びます。公表された 2 つの実験がこれを測定しました。各点は、その実験について相対性理論が予測した因子の位置に描かれています。"],
   "Measured dilation factor against predicted dilation factor": ["Faktor dilatasi terukur terhadap faktor dilatasi yang diprediksi", "予測された遅れの因子に対する測定された遅れの因子"],

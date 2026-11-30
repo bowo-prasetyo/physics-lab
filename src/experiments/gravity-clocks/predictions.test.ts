@@ -117,3 +117,37 @@ describe('the ruler-distance prediction', () => {
     expect(Math.round(100 * (proper / (8.99 * rs) - 1))).toBe(24)
   })
 })
+
+describe('inside a planet: matter as the source of curvature', () => {
+  const inner = (position: number, radius: number): GravityRun => ({ mode: 'interior', body: 'earth', altitudeA: 0, altitudeB: 0, correction: true, tEnd: 1, interior: { position, radius } })
+
+  it('squeeze: the same outside clock at full size and squeezed; its rate does not change', async () => {
+    const { observedSqueeze, squeezeHint } = await import('./predictions')
+    const { uniformBodyClockDeficit } = await import('@/physics')
+    const { localizeExperimentText } = await import('@/i18n/experiment-ui')
+    expect(observedSqueeze([inner(1.5, 1), inner(1.5, 0.5)])).toBe(true)
+    expect(observedSqueeze([inner(1.5, 1), inner(1.5, 0.8)])).toBe(false)
+    expect(observedSqueeze([inner(0.5, 1), inner(0.5, 0.5)])).toBe(false)
+    expect(observedSqueeze([run({}), run({})])).toBe(false)
+    const earth = BODIES.find((b) => b.id === 'earth')!
+    const r = 1.5 * earth.radius
+    expect(uniformBodyClockDeficit(earth.mass, 0.5 * earth.radius, r)).toBe(uniformBodyClockDeficit(earth.mass, earth.radius, r))
+    // The squeezed planet's own surface clock is slowed twice as much.
+    expect(uniformBodyClockDeficit(earth.mass, 0.5 * earth.radius, 0.5 * earth.radius) / uniformBodyClockDeficit(earth.mass, earth.radius, earth.radius)).toBeCloseTo(2, 8)
+    const hint = squeezeHint([inner(1.5, 1)])!
+    for (const locale of ['id', 'ja'] as const) expect(localizeExperimentText(hint, locale)).not.toBe(hint)
+  })
+
+  it('centre: a clock at the centre, where g = 0, is slower than the surface clock', async () => {
+    const { observedCentre, centreHint } = await import('./predictions')
+    const { uniformBodyClockDeficit, uniformBodyGravity } = await import('@/physics')
+    const { localizeExperimentText } = await import('@/i18n/experiment-ui')
+    expect(observedCentre([inner(0, 1)])).toBe(true)
+    expect(observedCentre([inner(0.05, 1)])).toBe(false)
+    const earth = BODIES.find((b) => b.id === 'earth')!
+    expect(uniformBodyGravity(earth.mass, earth.radius, 0)).toBe(0)
+    expect(uniformBodyClockDeficit(earth.mass, earth.radius, 0)).toBeGreaterThan(uniformBodyClockDeficit(earth.mass, earth.radius, earth.radius))
+    const hint = centreHint([inner(1, 1)])!
+    for (const locale of ['id', 'ja'] as const) expect(localizeExperimentText(hint, locale)).not.toBe(hint)
+  })
+})

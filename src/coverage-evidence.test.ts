@@ -66,6 +66,7 @@ const EVIDENCE: Readonly<Record<string, Evidence>> = {
   'Timelike geodesics and free-fall orbits in Schwarzschild spacetime': [['/gravity/geodesic-motion', 'perturbed'], ['/gravity/geodesic-motion', 'circular']],
   'Periapsis precession and the Newtonian limit': [['/gravity/geodesic-motion', 'distance'], ['/gravity/geodesic-motion', 'mercury']],
   'The equivalence principle: free fall cancels gravity locally': [['/gravity/geodesic-motion', 'accelerometer']],
+  'Matter as the source of curvature: exterior and uniform-interior solutions': [['/gravity/clock-rates', 'squeeze'], ['/gravity/clock-rates', 'centre']],
   // Module 6
   'Cosmic distances and horizons: distance at emission, light-travel distance and distance now; particle and event horizons': [['/cosmology/evolving-space', 'observable'], ['/cosmology/evolving-space', 'three-distances'], ['/cosmology/evolving-space', 'event-horizon']],
   'Scale factor in homogeneous and isotropic FLRW models': [['/cosmology/evolving-space', 'centre'], ['/cosmology/evolving-space', 'bound']],
