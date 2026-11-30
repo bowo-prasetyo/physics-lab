@@ -132,3 +132,31 @@ describe('distances and horizons', () => {
     expect(localizeExperimentText(hint, 'ja')).not.toBe(hint)
   })
 })
+
+describe('Evolving space: supernovae, the early universe and the horizon problem', () => {
+  const empty = { runs: [], snapshots: [] }
+  it('needs the decisive runs in each panel', async () => {
+    const p = await import('./predictions')
+    expect(p.observedSupernovae({ ...empty, fits: [0.5] })).toBe(false)
+    expect(p.observedSupernovae({ ...empty, fits: [0.5, 1] })).toBe(true)
+    expect(p.observedMatterFraction({ ...empty, fits: [0.33] })).toBe(false)
+    expect(p.observedMatterFraction({ ...empty, fits: [0.33, 0.5] })).toBe(true)
+    expect(p.observedMatterFraction({ ...empty, fits: [0.5, 1] })).toBe(false)
+    expect(p.observedFirstMinutes({ ...empty, eras: ['cmb'] })).toBe(false)
+    expect(p.observedFirstMinutes({ ...empty, eras: ['cmb', 'nuclei'] })).toBe(true)
+    expect(p.observedHorizonProblem({ ...empty, horizons: [10] })).toBe(false)
+    expect(p.observedHorizonProblem({ ...empty, horizons: [1090] })).toBe(true)
+    // Panels alone do not unlock the expansion predictions.
+    expect(p.observedBreakdown({ ...empty, fits: [1], eras: ['planck'], horizons: [1090] })).toBe(false)
+  })
+
+  it('gives translated hints once a panel has been used', async () => {
+    const p = await import('./predictions')
+    for (const hint of [p.supernovaeHint({ ...empty, fits: [0.5] }), p.matterFractionHint({ ...empty, fits: [0.9] }), p.firstMinutesHint({ ...empty, eras: ['cmb'] }), p.horizonProblemHint({ ...empty, horizons: [10] })]) {
+      expect(hint).not.toBeNull()
+      expect(localizeExperimentText(hint, 'id')).not.toBe(hint)
+      expect(localizeExperimentText(hint, 'ja')).not.toBe(hint)
+    }
+    expect(p.supernovaeHint(empty)).toBeNull()
+  })
+})

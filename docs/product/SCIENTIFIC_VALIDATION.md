@@ -53,6 +53,10 @@ The physics-engine tests include independent or limiting checks for:
   cycles from its measured chirp mass.
 - Oppenheimer–Snyder collapse against the radial-geodesic equations, Newton's
   free-fall time, and a static clock's redshift at the start.
+- Supernova luminosity distances against the matter-only and de Sitter closed
+  forms, and the binned Pantheon+ fit against the published flat-ΛCDM Ωₘ.
+- Cosmic time against the radiation-only closed form and the expansion
+  solver's age, and the horizon at recombination against its definition.
 - Hubble-diagram synthetic data, exact zero-scatter recovery, seeded
   reproducibility, finite-sample behaviour and the documented distance-error
   bias.
@@ -89,6 +93,9 @@ data. Real-data inference remains outside the current experiment's scope.
   stops short of the merger; the collapse panel is pressureless dust.
 - The cosmology lab uses homogeneous and isotropic FLRW/Friedmann models. Its
   early-time boundary is not a complete account of the origin of the universe.
+  Its supernova panel fits binned Pantheon+ data with diagonal uncertainties
+  (scripts/bin-pantheon-plus.py), and its early-universe times keep today's
+  particle content; inflation is described, not modelled.
 - Simulations are models, not measurements. Distinguish exact definitions,
   empirical inputs, approximations, synthetic data and numerical estimates in
   learner-facing explanations.
@@ -134,6 +141,13 @@ Values quoted in learner-facing evidence and explanations:
 | Gravitational waves from merging black holes, first detected in 2015 | Abbott et al. (LIGO Scientific and Virgo Collaborations) 2016, Physical Review Letters 116, 061102 |
 | GW150914 rose from 35 Hz to 150 Hz in about 0.2 s and about 8 cycles; chirp mass about 30 M☉; masses 36 and 29 M☉, final 62 M☉, about 410 Mpc (1.3 billion light-years) away | Abbott et al. (LIGO Scientific and Virgo Collaborations) 2016, Physical Review Letters 116, 061102 |
 | Merging neutron stars GW170817 were in the detectors' band for about 100 s and were also seen in light | Abbott et al. 2017, Physical Review Letters 119, 161101 |
+| 1 580 Type Ia supernovae with distance moduli (Pantheon+ data release, file Pantheon+SH0ES.dat; z ≥ 0.01, not calibrators) | Scolnic et al. 2022, ApJ 938, 113; Brout et al. 2022, ApJ 938, 110 (flat ΛCDM Ωₘ = 0.334 ± 0.018) |
+| Accelerating expansion discovered from distant supernovae | Riess et al. 1998, AJ 116, 1009; Perlmutter et al. 1999, ApJ 517, 565 |
+| Ωₘ = 0.315 ± 0.007, nₛ = 0.965 ± 0.004, last scattering at z ≈ 1090 | Planck 2018 results VI, A&A 641, A6 (2020) |
+| Primordial helium about a quarter of the mass, deuterium a few per 100 000 hydrogen | Particle Data Group, Review of Particle Physics, “Big-Bang nucleosynthesis” |
+| Primordial gravitational waves not yet detected (tensor-to-scalar ratio r < 0.036) | BICEP/Keck Collaboration 2021, PRL 127, 151301 |
+| Planck temperature 1.416784 × 10³² K | CODATA 2018 |
+| The CMB is uniform to about 1 part in 100 000 | Smoot et al. 1992, ApJ 396, L1 (COBE) |
 | Binary pulsars test the field equations' predicted orbital decay | Weisberg and Huang 2016, Astrophysical Journal 829, 55 (PSR B1913+16) |
 | Many black holes spin fast, estimated from the light of gas swirling into them | Reynolds 2021, Annual Review of Astronomy and Astrophysics 59, 117 (review of spin measurements) |
 | All bodies fall alike to about one part in 10¹⁵ | MICROSCOPE final results, Touboul et al. 2022, PRL 129, 121102 |

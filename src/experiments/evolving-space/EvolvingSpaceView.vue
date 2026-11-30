@@ -4,7 +4,7 @@ import { getExperimentModuleEyebrow, experimentSectionLabel } from '@/i18n/exper
 import ShareExperiment from '@/components/ShareExperiment.vue'
 import ExperimentSupport from '@/components/ExperimentSupport.vue'
 import ConceptBridge from '@/components/ConceptBridge.vue'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import MathFormula from '@/components/MathFormula.vue'
 import ParameterSlider from '@/components/ParameterSlider.vue'
@@ -13,6 +13,9 @@ import InfoCallout from '@/components/InfoCallout.vue'
 import GalaxyField from '@/components/GalaxyField.vue'
 import ScaleFactorChart from '@/components/ScaleFactorChart.vue'
 import EvolvingSpaceMath from './EvolvingSpaceMath.vue'
+import EarlyUniversePanel from './EarlyUniversePanel.vue'
+import HorizonPanel from './HorizonPanel.vue'
+import SupernovaPanel from './SupernovaPanel.vue'
 import { OUR_EVENT_HORIZON, PREDICTIONS, expansionOf } from './predictions'
 import {
   A_BREAKDOWN,
@@ -27,6 +30,7 @@ import {
   TARGET_RANGE,
   cosmologyById,
   isModelId,
+  type EraId,
   useEvolvingSpace,
 } from './useEvolvingSpace'
 import { COSMOLOGIES, HUBBLE_SAMPLE_SEED, comovingDistance, fitHubbleConstant, illustrativeHubbleSample, particleHorizon, redshift } from '@/physics'
@@ -67,9 +71,15 @@ useQuerySync({
   },
 })
 
+// The supernova, early-universe and horizon panels keep their own records.
+const fits = ref<number[]>([])
+const eras = ref<EraId[]>([])
+const horizons = ref<number[]>([])
+const fullRecord = computed(() => ({ ...record.value, fits: fits.value, eras: eras.value, horizons: horizons.value }))
+
 const predictions = computed(() => localizePredictions('evolving-space', PREDICTIONS, locale.value).filter((p) => atLeast(level.value, p.minLevel)))
-const observed = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.observed([record.value])])))
-const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, localizeExperimentText(p.hint?.([record.value]) ?? null, locale.value)])))
+const observed = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.observed([fullRecord.value])])))
+const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, localizeExperimentText(p.hint?.([fullRecord.value]) ?? null, locale.value)])))
 
 const intermediate = computed(() => atLeast(level.value, 'intermediate'))
 const advanced = computed(() => atLeast(level.value, 'advanced'))
@@ -315,6 +325,9 @@ const expansionWord = computed(() => {
           </template>
         </dl>
       </div>
+      <SupernovaPanel v-if="intermediate" @fit="(m) => (fits = [...fits, m])" />
+      <EarlyUniversePanel v-if="intermediate" @visit="(e) => (eras = [...eras, e])" />
+      <HorizonPanel v-if="advanced" @measure="(z) => (horizons = [...horizons, z])" />
     </section>
 
     <details class="lesson-disclosure">
