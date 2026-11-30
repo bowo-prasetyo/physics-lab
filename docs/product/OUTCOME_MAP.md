@@ -1,6 +1,6 @@
 # Outcome map: outcomes → experiments → assessment
 
-**Status: outcomes ratified by the product owner on 29 November 2026; 6.7 and 6.8 on 30 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
+**Status: outcomes ratified by the product owner on 29 November 2026; 6.7, 6.8 and 5.10 on 30 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
 
 This map links each learning outcome in [the product vision](PRODUCT_VISION.md) to the experiment predictions that let learners test it, and to the [assessment pilot](ASSESSMENT_PILOT_PLAN.md) items that assess it. It answers a different question from the catalogue's coverage list in `src/modules.ts`, which records *topics*. An outcome is something a learner should be able to *do*, and a topic can be covered while an outcome that uses it is not.
 
@@ -92,6 +92,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 5.7 | Describe free fall in Schwarzschild spacetime as motion along a timelike geodesic, and compare its orbits with Newtonian ones. | `/gravity/geodesic-motion#perturbed` `/gravity/geodesic-motion#circular` | — | covered | — |
 | 5.8 | Explain periapsis precession and how it falls off with distance, recovering the Newtonian limit far from the mass. | `/gravity/geodesic-motion#distance` `/gravity/geodesic-motion#mercury` | — | covered | — |
 | 5.9 | State the equivalence principle: an accelerometer in free fall reads zero, while one held at rest in a gravitational field does not. | `/gravity/geodesic-motion#accelerometer` | — | covered | Tidal effects, which limit the principle to a small region, are outside the model. |
+| 5.10 | Explain that in general relativity matter and energy are the source of spacetime curvature, so that outside a spherical body only its total mass matters, while a clock's rate depends on the potential set by all the matter around it, not on the local pull of gravity. | `/gravity/clock-rates#squeeze` `/gravity/clock-rates#centre` | — | covered | Shown only through the static, spherical solutions (exterior and uniform interior); the field equations are not solved in general. |
 
 ### Module 6 — Cosmology
 

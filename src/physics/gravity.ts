@@ -155,3 +155,41 @@ export function gpsBreakdown(mass: number, groundRadius: number, orbitRadius = G
   const net = relativeRate(ground, orbiting)
   return { gravity, velocity: net - gravity, net }
 }
+
+/**
+ * How much slower a static clock at radius r runs than a clock far away, for a
+ * body of uniform density with mass M and radius R: the interior and exterior
+ * Schwarzschild solutions of Einstein's field equations (Schwarzschild 1916).
+ * Inside (r < R) the rate is
+ *
+ *   dτ/dt = (3/2)√(1 − r_s/R) − (1/2)√(1 − r_s r²/R³),
+ *
+ * and outside it is √(1 − r_s/r), the same as for any spherical body of the
+ * same mass. In the weak-field limit the deficit becomes GM(3R² − r²)/(2R³c²)
+ * inside and GM/(rc²) outside: the Newtonian potential divided by c².
+ * The interior solution needs R > (9/8) r_s (Buchdahl's limit).
+ */
+export function uniformBodyClockDeficit(mass: number, radius: number, r: number): number {
+  if (!(Number.isFinite(mass) && mass > 0)) throw new RangeError('mass must be finite and positive')
+  if (!(Number.isFinite(radius) && radius > 0)) throw new RangeError('radius must be finite and positive')
+  if (!(Number.isFinite(r) && r >= 0)) throw new RangeError('r must be finite and not negative')
+  const rs = schwarzschildRadius(mass)
+  if (!(radius > (9 / 8) * rs)) throw new RangeError('a uniform body must be larger than 9/8 of its Schwarzschild radius')
+  if (r >= radius) return staticClockDeficit(mass, r)
+  // 1 − [(3/2)√(1 − x) − (1/2)√(1 − y)] = (3/2)(1 − √(1 − x)) − (1/2)(1 − √(1 − y)), each term without cancellation.
+  const x = rs / radius
+  const y = (rs * r * r) / (radius * radius * radius)
+  return 1.5 * oneMinusSqrtOneMinus(x) - 0.5 * oneMinusSqrtOneMinus(y)
+}
+
+/** Fraction of a uniform body's mass closer to the centre than r (Newton's shell theorem). */
+export function enclosedMassFraction(radius: number, r: number): number {
+  if (!(radius > 0) || !(r >= 0)) throw new RangeError('radius must be positive and r not negative')
+  return r >= radius ? 1 : (r / radius) ** 3
+}
+
+/** Local gravitational acceleration (Newtonian, m/s²) at r for a uniform body: GM(<r)/r², zero at the centre. */
+export function uniformBodyGravity(mass: number, radius: number, r: number): number {
+  if (r === 0) return 0
+  return (G * mass * enclosedMassFraction(radius, r)) / (r * r)
+}

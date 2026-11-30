@@ -108,14 +108,21 @@ export function defaultAltitudes(body: Body): [number, number] {
 
 /** What the predictions need to know about a run. */
 export interface GravityRun {
-  readonly mode: Mode
+  /** 'interior' records a day run in the “Inside a planet” panel; it has no clocks A and B. */
+  readonly mode: Mode | 'interior'
   readonly body: BodyId
   readonly altitudeA: number
   readonly altitudeB: number
   readonly correction: boolean
   /** Far-away days elapsed. */
   readonly tEnd: number
+  /** For 'interior' runs: the clock's distance from the centre and the planet's radius, both in Earth radii. */
+  readonly interior?: { readonly position: number; readonly radius: number }
 }
+
+/** “Inside a planet”: the clock's distance from the centre, and the squeezed planet's radius, in Earth radii. */
+export const INTERIOR_POSITION_RANGE = { min: 0, max: 2, step: 0.05 } as const
+export const INTERIOR_RADIUS_RANGE = { min: 0.5, max: 1, step: 0.05 } as const
 
 export function useGravityClocks(initial: { mode: Mode; body: BodyId; altitudeA?: number; altitudeB?: number; correction: boolean }) {
   const mode = ref<Mode>(initial.mode)

@@ -5,7 +5,8 @@ import { getExperimentModuleEyebrow, experimentSectionLabel } from '@/i18n/exper
 import ShareExperiment from '@/components/ShareExperiment.vue'
 import ExperimentSupport from '@/components/ExperimentSupport.vue'
 import ConceptBridge from '@/components/ConceptBridge.vue'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import ParameterSlider from '@/components/ParameterSlider.vue'
 import { useRoute } from 'vue-router'
 import PredictionCard from '@/components/PredictionCard.vue'
 import InfoCallout from '@/components/InfoCallout.vue'
@@ -13,6 +14,8 @@ import ClockRateChart from '@/components/ClockRateChart.vue'
 import GravityClocksMath from './GravityClocksMath.vue'
 import { PREDICTIONS } from './predictions'
 import {
+  INTERIOR_POSITION_RANGE,
+  INTERIOR_RADIUS_RANGE,
   RUN_DAYS,
   SLIDER_STEPS,
   altitudeFromSlider,
@@ -23,10 +26,11 @@ import {
   presets,
   sliderFromAltitude,
   useGravityClocks,
+  type GravityRun,
   type Mode,
 } from './useGravityClocks'
 import { formatAltitude, formatDuration, formatLength, formatNumber, formatSlowdown } from './format'
-import { BODIES, SECONDS_PER_DAY } from '@/physics'
+import { BODIES, SECONDS_PER_DAY, enclosedMassFraction, uniformBodyClockDeficit, uniformBodyGravity } from '@/physics'
 import { queryNumber, useQuerySync } from '@/composables/useQuerySync'
 import { useLevel } from '@/composables/useLevel'
 import { atLeast, isLevel } from '@/levels'
@@ -78,8 +82,28 @@ useQuerySync({
 })
 
 const predictions = computed(() => localizePredictions('gravity-clocks', PREDICTIONS, locale.value).filter((p) => atLeast(level.value, p.minLevel)))
-const observed = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.observed(allRuns.value)])))
-const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, localizeExperimentText(p.hint?.(allRuns.value) ?? null, locale.value)])))
+// “Inside a planet”: a uniform planet with the Earth's mass, which the learner can squeeze; positions in Earth radii.
+const EARTH = BODIES.find((b) => b.id === 'earth')!
+const interiorPosition = ref(1.5)
+const interiorRadius = ref(1)
+const interiorRuns = ref<GravityRun[]>([])
+const interiorMetres = computed(() => ({ r: interiorPosition.value * EARTH.radius, R: interiorRadius.value * EARTH.radius }))
+const interiorInside = computed(() => interiorPosition.value < interiorRadius.value)
+const interiorEnclosed = computed(() => enclosedMassFraction(interiorMetres.value.R, interiorMetres.value.r))
+const interiorGravity = computed(() => uniformBodyGravity(EARTH.mass, interiorMetres.value.R, interiorMetres.value.r))
+const lastInterior = computed(() => interiorRuns.value.at(-1)?.interior ?? null)
+const interiorShown = computed(() => lastInterior.value !== null && lastInterior.value.position === interiorPosition.value && lastInterior.value.radius === interiorRadius.value)
+const microsecondsPerDay = (deficit: number) => deficit * SECONDS_PER_DAY * 1e6
+const interiorSlowed = computed(() => microsecondsPerDay(uniformBodyClockDeficit(EARTH.mass, interiorMetres.value.R, interiorMetres.value.r)))
+const interiorVsSurface = computed(() => microsecondsPerDay(uniformBodyClockDeficit(EARTH.mass, interiorMetres.value.R, interiorMetres.value.R)) - interiorSlowed.value)
+function runInterior(): void {
+  interiorRuns.value = [...interiorRuns.value, { mode: 'interior', body: 'earth', altitudeA: 0, altitudeB: 0, correction: true, tEnd: 1, interior: { position: interiorPosition.value, radius: interiorRadius.value } }]
+}
+const predictionRuns = computed(() => [...allRuns.value, ...interiorRuns.value])
+const signedMicro = (x: number) => `${x > 0.005 ? '+' : x < -0.005 ? '−' : ''}${fixed(Math.abs(x), 1)}`
+
+const observed = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, p.observed(predictionRuns.value)])))
+const hints = computed(() => Object.fromEntries(PREDICTIONS.map((p) => [p.id, localizeExperimentText(p.hint?.(predictionRuns.value) ?? null, locale.value)])))
 
 const intermediate = computed(() => atLeast(level.value, 'intermediate'))
 const advanced = computed(() => atLeast(level.value, 'advanced'))
@@ -290,6 +314,24 @@ const signed = (seconds: number) => `${seconds >= 0 ? '+' : '−'}${formatDurati
           </div>
         </div>
       </div>
+
+      <div v-if="intermediate" class="card interior-card">
+        <h3>{{ tx('Inside a planet: where does the curvature come from?') }}</h3>
+        <p class="small muted">{{ tx('A planet with the Earth’s mass and the same density all the way through. Move a clock inside or outside it, or squeeze the planet smaller while keeping all its mass.') }}</p>
+        <ParameterSlider v-model="interiorPosition" :label="tx('Clock’s distance from the centre')" symbol="r" unit="R⊕" v-bind="INTERIOR_POSITION_RANGE" :digits="2" :signed="false" />
+        <ParameterSlider v-model="interiorRadius" :label="tx('Planet’s radius, with the same mass')" symbol="R" unit="R⊕" v-bind="INTERIOR_RADIUS_RANGE" :digits="2" :signed="false" />
+        <dl class="interior-readouts">
+          <div><dt>{{ tx('Where the clock is') }}</dt><dd>{{ tx(interiorInside ? 'inside the planet' : 'outside the planet') }}</dd></div>
+          <div><dt>{{ tx('Mass closer to the centre than the clock') }}</dt><dd class="num">{{ fixed(interiorEnclosed * 100, 0) }} %</dd></div>
+          <div><dt>{{ tx('Local pull of gravity, g') }}</dt><dd class="num">{{ fixed(interiorGravity, 2) }} m/s²</dd></div>
+        </dl>
+        <button class="btn btn-primary" type="button" @click="runInterior">{{ tx('Run this clock for a day') }}</button>
+        <dl v-if="interiorShown" class="interior-readouts" aria-live="polite">
+          <div><dt>{{ tx('Slowed, compared with a clock far away (μs per day)') }}</dt><dd class="num">{{ fixed(interiorSlowed, 1) }}</dd></div>
+          <div><dt>{{ tx('Ahead (+) of or behind (−) a clock on this planet’s surface (μs per day)') }}</dt><dd class="num">{{ signedMicro(interiorVsSurface) }}</dd></div>
+        </dl>
+        <p class="small muted">{{ tx('R⊕ is the Earth’s radius. The model assumes a perfectly uniform, spherical, non-rotating planet; the real Earth is denser towards its core.') }}</p>
+      </div>
     </section>
 
     <details class="lesson-disclosure">
@@ -322,6 +364,7 @@ const signed = (seconds: number) => `${seconds >= 0 ? '+' : '−'}${formatDurati
             <li>
               {{ tx('Measured again and again: gamma rays up a 22.5 m tower (Pound and Rebka, 1959), a hydrogen-maser clock launched on a rocket (Gravity Probe A, 1976, agreeing to about 7 parts in 100 000), and optical clocks that detect a height change of about 33 cm (2010). GPS corrects for it every day.') }}
             </li>
+            <li>{{ tx('Einstein’s field equations, which make matter and energy the source of this curvature, have passed every test so far: in the Solar System, in binary pulsars, and in the gravitational waves from merging black holes, first detected in 2015.') }}</li>
             <li>
               {{ tx('A clock falling into a black hole ticks normally by its own measure and crosses the horizon after a finite time on its own dial.') }}
             </li>
@@ -355,6 +398,13 @@ const signed = (seconds: number) => `${seconds >= 0 ? '+' : '−'}${formatDurati
 </template>
 
 <style scoped>
+.interior-card { display: grid; gap: 10px; margin-top: 16px; }
+.interior-card h3 { margin: 0; }
+.interior-card .btn { justify-self: start; }
+.interior-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 0; }
+.interior-readouts div { padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
+.interior-readouts dt { color: var(--text-muted); font-size: .8rem; }
+.interior-readouts dd { margin: 4px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tabs {
   display: flex;
   flex-wrap: wrap;

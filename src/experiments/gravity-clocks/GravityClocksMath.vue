@@ -158,6 +158,14 @@ const perDay = (x: number) => formatDuration(x * SECONDS_PER_DAY)
         {{ tx('For your clocks:') }} <MathFormula tex="r_2 - r_1" /> = {{ localizeNumerals(formatLength(radialDistance.coordinate)) }}, {{ tx('but the rulers measure') }} {{ localizeNumerals(formatLength(radialDistance.proper)) }}: {{ tx('an extra') }} {{ formatLength(radialDistance.extra) }}.
       </p>
 
+      <h3>{{ tx('Where the curvature comes from') }}</h3>
+      <p>{{ tx('Einstein’s field equations say how matter and energy, described by the stress–energy tensor T, curve spacetime, described by the Einstein tensor G:') }}</p>
+      <MathFormula display tex="G_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu}" />
+      <p>{{ tx('For weak, slowly changing fields they reduce to Newton’s equation for the potential Φ, and a static clock’s rate follows Φ, not the local pull:') }}</p>
+      <MathFormula display tex="\nabla^2 \Phi = 4\pi G \rho, \qquad \frac{d\tau}{dt} \approx 1 + \frac{\Phi}{c^2}" />
+      <p>{{ tx('Outside any spherical body their solution is the Schwarzschild metric above, fixed by the mass alone (Birkhoff’s theorem). Inside a body of uniform density, the interior solution gives') }}</p>
+      <MathFormula display tex="\frac{d\tau}{dt} = \tfrac{3}{2}\sqrt{1 - \frac{r_s}{R}} - \tfrac{1}{2}\sqrt{1 - \frac{r_s\,r^2}{R^3}}, \qquad r < R" />
+
       <h3>{{ tx('Why the observers agree') }}</h3>
       <p>{{ tx('Light sent from a static emitter to a static receiver arrives with frequency ratio') }}</p>
       <MathFormula display tex="\frac{f_{\text{received}}}{f_{\text{emitted}}} = \sqrt{\frac{1 - r_s/r_{\text{emit}}}{1 - r_s/r_{\text{receive}}}}" />
