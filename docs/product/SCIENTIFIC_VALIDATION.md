@@ -110,6 +110,9 @@ Values quoted in learner-facing evidence and explanations:
 |---|---|
 | Light from sources at 0.99975c travels at c, to about 1 part in 10⁴ | Alväger et al. 1964, Physics Letters 12, 260 (CERN) |
 | Muons at γ ≈ 29.3 live 29.3 times longer, to about 0.1 % | Bailey et al. 1977, Nature 268, 301 (CERN muon storage ring) |
+| μ⁺ lifetime 64.419 ± 0.058 μs at γ = 29.33, plotted as a measured factor of 29.32 ± 0.03 | Bailey et al. 1977, Nature 268, 301 (abstract), divided by the rest lifetime below |
+| Muon lifetime at rest 2.1969811 ± 0.0000022 μs | Particle Data Group, Review of Particle Physics (muon summary table) |
+| Mount Washington muons: measured time-dilation factor 8.8 ± 0.8, against 8.4 ± 2 predicted for their speeds and geometry | Frisch and Smith 1963, American Journal of Physics 31, 342 |
 | Light in flowing water is dragged by v(1 − 1/n²) | Fizeau 1851; the relativistic velocity addition to first order in v |
 | Fast electrons follow p = γmv, not mv | Bucherer 1908 |
 | LHC protons: about 7 000 mc at 0.999999991c | 6.8 TeV per proton (LHC Run 3, from 2022) and m_pc² = 0.938 GeV give γ ≈ 7 250 |

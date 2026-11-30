@@ -76,7 +76,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 4.3 | Explain time dilation and relativity of simultaneity, including why reciprocal time-dilation descriptions do not by themselves create a contradiction. | `/relativity/moving-clocks#own-clock` `/relativity/moving-clocks#reciprocal` `/relativity/two-perspectives#simultaneity` `/relativity/length-contraction#simultaneity` | `pilot:length-pre-2` `pilot:length-post-2` | covered | — |
 | 4.4 | Interpret events, worldlines, and simultaneity lines on a spacetime diagram. | `/relativity/moving-clocks#dilation` `/relativity/moving-clocks#reciprocal` | — | covered | — |
 | 4.5 | Use the invariant spacetime interval to distinguish observer-dependent coordinate descriptions from invariant relationships. | `/relativity/moving-clocks#invariant` | — | covered | — |
-| 4.6 | Compare Galilean, Lorentzian space-and-time, and spacetime descriptions, and identify which predictions agree with experiment. | `/relativity/two-perspectives#equivalence` `/relativity/two-perspectives#everyday` | — | covered | — |
+| 4.6 | Compare Galilean, Lorentzian space-and-time, and spacetime descriptions, and identify which predictions agree with experiment. | `/relativity/two-perspectives#equivalence` `/relativity/two-perspectives#everyday` `/relativity/two-perspectives#muon-data` | — | covered | — |
 | 4.7 | Explain why relativistic momentum, p = γmv, grows faster than speed and without limit as the speed approaches c. | `/relativity/two-perspectives#momentum` `/relativity/two-perspectives#momentum-near-c` | — | covered | — |
 
 ### Module 5 — General relativity
