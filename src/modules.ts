@@ -36,8 +36,8 @@ export const MODULES: readonly ModuleEntry[] = [
     number: 1,
     title: 'Understanding space',
     role: 'Where things are: positions, distances and displacements, and which of them depend on the coordinates you choose.',
-    coverage: ['Position and reference points', 'Distance and displacement', '3D vectors and coordinate systems', 'Euclidean spatial measurements'],
-    plannedTopics: ['2D coordinate geometry and transformations in greater depth', 'Spatial measurement and geometry beyond the current vector examples'],
+    coverage: ['Position and reference points', 'Distance and displacement', '3D vectors and coordinate systems', 'Euclidean spatial measurements', '2D components and rotated coordinate axes'],
+    plannedTopics: ['Spatial measurement and geometry beyond the current vector examples'],
     experiments: [
       { title: 'Space versus time', summary: 'Move an object along a track, then stop it. Does time stop too?', path: '/space/space-vs-time' },
       { title: 'Displacement in 3D', summary: 'Move an object through 3D space, measure its displacement, and find out what changing the coordinates does.', path: '/space/displacement-3d' },

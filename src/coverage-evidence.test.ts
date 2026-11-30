@@ -21,6 +21,7 @@ const EVIDENCE: Readonly<Record<string, Evidence>> = {
   'Distance and displacement': [['/space/displacement-3d', 'round-trip'], ['/space/displacement-3d', 'triangle']],
   '3D vectors and coordinate systems': [['/space/displacement-3d', 'rotation']],
   'Euclidean spatial measurements': [['/space/displacement-3d', 'diagonal']],
+  '2D components and rotated coordinate axes': [['/space/displacement-3d', 'flat'], ['/space/displacement-3d', 'turned-components']],
   // Module 2
   'Clocks as physical processes': [['/time/pendulum', 'time-itself']],
   'Periodic motion, period and frequency': [['/time/pendulum', 'length']],
