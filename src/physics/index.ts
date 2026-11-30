@@ -29,5 +29,6 @@ export * from './momentumCollisions'
 export * from './circularOrbits'
 export * from './clocks'
 export * from './timeDilationData'
+export * from './kerr'
 
 export * from './energy'

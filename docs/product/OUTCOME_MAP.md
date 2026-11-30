@@ -1,6 +1,6 @@
 # Outcome map: outcomes → experiments → assessment
 
-**Status: outcomes ratified by the product owner on 29 November 2026; 6.7, 6.8 and 5.10 on 30 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
+**Status: outcomes ratified by the product owner on 29 November 2026; 6.7, 6.8, 5.10 and 5.11 on 30 November 2026.** Outcomes 1.6, 3.13–3.15, 4.7 and 5.7–5.9 were added to the vision then, for predictions that had no outcome. The statuses below are a first judgement against the rules in this document. They are not results from learners.
 
 This map links each learning outcome in [the product vision](PRODUCT_VISION.md) to the experiment predictions that let learners test it, and to the [assessment pilot](ASSESSMENT_PILOT_PLAN.md) items that assess it. It answers a different question from the catalogue's coverage list in `src/modules.ts`, which records *topics*. An outcome is something a learner should be able to *do*, and a topic can be covered while an outcome that uses it is not.
 
@@ -18,7 +18,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 
 ## Summary
 
-- **Every outcome is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it, 2.6 and 2.7 are tested by *Comparing clocks*, and 6.7 and 6.8 by the distances and horizons in *Evolving space*. Where a model still leaves something out, *Gap* says so.
+- **Every outcome is covered by at least one prediction.** The outcomes that were partial or planned (1.5, 2.2, 2.4, 3.5, 3.7, 3.11, 3.12, 4.7, 5.3, 5.6, 6.2 and 6.4) each gained a prediction that asks the learner to commit to the missing part before the run that shows it, 2.6 and 2.7 are tested by *Comparing clocks*, 6.7 and 6.8 by the distances and horizons in *Evolving space*, and 5.11 by the spinning black hole in the *Geodesic Motion Lab*. Where a model still leaves something out, *Gap* says so.
 - **The pilot assesses only Modules 3 and 4.** Modules 1, 2, 5 and 6 have no assessment item. The pilot's Force Lab items on F = ma (3.1, 3.2) are tested by predictions in *Force, mass and acceleration*, not in Force Lab itself.
 - **Every prediction serves an outcome.** Momentum and collisions, the Geodesic Motion Lab, friction, the equivalence principle and relativistic momentum were covered topics with no outcome; the vision now has outcomes for them (1.6, 3.13–3.15, 4.7, 5.7–5.9), so the list at the end is empty.
 
@@ -93,6 +93,7 @@ Predictions are written as `path#id`: the experiment's catalogue path and the pr
 | 5.8 | Explain periapsis precession and how it falls off with distance, recovering the Newtonian limit far from the mass. | `/gravity/geodesic-motion#distance` `/gravity/geodesic-motion#mercury` | — | covered | — |
 | 5.9 | State the equivalence principle: an accelerometer in free fall reads zero, while one held at rest in a gravitational field does not. | `/gravity/geodesic-motion#accelerometer` | — | covered | Tidal effects, which limit the principle to a small region, are outside the model. |
 | 5.10 | Explain that in general relativity matter and energy are the source of spacetime curvature, so that outside a spherical body only its total mass matters, while a clock's rate depends on the potential set by all the matter around it, not on the local pull of gravity. | `/gravity/clock-rates#squeeze` `/gravity/clock-rates#centre` | — | covered | Shown only through the static, spherical solutions (exterior and uniform interior); the field equations are not solved in general. |
+| 5.11 | Describe how a black hole's spin changes the spacetime around it: for the same mass, a spinning black hole has a smaller horizon, and its innermost stable circular orbit lies closer for an orbit going with the spin and farther out for one going against it. | `/gravity/geodesic-motion#spin-horizon` `/gravity/geodesic-motion#spin-prograde` `/gravity/geodesic-motion#spin-retrograde` | — | covered | Uses closed-form results for circular orbits in the equatorial plane; orbits around a spinning hole are not integrated, and frame dragging inside the ergosphere is explained but not tested by a prediction. |
 
 ### Module 6 — Cosmology
 
