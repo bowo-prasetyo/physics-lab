@@ -2,7 +2,7 @@
 
 Interactive experiments about space, time and motion, from where things are and how clocks keep time to relativity, curved spacetime and the expanding universe. For high-school and undergraduate learners, and the teachers who work with them.
 
-**Product direction:** [vision, principles, audiences and learning outcomes](docs/product/PRODUCT_VISION.md) · [curriculum coverage and roadmap](docs/product/CURRICULUM_ROADMAP.md) · [learning effectiveness](docs/product/LEARNING_EFFECTIVENESS.md) · [assessment pilot plan](docs/product/ASSESSMENT_PILOT_PLAN.md) · [outcome map](docs/product/OUTCOME_MAP.md) · [changelog](CHANGELOG.md)
+**Product direction:** [vision, principles, audiences and learning outcomes](docs/product/PRODUCT_VISION.md) · [sister apps](docs/product/FAMILY.md) · [curriculum coverage and roadmap](docs/product/CURRICULUM_ROADMAP.md) · [learning effectiveness](docs/product/LEARNING_EFFECTIVENESS.md) · [assessment pilot plan](docs/product/ASSESSMENT_PILOT_PLAN.md) · [outcome map](docs/product/OUTCOME_MAP.md) · [changelog](CHANGELOG.md)
 
 ## One thread: space, time and motion
 
@@ -61,6 +61,10 @@ Every experiment page has shareable links that encode the level and setup, an in
 **Learning path:** the [learning path](https://bowo-prasetyo.github.io/physics-lab/#/learning) walks the same thread chapter by chapter, from Module 1 to Module 6. Each step links to an experiment and says what to know first. Once the learner has tested a prediction in that experiment, the step unlocks concept questions, graph questions where the step has a graph, and then an **Apply it** set of numerical problems with an optional model → substitution → reasonableness workspace, hints, worked solutions and feedback on the likely slip (answers within 2% count as correct). Progress is session-only by default; learners can opt in to remembering explored experiments in this browser on this device, and forget them again at any time. At the end of each chapter, an unscored chapter review mixes questions from the steps already explored. The home page has one call to action, *Start the learning path*; the experiment catalogue below it is for browsing.
 
 **For teachers:** the in-app [teacher guide](https://bowo-prasetyo.github.io/physics-lab/#/teachers) has a lesson outline for every experiment: learning intentions, timings, a classroom sequence, discussion prompts and a check for understanding. The [learning assessment pilot](https://bowo-prasetyo.github.io/physics-lab/#/assessment-pilot) runs short, anonymous pre/post checks; see the [pilot plan](docs/product/ASSESSMENT_PILOT_PLAN.md).
+
+## Sister app
+
+[Glass Qubit](https://bowo-prasetyo.github.io/quantum-lab/) ([repository](https://github.com/bowo-prasetyo/quantum-lab)) teaches how a quantum computer works, with one, two and three qubits. It keeps the same principles as Physica: free, private, predict first, tested physics, and the same three languages. The two apps link to each other but share no code; see [the family document](docs/product/FAMILY.md).
 
 ## Getting started
 
