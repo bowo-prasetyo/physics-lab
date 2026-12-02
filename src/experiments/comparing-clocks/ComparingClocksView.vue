@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SISTER_APP_NAME, sisterAppUrl } from '@/family'
 import { fixed } from '@/i18n/formatters'
 import { computed, ref, useId } from 'vue'
 import { useRoute } from 'vue-router'
@@ -28,6 +29,8 @@ const level = useLevel()
 const { locale } = useLocale()
 const id = useId()
 const tx = (value: string) => localizeComparingClocksText(value, locale.value)
+// The sister app's lesson that continues the atom's story (docs/product/FAMILY.md)
+const qubitLessonUrl = computed(() => sisterAppUrl(locale.value, 'interference'))
 
 const intermediate = computed(() => atLeast(level.value, 'intermediate'))
 const advanced = computed(() => atLeast(level.value, 'advanced'))
@@ -308,6 +311,11 @@ const MODE_TEXT: Record<TimingRun['mode'], string> = { own: 'Your presses', simu
         </div>
         <h3>{{ tx('What this model assumes') }}</h3>
         <p>{{ tx('Each clock has one stated cause of drift: the expansion of a steel rod, or the temperature curve of a quartz crystal. Real clocks also age, and feel air pressure, humidity and wear. The atomic clock is treated as exact; its real uncertainty is stated, not modelled. The simulated person’s timing errors are random and illustrative.') }}</p>
+        <h3>{{ tx('Beyond this thread: the atom as a qubit') }}</h3>
+        <p>
+          {{ tx('An atomic clock reads its caesium atoms as two-level systems. In Ramsey’s method, two short pulses with a wait between them make each atom’s two states interfere, and the clock steers its microwave frequency to keep that interference at its peak. A qubit is the same kind of two-level system. Quantum physics is not part of Physica’s thread, but its sister app shows this interference with a single qubit:') }}
+          <a :href="qubitLessonUrl">{{ SISTER_APP_NAME }} · {{ tx('Phase you can see: interference') }}</a>
+        </p>
       </section>
     </details>
 

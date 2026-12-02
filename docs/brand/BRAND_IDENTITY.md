@@ -49,6 +49,10 @@ The observer/reference-frame color remains separate from the brand accents. Sema
 - Preserve visible keyboard focus indicators.
 - Never rely on color alone to communicate state, identify a plotted quantity, or distinguish experimental results.
 
+## Family
+
+Physica has a sister app, Glass Qubit (see [the family document](../product/FAMILY.md)). Each keeps its own name, logo and palette. One trait is shared on purpose: **a single amber point marks the thing to watch**. Here it is the event on the worldline (Event amber `#FFC857`); in Glass Qubit's symbol it is the qubit's state on the Bloch sphere (Qubit amber `#FFC24B`). Keep amber rare so it keeps that meaning.
+
 ## Usage
 
 - Prefer the horizontal logo on light backgrounds.
