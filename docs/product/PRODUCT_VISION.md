@@ -32,8 +32,8 @@ Physica follows one thread: **space, time and motion**. It starts from where thi
 Consequences for product decisions:
 
 - **Mechanics serves the thread.** Module 3 is not a general mechanics course. Its experiments are chosen because relativity later revisits their ideas: net force and acceleration, momentum conservation (later tied to the symmetry of space), Galilean frames and orbits.
-- **Breadth beyond the thread is deliberate.** Waves, electromagnetism, thermodynamics and quantum physics (roadmap P3) would be new threads, not more of this one. Add them only after the current thread has demonstrated learning value.
-- **A sister app, not a second thread.** How a quantum computer works is taught by Glass Qubit, Physica's sister app. The two share their principles, including privacy, and link to each other, but not their code or their coverage: a link to Glass Qubit is not a quantum thread in Physica and counts towards no Physica outcome. See [the family document](FAMILY.md).
+- **Breadth beyond the thread is deliberate.** Waves, electromagnetism and thermodynamics (roadmap P3) would be new threads, not more of this one. Add them only after the current thread has demonstrated learning value. Quantum physics is not among them: it is taught by a sister app (below).
+- **Sister apps, not more threads.** The foundations of quantum physics are taught by Quantum Mechanics (working name), and how a quantum computer works by Glass Qubit, Physica's sister apps. They share their principles, including privacy, and link to each other, but not their code or their coverage: a link to either is not a quantum thread in Physica and counts towards no Physica outcome. See [the family document](FAMILY.md).
 - **One learning path, built from the catalogue.** The learning path (`/learning`) walks the thread chapter by chapter: its chapters are the modules and its steps are the experiments, in catalogue order. It adds only what the catalogue does not have: why each step matters, what to know first, and practice. It never introduces a second structure, numbering or set of titles. It is the product's front door: the home page has one call to action, *Start the learning path*, and the catalogue below it is for browsing.
 - **Practice follows the method.** A step's practice unlocks only after the learner has tested a prediction in that experiment, and it asks learners to transfer the idea to a new situation rather than recall it. Practice has four types, in this order:
   - *Concept questions* (multiple choice). Every experiment has at least one at Beginner. Harder ones are fewer: every module has at least one at Intermediate or Advanced.
@@ -240,7 +240,7 @@ After completing this module, learners should be able to:
 
 - [Curriculum coverage and prioritized roadmap](CURRICULUM_ROADMAP.md) maps outcomes to current experiments and future work.
 - [Learning effectiveness metrics](LEARNING_EFFECTIVENESS.md) defines how to evaluate understanding, transfer, and retention.
-- [Sister apps](FAMILY.md) records the principles Physica shares with Glass Qubit.
+- [Sister apps](FAMILY.md) records the principles Physica shares with Quantum Mechanics and Glass Qubit.
 - [Outcome map](OUTCOME_MAP.md) links each outcome below to the experiment predictions that test it and the pilot items that assess it.
 
 ## How to use these outcomes
