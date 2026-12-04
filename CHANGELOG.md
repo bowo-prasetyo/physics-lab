@@ -6,6 +6,8 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+- **Quantica's brand is recorded.** The *Brand family* paragraph of the [family document](docs/product/FAMILY.md) names Quantica's symbol (a Q drawn as a detector screen), Detection amber `#FFC44D` and palette, which were "proposed" until now, and that inside Quantica's experiments amber marks only the newest detection. The [brand identity](docs/brand/BRAND_IDENTITY.md) names both sister apps. Documents only.
+
 - **The third sister app is named Quantica**, replacing its working name *Quantum Mechanics*. The [family document](docs/product/FAMILY.md) uses the new name, with the same text as in Quantica and Glass Qubit. Documents only.
 
 - **A third sister app: Quantum Mechanics** (agreed: the product owner merged the family document in all three repositories). The [family document](docs/product/FAMILY.md) becomes a three-app document: Quantum Mechanics (working name) teaches the foundations of quantum physics, Glass Qubit quantum computing, Physica space, time and motion. It records where the two quantum apps meet and what question each asks. The vision and roadmap no longer list quantum physics as a possible later thread of Physica's own. Documents only: the footer gains no link until Quantum Mechanics is released.
