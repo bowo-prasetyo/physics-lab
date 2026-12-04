@@ -51,7 +51,7 @@ The observer/reference-frame color remains separate from the brand accents. Sema
 
 ## Family
 
-Physica has a sister app, Glass Qubit (see [the family document](../product/FAMILY.md)). Each keeps its own name, logo and palette. One trait is shared on purpose: **a single amber point marks the thing to watch**. Here it is the event on the worldline (Event amber `#FFC857`); in Glass Qubit's symbol it is the qubit's state on the Bloch sphere (Qubit amber `#FFC24B`). Keep amber rare so it keeps that meaning.
+Physica has two sister apps, Glass Qubit and Quantica (see [the family document](../product/FAMILY.md)). Each keeps its own name, logo and palette. One trait is shared on purpose: **a single amber point marks the thing to watch**. Here it is the event on the worldline (Event amber `#FFC857`); in Glass Qubit's symbol it is the qubit's state on the Bloch sphere (Qubit amber `#FFC24B`); in Quantica's it is a single detection on a detector screen drawn as a Q (Detection amber `#FFC44D`). Keep amber rare so it keeps that meaning.
 
 ## Usage
 
