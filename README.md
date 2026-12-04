@@ -62,9 +62,12 @@ Every experiment page has shareable links that encode the level and setup, an in
 
 **For teachers:** the in-app [teacher guide](https://bowo-prasetyo.github.io/physics-lab/#/teachers) has a lesson outline for every experiment: learning intentions, timings, a classroom sequence, discussion prompts and a check for understanding. The [learning assessment pilot](https://bowo-prasetyo.github.io/physics-lab/#/assessment-pilot) runs short, anonymous pre/post checks; see the [pilot plan](docs/product/ASSESSMENT_PILOT_PLAN.md).
 
-## Sister app
+## Sister apps
 
-[Glass Qubit](https://bowo-prasetyo.github.io/quantum-lab/) ([repository](https://github.com/bowo-prasetyo/quantum-lab)) teaches how a quantum computer works, with one, two and three qubits. It keeps the same principles as Physica: free, private, predict first, tested physics, and the same three languages. The two apps link to each other but share no code; see [the family document](docs/product/FAMILY.md).
+- [Glass Qubit](https://bowo-prasetyo.github.io/quantum-lab/) ([repository](https://github.com/bowo-prasetyo/quantum-lab)) teaches how a quantum computer works, with one, two and three qubits.
+- [Quantica](https://bowo-prasetyo.github.io/quantum-mechanics/) ([repository](https://github.com/bowo-prasetyo/quantum-mechanics)) teaches the foundations of quantum physics through experiments, from the photoelectric effect to spin and the Bell test.
+
+Both keep the same principles as Physica: free, private, predict first, tested physics, and the same three languages. The three apps link to each other from one quiet place (Physica's from its footer) but share no code; see [the family document](docs/product/FAMILY.md).
 
 ## Getting started
 
