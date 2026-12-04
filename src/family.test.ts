@@ -5,6 +5,8 @@ import App from '@/App.vue'
 import { router } from '@/router'
 import { setLocale } from '@/i18n'
 import type { Locale } from '@/i18n/locales'
+import { sisterAppUrl } from '@/family'
+import comparingClocks from '@/experiments/comparing-clocks/ComparingClocksView.vue?raw'
 
 // The footer links to both sister apps (docs/product/FAMILY.md) with plain
 // addresses: Glass Qubit's carries only the learner's language, which it
@@ -52,5 +54,15 @@ describe('sister app links in the footer', () => {
     const links = Array.from(footer.querySelectorAll('a')).map((a) => [a.textContent, a.getAttribute('href')])
     expect(links).toEqual(EXPECTED[locale].links)
     app.unmount()
+  })
+})
+
+// The content bridge from Comparing clocks to Glass Qubit's interference
+// lesson (FAMILY.md, "How they connect"). Glass Qubit's own tests check that
+// the lesson still exists at #/lessons/interference.
+describe('content bridge to Glass Qubit', () => {
+  it('links Comparing clocks to the interference lesson, in the learner’s language', () => {
+    expect(comparingClocks).toContain("sisterAppUrl(locale.value, 'interference')")
+    expect(sisterAppUrl('ja', 'interference')).toBe('https://bowo-prasetyo.github.io/quantum-lab/?lang=ja#/lessons/interference')
   })
 })
