@@ -89,7 +89,7 @@ Not on the list: **Module 3** has no open gaps and should not grow; the vision's
 
 ### Later — new threads, selectively
 
-Potential directions, only after the space, time and motion thread has demonstrated learning value: waves and oscillations beyond the pendulum, optics, electromagnetism, thermodynamics and statistical physics. These are options, not commitments. Each would be a new thread and should be evaluated against learner needs, prerequisite structure, scientific validation cost and the phenomenon-first method. Quantum physics is not on this list: it is taught by the sister app Quantum Mechanics (see [the family document](FAMILY.md)).
+Potential directions, only after the space, time and motion thread has demonstrated learning value: waves and oscillations beyond the pendulum, optics, electromagnetism, thermodynamics and statistical physics. These are options, not commitments. Each would be a new thread and should be evaluated against learner needs, prerequisite structure, scientific validation cost and the phenomenon-first method. Quantum physics is not on this list: it is taught by the sister app Quantica (see [the family document](FAMILY.md)).
 
 ## Roadmap decision rules
 
