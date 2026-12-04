@@ -6,6 +6,8 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+- **Links between lessons across the family are recorded.** The [family document](docs/product/FAMILY.md) lists the content bridges that now exist: Physica's *Comparing clocks* to Glass Qubit's interference lesson, Quantica's Stern–Gerlach experiment and Bell test to Glass Qubit's lessons on the Bloch sphere, Bell pairs and correlation, and two links back from those lessons to Quantica. `src/family.test.ts` now also checks the address of *Comparing clocks*' link to Glass Qubit. No page changes in Physica.
+
 - **The footer links to Quantica,** beside Glass Qubit: "Sister apps: Glass Qubit, how a quantum computer works · Quantica, the foundations of quantum physics", in English, Indonesian and Japanese. Quantica's link is a plain address with no parameter, since Quantica reads none; Glass Qubit's still carries the learner's language. This lifts the earlier wait for Quantica's release: the product owner decided to link to it now. The README lists both sister apps, and the vision and roadmap use Quantica's name, which replaced the working name *Quantum Mechanics*. `src/family.test.ts` checks the footer's links in every language.
 
 - **Quantica's brand is recorded.** The *Brand family* paragraph of the [family document](docs/product/FAMILY.md) names Quantica's symbol (a Q drawn as a detector screen), Detection amber `#FFC44D` and palette, which were "proposed" until now, and that inside Quantica's experiments amber marks only the newest detection. The [brand identity](docs/brand/BRAND_IDENTITY.md) names both sister apps. Documents only.
