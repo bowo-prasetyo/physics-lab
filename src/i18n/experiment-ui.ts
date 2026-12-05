@@ -739,6 +739,14 @@ const text: Record<string, readonly [string, string]> = {
   'coasting': ['laju ekspansi konstan', '等速膨張'],
   'model fails': ['model tidak berlaku', 'モデルの適用限界'],
   "Highest point": ["Titik tertinggi", "最高点"],
+  // Two perspectives: scenario text, built in content.ts
+  "Always c, whatever the speed of the source. In 1964 at CERN, gamma rays emitted by particles moving at 0.99975c were timed travelling at c, to about 1 part in 10 000. Since 1983 the metre has been defined by taking c as exact.": ["Selalu c, berapa pun kelajuan sumbernya. Pada 1964 di CERN, sinar gamma yang dipancarkan partikel yang bergerak dengan kelajuan 0,99975c diukur waktunya dan merambat dengan kelajuan c, dengan ketelitian sekitar 1 bagian dalam 10 000. Sejak 1983, meter didefinisikan dengan menetapkan c sebagai nilai eksak.", "光源の速さにかかわらず、常に c です。1964年に CERN で、0.99975c で動く粒子が放出したガンマ線の速さを測ったところ、約 1 万分の 1 の精度で c でした。1983年以降、メートルは c を厳密な値とすることで定義されています。"],
+  "Two lightning bolts strike the ground at the same moment in the Earth frame, 10 light-seconds apart. A spaceship flies past at speed v, heading towards the front bolt. For the ship, the front flash happens at t′₁ and the rear flash at t′₂.": ["Dua sambaran petir mengenai tanah pada saat yang sama dalam kerangka Bumi, berjarak 10 detik-cahaya. Sebuah pesawat antariksa melintas dengan kelajuan v, menuju petir yang di depan. Bagi pesawat, kilatan depan terjadi pada t′₁ dan kilatan belakang pada t′₂.", "地球系で、2 つの雷が 10 光秒離れた地点に同時に落ちます。宇宙船が速さ v で前方の雷に向かって通過します。宇宙船にとって、前方の閃光は時刻 t′₁、後方の閃光は時刻 t′₂ に起こります。"],
+  "How much earlier the front flash happens, for the ship": ["Seberapa lebih awal kilatan depan terjadi, bagi pesawat", "宇宙船にとって、前方の閃光がどれだけ早く起こるか"],
+  "Simultaneity of distant events cannot be read off a single clock: it depends on how distant clocks are synchronised, normally with light signals. Because c is measured to be the same for everyone, each observer’s synchronised clocks give this relativistic value. The same reasoning underlies GPS timing, which works.": ["Keserentakan peristiwa yang berjauhan tidak dapat dibaca dari satu jam saja: hal itu bergantung pada cara jam-jam yang berjauhan disinkronkan, biasanya dengan sinyal cahaya. Karena c terukur sama bagi semua pengamat, jam-jam tersinkron milik setiap pengamat memberikan nilai relativistik ini. Penalaran yang sama mendasari penentuan waktu GPS, dan GPS berfungsi.", "離れた場所の出来事が同時かどうかは、1 つの時計だけでは読み取れません。離れた時計どうしをどう合わせるか（ふつうは光の信号で合わせます）によって決まります。c は誰にとっても同じ値と測定されるので、各観測者が合わせた時計はこの相対論的な値を示します。同じ考え方が GPS の時刻合わせの基礎にあり、GPS は実際に機能しています。"],
+  "A spaceship passes the Earth at speed v; both clocks read 0 s as they pass. Later the Earth clock reads 10 s (Earth frame).": ["Sebuah pesawat antariksa melintasi Bumi dengan kelajuan v; kedua jam menunjukkan 0 s saat berpapasan. Kemudian jam Bumi menunjukkan 10 s (kerangka Bumi).", "宇宙船が速さ v で地球のそばを通過します。すれ違うとき、両方の時計は 0 s を示します。その後、地球の時計が 10 s を示します（地球系）。"],
+  "What the ship clock reads at that moment": ["Bacaan jam pesawat pada saat itu", "そのときの宇宙船の時計の表示"],
+  "Moving clocks run slow by γ. Muons circulating at γ ≈ 29.3 in a storage ring at CERN (1977) lived 29.3 times longer than at rest, agreeing with relativity to about 0.1%. Atomic clocks flown on airliners and GPS satellites confirm it too.": ["Jam yang bergerak berjalan lebih lambat dengan faktor γ. Muon yang beredar dengan γ ≈ 29,3 di cincin penyimpanan CERN (1977) hidup 29,3 kali lebih lama daripada saat diam, sesuai dengan relativitas hingga sekitar 0,1%. Jam atom yang diterbangkan dengan pesawat penumpang dan satelit GPS juga menegaskannya.", "動いている時計は γ 倍ゆっくり進みます。CERN の蓄積リング（1977年）で γ ≈ 29.3 で周回したミュー粒子は、静止時の 29.3 倍長く生き、相対性理論と約 0.1% の精度で一致しました。旅客機に載せた原子時計や GPS 衛星もこれを裏付けています。"],
   "Energy per kg": ["Energi per kg", "1 kg あたりのエネルギー"],
   "Deceleration q": ["Parameter perlambatan q", "減速パラメータ q"],
   "A second coordinate system (x′, y′, z′)": ["Sistem koordinat kedua (x′, y′, z′)", "2 つ目の座標系（x′, y′, z′）"],
@@ -756,6 +764,15 @@ const patterns: Array<{ test: RegExp; render: (match: RegExpMatchArray, locale: 
   { test: /^Ball seen from the ground, at ([-\d.]+) m across and ([-\d.]+) m up, after ([-\d.]+) s\.$/, render: (m,l) => l === 'id' ? `Dilihat dari kerangka tanah, bola berada pada jarak horizontal ${m[1]} m dan ketinggian ${m[2]} m setelah ${m[3]} s.` : `地上から見ると、ボールは ${m[3]} 秒後に水平位置 ${m[1]} m、高さ ${m[2]} m にあります。` },
   { test: /^Ball seen from a train moving at ([-\d.]+) m\/s, at ([-\d.]+) m across and ([-\d.]+) m up, after ([-\d.]+) s\.$/, render: (m,l) => l === 'id' ? `Dilihat dari kereta yang bergerak dengan kecepatan ${m[1]} m/s, bola berada pada jarak horizontal ${m[2]} m dan ketinggian ${m[3]} m setelah ${m[4]} s.` : `速度 ${m[1]} m/s で走る列車から見ると、ボールは ${m[4]} 秒後に水平位置 ${m[2]} m、高さ ${m[3]} m にあります。` },
 ]
+
+/**
+ * Whether text has a translation of its own: an entry or a pattern. Other text
+ * is only patched phrase by phrase, which can leave a mix of English and the
+ * learner's language, so text built in code should pass this check.
+ */
+export function hasExperimentTranslation(value: string): boolean {
+  return value in text || patterns.some((pattern) => pattern.test.test(value))
+}
 
 export function localizeExperimentText(value: string | null | undefined, locale: Locale): string | undefined {
   if (value == null) return undefined

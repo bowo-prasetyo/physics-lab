@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { localizeExperimentText } from './experiment-ui'
+import { hasExperimentTranslation, localizeExperimentText } from './experiment-ui'
+import { DESCRIPTION_INFO, SCENARIO_INFO } from '@/experiments/two-perspectives/content'
 
 const SRC = join(__dirname, '..')
 /** Text that is the same word in that language. */
@@ -319,5 +320,18 @@ describe('experiment UI localization', () => {
         .map((locale) => `${file} (${locale}): ${text}`),
     )
     expect(untranslated).toEqual([])
+  })
+
+  // Text built in code reaches the lookup as a variable, so the literal check
+  // above cannot see it, and the phrase-by-phrase fallback turned these into a
+  // mix of English and the learner's language ("A space宇宙船 flies past…").
+  it('translates every text of the Two perspectives scenarios as a whole', () => {
+    // Axis labels and units go to the charts, which translate them as whole phrases.
+    const PROSE_FIELDS = new Set(['tab', 'setup', 'quantity', 'evidence', 'title', 'assumption'])
+    const texts = [...Object.values(SCENARIO_INFO), ...Object.values(DESCRIPTION_INFO)].flatMap((info) =>
+      Object.entries(info).filter(([field]) => PROSE_FIELDS.has(field)).map(([, value]) => value as string),
+    )
+    expect(texts.length).toBeGreaterThan(25)
+    expect(texts.filter((value) => !hasExperimentTranslation(value))).toEqual([])
   })
 })
