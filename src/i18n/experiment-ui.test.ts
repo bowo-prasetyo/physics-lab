@@ -1,5 +1,29 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { localizeExperimentText } from './experiment-ui'
+
+const SRC = join(__dirname, '..')
+/** Text that is the same word in that language. */
+const SAME_IN_LANGUAGE: Record<'id' | 'ja', ReadonlySet<string>> = { id: new Set(['Era']), ja: new Set() }
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name)
+    if (statSync(path).isDirectory()) return sourceFiles(path)
+    return /\.(vue|ts)$/.test(name) && !/\.test(ing)?\.ts$/.test(name) ? [path] : []
+  })
+}
+
+/** Every literal string a page looks up, as `localizeExperimentText('…')` or through its `tx('…')` shorthand. */
+function literalLookups(): Array<{ file: string; text: string }> {
+  return sourceFiles(SRC).flatMap((path) => {
+    const source = readFileSync(path, 'utf8')
+    const callee = /const tx = \(value: string\) => localizeExperimentText\(value, locale\.value\)/.test(source) ? '(?:tx|localizeExperimentText)' : 'localizeExperimentText'
+    const call = new RegExp(`\\b${callee}\\((['"])((?:(?!\\1)[^\\\\]|\\\\.)+)\\1`, 'g')
+    return [...source.matchAll(call)].map((match) => ({ file: relative(SRC, path), text: match[2] ?? '' }))
+  })
+}
 
 describe('experiment UI localization', () => {
   it('localizes the primed-coordinate readout labels', () => {
@@ -281,5 +305,19 @@ describe('experiment UI localization', () => {
         for (const number of source.matchAll(/\d+(?:\.\d+)?/g)) expect(translated).toContain(number[0])
       }
     }
+  })
+
+  // The lookup falls back to the English it was given, so a missing entry shows
+  // English without failing anything. The runtime audits see only the states they
+  // reach; this sees every literal, including labels shown only after a run.
+  it('translates every literal text a page looks up', () => {
+    const lookups = literalLookups()
+    expect(lookups.length).toBeGreaterThan(400)
+    const untranslated = lookups.flatMap(({ file, text }) =>
+      (['id', 'ja'] as const)
+        .filter((locale) => localizeExperimentText(text, locale) === text && !SAME_IN_LANGUAGE[locale].has(text))
+        .map((locale) => `${file} (${locale}): ${text}`),
+    )
+    expect(untranslated).toEqual([])
   })
 })

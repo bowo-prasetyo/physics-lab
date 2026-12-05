@@ -47,7 +47,7 @@ Nine experiment views also use `src/components/LocalizedExperimentGuide.vue` for
 
 The translated guides are presentation-only. They do not alter experiment state, equations, plotted data, or observation logic. Dynamic prediction hints are localized at the experiment-view boundary through `src/i18n/experiment-ui.ts`, preserving the original prediction functions and observation logic. Shared line, prediction, clock-rate, scale-factor, position–time, and spacetime visualizations localize axis titles, accessible chart descriptions, table summaries and key data headings. The 3D scene and galaxy field expose localized accessible descriptions and galaxy-selection labels. The experiment views also localize key control-group and navigation labels. This includes individual experiment controls: slider labels and hints, common action buttons, recorded-trial and view controls, and disclosure/fieldset labels.
 
-The UI text helper deliberately preserves numeric values, scientific symbols, units, and unknown text. The experiment-support prose is presentation-only and retains the original English text as the fallback. Less prominent SVG annotations may still be English; localization coverage should be assessed against the current UI rather than assumed to be complete.
+The UI text helper deliberately preserves numeric values, scientific symbols, units, and unknown text. Because unknown text falls back to the English it was given, a missing entry would show English without an error; `experiment-ui.test.ts` therefore checks that every literal text a page looks up (`tx('…')` or `localizeExperimentText('…')`) has an Indonesian and a Japanese translation, including labels that appear only after a run. Text a component builds from a frame or object name is written as one phrase per language (for example `localizeMovingClocksSeenFrom`), never by joining translated fragments, so each language keeps its word order. The experiment-support prose is presentation-only and retains the original English text as the fallback. Words inside formulas (`r_{\text{emit}}`, `a_{\rm hover}`) are still English: see *Reviewed unchanged text* below.
 
 ### P3 — Localization quality assurance
 
@@ -64,6 +64,18 @@ Run `npm test`, `npm run audit:localization`, `npm run audit:localization:runtim
 - Locale-aware number and date formatting.
 
 The WebGL audit stubs the GPU renderer in jsdom but uses the production scene and CSS2D label construction. It verifies DOM-backed labels and accessibility, not actual raster pixels or real-browser glyph layout. The galaxy-field visualization is SVG, not Canvas/WebGL, and is covered by the runtime DOM audit. Browser screenshot review is still required for label collisions, clipping, contrast, font fallback, and responsive layout.
+
+The runtime and interactive audits **fail on English left on a translated page**. A string the Indonesian or Japanese page shows unchanged from English passes only if it is listed, with its reason, in `src/i18n/localization-review.testing.ts`. A number with a unit symbol (`5 Gly`, `−63.1 min`, `67.7 km/s/Mpc`) counts as data, not prose.
+
+### Reviewed unchanged text
+
+`REVIEWED_UNCHANGED_COPY` in `src/i18n/localization-review.testing.ts` is the whole list, with one of three reasons:
+
+- **notation:** a mathematical name such as `artanh`;
+- **same word:** the word is the same in that language, such as Indonesian *Momentum*;
+- **formula words, awaiting a decision:** English words inside formulas, such as `\text{emitted}`, `\rm hover` and *F*<sub>motor</sub>. Whether formulas translate their words or use symbols is a decision for the whole app family, still open. Until it is made, these are a known gap, listed so that no new English can join them unnoticed.
+
+Keep the list short. Add an entry only for text that is right as it is, or for a gap someone has decided to leave, and remove it once the page no longer shows it: the runtime audit fails on stale entries.
 
 The source audit is a review aid, not an automatic missing-translation verdict: it flags literal Latin-language text in Vue templates, including SVG text and static accessibility attributes. Some candidates may be intentional English fallback or shared technical labels. It does not inspect TypeScript-generated labels, Canvas/WebGL drawing text, remote content, or runtime-only props. CI uploads the generated JSON and Markdown reports as the `localization-audit` artifact.
 
