@@ -119,7 +119,7 @@ function retry(): void {
 .feedback.correct { border-left: 4px solid var(--success); }
 .coaching { margin: 6px 0 0; color: var(--text); }
 .feedback.incorrect { border-left: 4px solid var(--warn); }
-.solution { padding-top: 10px; border-top: 1px solid var(--border); }
+.solution { min-width: 0; padding-top: 10px; border-top: 1px solid var(--border); }
 .solution h6 { margin: 0 0 5px; font-size: .9rem; }
 .solution-progress { margin: 0; color: var(--text-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
 .formula { max-width: 100%; margin: 0 0 8px; padding: 6px 10px; border-radius: 5px; background: var(--surface-2); }
