@@ -38,7 +38,7 @@ export function isEnglishLike(value: string): boolean {
 type ReviewedCopy = {
   readonly text: string
   readonly locales: readonly TranslatedLocale[]
-  readonly why: 'notation' | 'same word' | 'formula words: awaiting a decision'
+  readonly why: 'notation' | 'same word' | 'formula words: to become symbols'
 }
 
 /**
@@ -47,18 +47,19 @@ type ReviewedCopy = {
  * leave for now, and say which.
  *
  * The formula words are subscripts and labels written in English inside TeX
- * (`r_{\text{emit}}`, `a_{\rm hover}`). Whether formulas translate their
- * words or use symbols is a decision for the whole app family, still open; until
- * it is made they are listed here so that no new English can join them unnoticed.
+ * (`r_{\text{emit}}`, `a_{\rm hover}`). The family has decided that formulas
+ * hold symbols, not words (docs/product/FAMILY.md, principle 6). Until these
+ * formulas are changed they are listed here, so that no new English can join them
+ * unnoticed.
  */
 export const REVIEWED_UNCHANGED_COPY: readonly ReviewedCopy[] = [
   { text: 'artanh', locales: ['id', 'ja'], why: 'notation' },
   // "Momentum" is also the Indonesian word.
   { text: 'Momentum', locales: ['id'], why: 'same word' },
   // A numerical problem's given values; F_motor is its symbol for the motor's force.
-  { text: 'm = 10 kg; vᵢ = 2 m/s; Fmotor = 50 N; fₖ = 10 N; d = 4 m', locales: ['id', 'ja'], why: 'formula words: awaiting a decision' },
+  { text: 'm = 10 kg; vᵢ = 2 m/s; Fmotor = 50 N; fₖ = 10 N; d = 4 m', locales: ['id', 'ja'], why: 'formula words: to become symbols' },
   ...['space', 'spatial part', 'emitted', 'received', 'receive', 'hover', 'Newton', 'total', 'period', 'per metre'].map(
-    (text) => ({ text, locales: ['id', 'ja'] as const, why: 'formula words: awaiting a decision' as const }),
+    (text) => ({ text, locales: ['id', 'ja'] as const, why: 'formula words: to become symbols' as const }),
   ),
 ]
 

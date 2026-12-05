@@ -73,7 +73,7 @@ The runtime and interactive audits **fail on English left on a translated page**
 
 - **notation:** a mathematical name such as `artanh`;
 - **same word:** the word is the same in that language, such as Indonesian *Momentum*;
-- **formula words, awaiting a decision:** English words inside formulas, such as `\text{emitted}`, `\rm hover` and *F*<sub>motor</sub>. Whether formulas translate their words or use symbols is a decision for the whole app family, still open. Until it is made, these are a known gap, listed so that no new English can join them unnoticed.
+- **formula words, to become symbols:** English words inside formulas, such as `\text{emitted}`, `\rm hover` and *F*<sub>motor</sub>. The [family document](product/FAMILY.md) (principle 6) decides that formulas hold symbols, not words: a word becomes a symbol defined in translated text beside the formula, or moves into that text. Until these formulas are changed they are a known gap, listed so that no new English can join them unnoticed.
 
 Keep the list short. Add an entry only for text that is right as it is, or for a gap someone has decided to leave, and remove it once the page no longer shows it: the runtime audit fails on stale entries.
 
