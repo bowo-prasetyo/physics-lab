@@ -69,11 +69,10 @@ The runtime and interactive audits **fail on English left on a translated page**
 
 ### Reviewed unchanged text
 
-`REVIEWED_UNCHANGED_COPY` in `src/i18n/localization-review.testing.ts` is the whole list, with one of three reasons:
+`REVIEWED_UNCHANGED_COPY` in `src/i18n/localization-review.testing.ts` is the whole list, with one of two reasons:
 
 - **notation:** a mathematical name such as `artanh`;
-- **same word:** the word is the same in that language, such as Indonesian *Momentum*;
-- **problem formula, awaiting a decision:** the numerical problems write their formulas as plain text, and one shows unchanged English (*F*<sub>motor</sub>). How plain-text problem formulas follow the family rule, including the word equations used at Beginner, is still to be decided.
+- **same word:** the word is the same in that language, such as Indonesian *Momentum*.
 
 Keep the list short. Add an entry only for text that is right as it is, or for a gap someone has decided to leave, and remove it once the page no longer shows it: the runtime audit fails on stale entries.
 
@@ -86,6 +85,8 @@ A formula reads the same in every language: symbols, numbers with English digits
 - **operators:** artanh, diag, AGM.
 
 Add to these lists only what Indonesian and Japanese texts also write unchanged. A single letter is a symbol and always allowed; say what it means in the text beside the formula.
+
+The numerical problems follow the same rule. Each problem has one formula, in TeX, shared by all three languages (`formula` in `PROBLEM_SOURCES`, `src/learning/problem-bank.ts`), and each language's Given line, target or worked steps names its symbols: “distance *d* = 6.0 m; moving time *t*₁ = 4.0 s”. Beginner problems use symbols too, with the words in Given. A subscript is a number or a single letter, never a word or a translated name: *T*₁ and *T*₂ for the Earth and the Moon, not *T*<sub>Earth</sub> and *T*<sub>Bulan</sub>. `problem-bank.test.ts` checks that every formula renders, that every subscripted symbol appears in each language's text, and that no text writes a word as a subscript.
 
 The source audit is a review aid, not an automatic missing-translation verdict: it flags literal Latin-language text in Vue templates, including SVG text and static accessibility attributes. Some candidates may be intentional English fallback or shared technical labels. It does not inspect TypeScript-generated labels, Canvas/WebGL drawing text, remote content, or runtime-only props. CI uploads the generated JSON and Markdown reports as the `localization-audit` artifact.
 
