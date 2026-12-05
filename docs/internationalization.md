@@ -47,7 +47,7 @@ Nine experiment views also use `src/components/LocalizedExperimentGuide.vue` for
 
 The translated guides are presentation-only. They do not alter experiment state, equations, plotted data, or observation logic. Dynamic prediction hints are localized at the experiment-view boundary through `src/i18n/experiment-ui.ts`, preserving the original prediction functions and observation logic. Shared line, prediction, clock-rate, scale-factor, position–time, and spacetime visualizations localize axis titles, accessible chart descriptions, table summaries and key data headings. The 3D scene and galaxy field expose localized accessible descriptions and galaxy-selection labels. The experiment views also localize key control-group and navigation labels. This includes individual experiment controls: slider labels and hints, common action buttons, recorded-trial and view controls, and disclosure/fieldset labels.
 
-The UI text helper deliberately preserves numeric values, scientific symbols, units, and unknown text. Because unknown text falls back to the English it was given, a missing entry would show English without an error; `experiment-ui.test.ts` therefore checks that every literal text a page looks up (`tx('…')` or `localizeExperimentText('…')`) has an Indonesian and a Japanese translation, including labels that appear only after a run. Text a component builds from a frame or object name is written as one phrase per language (for example `localizeMovingClocksSeenFrom`), never by joining translated fragments, so each language keeps its word order. The experiment-support prose is presentation-only and retains the original English text as the fallback. Words inside formulas (`r_{\text{emit}}`, `a_{\rm hover}`) are still English: see *Reviewed unchanged text* below.
+The UI text helper deliberately preserves numeric values, scientific symbols, units, and unknown text. Because unknown text falls back to the English it was given, a missing entry would show English without an error; `experiment-ui.test.ts` therefore checks that every literal text a page looks up (`tx('…')` or `localizeExperimentText('…')`) has an Indonesian and a Japanese translation, including labels that appear only after a run. Text a component builds from a frame or object name is written as one phrase per language (for example `localizeMovingClocksSeenFrom`), never by joining translated fragments, so each language keeps its word order. The experiment-support prose is presentation-only and retains the original English text as the fallback. Formulas hold symbols, not words (the [family document](product/FAMILY.md), principle 6): see *Formulas* below.
 
 ### P3 — Localization quality assurance
 
@@ -73,9 +73,19 @@ The runtime and interactive audits **fail on English left on a translated page**
 
 - **notation:** a mathematical name such as `artanh`;
 - **same word:** the word is the same in that language, such as Indonesian *Momentum*;
-- **formula words, to become symbols:** English words inside formulas, such as `\text{emitted}`, `\rm hover` and *F*<sub>motor</sub>. The [family document](product/FAMILY.md) (principle 6) decides that formulas hold symbols, not words: a word becomes a symbol defined in translated text beside the formula, or moves into that text. Until these formulas are changed they are a known gap, listed so that no new English can join them unnoticed.
+- **problem formula, awaiting a decision:** the numerical problems write their formulas as plain text, and one shows unchanged English (*F*<sub>motor</sub>). How plain-text problem formulas follow the family rule, including the word equations used at Beginner, is still to be decided.
 
 Keep the list short. Add an entry only for text that is right as it is, or for a gap someone has decided to leave, and remove it once the page no longer shows it: the runtime audit fails on stale entries.
+
+### Formulas
+
+A formula reads the same in every language: symbols, numbers with English digits and unit symbols. A word in a formula becomes a symbol, defined in the translated text beside the formula (“where τ is the time the ship clock shows”), or moves into that text. `src/formula-notation.test.ts` reads every TeX formula in the source and fails on a word in `\text{…}`, `\rm …`, `\mathrm{…}` or `\operatorname{…}` unless it is on its lists:
+
+- **unit symbols:** mm, cm, km, ms, kg, Hz, eV, nm, Gly, Gyr, min (and single letters such as m and s);
+- **abbreviations** that Indonesian and Japanese texts also write unchanged: GR (general relativity) and isco (the innermost stable circular orbit);
+- **operators:** artanh, diag, AGM.
+
+Add to these lists only what Indonesian and Japanese texts also write unchanged. A single letter is a symbol and always allowed; say what it means in the text beside the formula.
 
 The source audit is a review aid, not an automatic missing-translation verdict: it flags literal Latin-language text in Vue templates, including SVG text and static accessibility attributes. Some candidates may be intentional English fallback or shared technical labels. It does not inspect TypeScript-generated labels, Canvas/WebGL drawing text, remote content, or runtime-only props. CI uploads the generated JSON and Markdown reports as the `localization-audit` artifact.
 

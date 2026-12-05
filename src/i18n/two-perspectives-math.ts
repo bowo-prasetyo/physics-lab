@@ -66,7 +66,7 @@ const translations: Record<string, readonly [string, string]> = {
   '“Space + time” is spacetime with an observer chosen': ['“Ruang + waktu” adalah ruang-waktu dengan pengamat yang dipilih', '「空間＋時間」とは、観測者を選んだ時空のこと'],
   'Choose an observer with 4-velocity': ['Pilih seorang pengamat dengan 4-kecepatan', '4元速度'],
   '. Their time is the component along': ['. Waktu menurut pengamat tersebut adalah komponen sepanjang', 'を持つ観測者を選びます。その観測者の時間は'],
-  ', and their space is everything orthogonal to it:': [', sedangkan ruangnya adalah semua komponen yang tegak lurus terhadapnya:', '方向の成分であり、空間はそれに直交するすべての成分です：'],
+  ", and their space Σᵤ is everything orthogonal to it:": [", sedangkan ruangnya, Σᵤ, adalah semua komponen yang tegak lurus terhadapnya:", "方向の成分であり、空間 Σᵤ はそれに直交するすべての成分です："],
   'Different observers make different splits. The space + time description is one such split, made explicitly.': [
     'Pengamat yang berbeda membagi ruang-waktu dengan cara yang berbeda. Deskripsi ruang + waktu merupakan salah satu pembagian tersebut, yang dinyatakan secara eksplisit.',
     '観測者が異なれば、空間と時間の分け方も異なります。空間＋時間による記述は、そのような分割の1つを明示したものです。',

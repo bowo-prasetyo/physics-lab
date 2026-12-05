@@ -268,13 +268,13 @@ const MODE_TEXT: Record<TimingRun['mode'], string> = { own: 'Your presses', simu
       <section aria-labelledby="maths-title" class="card prose">
         <h2 id="maths-title"><span class="step-no">3</span> {{ experimentSectionLabel('mathematics', locale) }}</h2>
         <h3>{{ tx('Timing many periods') }}</h3>
-        <p>{{ tx('Timing N periods at once and dividing by N gives the period. A hand-timed start and stop has a random error of about σ ≈ 0.1 s, and dividing by N divides that error too:') }}</p>
-        <MathFormula display tex="T = \frac{t_{\rm total}}{N}, \qquad \Delta T \approx \frac{\sigma}{N}" />
+        <p>{{ tx('Timing N periods at once, in a time t, and dividing by N gives the period T. A hand-timed start and stop has a random error of about σ ≈ 0.1 s, and dividing by N divides that error too:') }}</p>
+        <MathFormula display tex="T = \frac{t}{N}, \qquad \Delta T \approx \frac{\sigma}{N}" />
         <p>{{ tx('A clock that gains or loses a fraction r of each second is off by r × t after a time t. A rate error of one part in 100 000 is almost a second a day.') }}</p>
         <template v-if="intermediate">
           <h3>{{ tx('Why each clock drifts') }}</h3>
-          <p>{{ tx('A steel rod expands by a fraction αΔT, and the pendulum’s period grows as the square root of its length, so the clock’s rate changes by about half as much:') }}</p>
-          <MathFormula display tex="T \propto \sqrt{L}, \quad L = L_0(1 + \alpha\,\Delta T) \;\Rightarrow\; \frac{\Delta T_{\rm period}}{T} \approx \tfrac{1}{2}\,\alpha\,\Delta T" />
+          <p>{{ tx('A steel rod warmed by ΔT expands by a fraction αΔT, and the pendulum’s period T grows as the square root of its length, so it changes by a fraction δT/T, about half as much:') }}</p>
+          <MathFormula display tex="T \propto \sqrt{L}, \quad L = L_0(1 + \alpha\,\Delta T) \;\Rightarrow\; \frac{\delta T}{T} \approx \tfrac{1}{2}\,\alpha\,\Delta T" />
           <p>{{ tx('A quartz tuning fork’s frequency falls on both sides of its best temperature T₀ ≈ 25 °C, with k ≈ 0.034 parts per million per degree squared:') }}</p>
           <MathFormula display tex="\frac{\Delta f}{f} = -k\,(T - T_0)^2" />
         </template>
@@ -283,7 +283,7 @@ const MODE_TEXT: Record<TimingRun['mode'], string> = { own: 'Your presses', simu
           <p>{{ tx('Averaging M separate timings reduces a random error by √M; timing N periods reduces it by N. Doing both gives') }}</p>
           <MathFormula display tex="\Delta T \approx \frac{\sigma}{N\sqrt{M}}" />
           <p>{{ tx('A clock raised by a height h in a gravitational field g runs faster than one below it by a fraction') }}</p>
-          <MathFormula display tex="\frac{\Delta f}{f} \approx \frac{g\,h}{c^2} \approx 1.1 \times 10^{-16}\ \text{per metre}" />
+          <MathFormula display tex="\frac{\Delta f}{f} \approx \frac{g\,h}{c^2} \approx 1.1 \times 10^{-16} \times \frac{h}{1\ \text{m}}" />
         </template>
       </section>
     </details>

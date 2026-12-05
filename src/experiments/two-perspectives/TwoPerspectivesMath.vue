@@ -121,9 +121,9 @@ const metricCheck = computed(
 
       <h3>{{ tx('“Space + time” is spacetime with an observer chosen') }}</h3>
       <p>
-        {{ tx('Choose an observer with 4-velocity') }} <MathFormula tex="u^\mu" />{{ tx('. Their time is the component along') }} <MathFormula tex="u" />{{ tx(', and their space is everything orthogonal to it:') }}
+        {{ tx('Choose an observer with 4-velocity') }} <MathFormula tex="u^\mu" />{{ tx('. Their time is the component along') }} <MathFormula tex="u" />{{ tx(', and their space Σᵤ is everything orthogonal to it:') }}
       </p>
-      <MathFormula display tex="\begin{gathered} c\,t_u = \eta_{\mu\nu}\,u^\mu x^\nu \\ \text{space}_u = \{\, x : \eta_{\mu\nu}\,u^\mu x^\nu = 0 \,\} \end{gathered}" />
+      <MathFormula display tex="\begin{gathered} c\,t_u = \eta_{\mu\nu}\,u^\mu x^\nu \\ \Sigma_u = \{\, x : \eta_{\mu\nu}\,u^\mu x^\nu = 0 \,\} \end{gathered}" />
       <p>{{ tx('Different observers make different splits. The space + time description is one such split, made explicitly.') }}</p>
 
       <h3>{{ tx('Looking ahead: the 3 + 1 split in general relativity') }}</h3>

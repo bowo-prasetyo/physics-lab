@@ -255,17 +255,17 @@ const hoveringReading = computed(() => `${fixed(hoveringAccelerationFactor(radiu
           <h3>{{ tx('The Schwarzschild geodesic equation') }}</h3>
           <MathFormula display tex="\begin{gathered} \frac{d^2 r}{d\tau^2}=-\frac{1}{2r^2}+\frac{L^2}{r^3}-\frac{3L^2}{2r^4} \\ \frac{d\phi}{d\tau}=\frac{L}{r^2} \end{gathered}" />
           <p>{{ tx('For a circular orbit the angular momentum is fixed by the radius. A small change from that value produces a bound orbit whose closest-approach direction slowly rotates in general relativity.') }}</p>
-          <MathFormula display tex="L_{\rm circ}=\frac{r}{\sqrt{2r-3}}" />
+          <MathFormula display tex="L=\frac{r}{\sqrt{2r-3}}" />
           <p>{{ tx('For nearly circular orbits, the periapsis advances per orbit by') }}</p>
           <MathFormula display tex="\Delta\phi \approx 2\pi\left(\frac{1}{\sqrt{1-3r_s/r}}-1\right)" />
           <h3>{{ tx('Falling versus hovering') }}</h3>
           <p>{{ tx('An accelerometer measures every push except gravity. On a freely falling spacecraft it reads zero. A spacecraft hovering at fixed r must be pushed by its engines; its accelerometer reads') }}</p>
-          <MathFormula display tex="a_{\rm hover}=\frac{GM}{r^2\sqrt{1-r_s/r}}" />
+          <MathFormula display tex="a=\frac{GM}{r^2\sqrt{1-r_s/r}}" />
         </template>
         <template v-if="advanced">
           <h3>{{ tx('Newtonian limit') }}</h3>
-          <p>{{ tx('The Newtonian limit is recovered far from the mass, where the relativistic correction becomes small.') }}</p>
-          <MathFormula display tex="\ddot r_{\rm GR}=\ddot r_{\rm Newton}-\frac{3L^2}{2r^4}, \qquad \Delta\phi \approx \frac{3\pi r_s}{r} \;\; (r \gg r_s)" />
+          <p>{{ tx('The Newtonian limit is recovered far from the mass, where the relativistic correction becomes small. The subscript N marks the Newtonian acceleration, GR that of general relativity:') }}</p>
+          <MathFormula display tex="\ddot r_{\rm GR}=\ddot r_{\rm N}-\frac{3L^2}{2r^4}, \qquad \Delta\phi \approx \frac{3\pi r_s}{r} \;\; (r \gg r_s)" />
           <h3>{{ tx('A spinning black hole: the Kerr solution') }}</h3>
           <p>{{ tx('In 1963 Roy Kerr found the exact solution of the field equations for a spinning black hole. With the spin χ = cJ/(GM²) and lengths in units of GM/c², its horizon and its innermost stable circular orbits in the equatorial plane are') }}</p>
           <MathFormula display tex="r_+ = 1+\sqrt{1-\chi^2}, \qquad r_{\rm isco} = 3+Z_2 \mp \sqrt{(3-Z_1)(3+Z_1+2Z_2)}" />

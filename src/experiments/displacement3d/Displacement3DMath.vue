@@ -77,7 +77,8 @@ const rotationTex = computed(() => {
     <!-- Intermediate -->
     <template v-else-if="level === 'intermediate'">
       <h3>{{ tx('Displacements add as vectors') }}</h3>
-      <MathFormula display tex="\begin{gathered} \Delta\mathbf r = \Delta\mathbf r_1 + \Delta\mathbf r_2 + \cdots \\ \text{(component by component)} \end{gathered}" />
+      <p>{{ tx('Displacements add component by component:') }}</p>
+      <MathFormula display tex="\Delta\mathbf r = \Delta\mathbf r_1 + \Delta\mathbf r_2 + \cdots" />
       <h3>{{ tx('Changing the coordinate system') }}</h3>
       <p>{{ tx('A second system with origin') }} <MathFormula tex="\mathbf O" /> {{ tx('and axes turned by a rotation') }} <MathFormula tex="R" /> {{ tx('gives every point new coordinates:') }}</p>
       <MathFormula display tex="\mathbf r' = R^{\mathsf T}(\mathbf r - \mathbf O), \qquad \Delta\mathbf r' = R^{\mathsf T}\,\Delta\mathbf r" />

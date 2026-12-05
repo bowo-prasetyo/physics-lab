@@ -215,8 +215,8 @@ const mj = (joulesPerKg: number) => fixed(joulesPerKg / 1e6, 2)
       <section aria-labelledby="maths-title" class="card prose">
         <h2 id="maths-title"><span class="step-no">3</span> {{ experimentSectionLabel('mathematics', locale) }}</h2>
         <h3>{{ tx('Why a circle needs a force') }}</h3>
-        <p>{{ tx('Moving in a circle at constant speed, the direction of the velocity keeps changing, so the object accelerates towards the centre. A net force towards the centre must cause that acceleration:') }}</p>
-        <MathFormula display tex="a = \frac{v^2}{r}, \qquad F_{\rm net} = \frac{m v^2}{r}" />
+        <p>{{ tx('Moving in a circle at constant speed, the direction of the velocity keeps changing, so the object accelerates towards the centre. A net force ΣF towards the centre must cause that acceleration:') }}</p>
+        <MathFormula display tex="a = \frac{v^2}{r}, \qquad \textstyle\sum F = \frac{m v^2}{r}" />
         <p>{{ tx('A string, a road or gravity can supply this force. Nothing pushes outwards: the outward pull you feel in a turning car is your body carrying on in a straight line.') }}</p>
         <template v-if="intermediate">
           <h3>{{ tx('Gravity as the centripetal force') }}</h3>
@@ -226,8 +226,8 @@ const mj = (joulesPerKg: number) => fixed(joulesPerKg / 1e6, 2)
         </template>
         <template v-if="advanced">
           <h3>{{ tx('Energy, ellipses and escape') }}</h3>
-          <p>{{ tx('The energy per kilogram, E = v²/2 − GM/r, decides the shape: negative for an ellipse, zero for a parabola, positive for a hyperbola. A horizontal launch at f times the circular speed follows the conic') }}</p>
-          <MathFormula display tex="r(\theta) = \frac{r_0 f^2}{1 + (f^2 - 1)\cos\theta}, \qquad e = |f^2 - 1|, \qquad v_{\rm esc} = \sqrt{2}\,v_c" />
+          <p>{{ tx('The energy per kilogram, E = v²/2 − GM/r, decides the shape: negative for an ellipse, zero for a parabola, positive for a hyperbola. A horizontal launch at f times the circular speed follows the conic below; at f = √2 it is a parabola, so √2 times the circular speed is the escape speed:') }}</p>
+          <MathFormula display tex="r(\theta) = \frac{r_0 f^2}{1 + (f^2 - 1)\cos\theta}, \qquad e = |f^2 - 1|" />
           <p>{{ tx('This closed ellipse is the Newtonian reference in the Geodesic Motion Lab. In curved spacetime the same orbit does not close: its closest point advances each turn.') }}</p>
         </template>
       </section>
