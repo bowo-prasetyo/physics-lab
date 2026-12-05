@@ -38,7 +38,7 @@ export function isEnglishLike(value: string): boolean {
 type ReviewedCopy = {
   readonly text: string
   readonly locales: readonly TranslatedLocale[]
-  readonly why: 'notation' | 'same word' | 'problem formula: awaiting a decision'
+  readonly why: 'notation' | 'same word'
 }
 
 /**
@@ -47,18 +47,13 @@ type ReviewedCopy = {
  * leave for now, and say which.
  *
  * Formulas hold symbols, not words (docs/product/FAMILY.md, principle 6), and
- * `src/formula-notation.test.ts` checks every TeX formula. The numerical
- * problems write their formulas as plain text, which that test does not read;
- * how they follow the rule (their subscripts, and the word equations used at
- * Beginner) is still to be decided, so the one that shows unchanged English is
- * listed here.
+ * `src/formula-notation.test.ts` checks every TeX formula, the numerical
+ * problems' included, so no formula needs an entry here.
  */
 export const REVIEWED_UNCHANGED_COPY: readonly ReviewedCopy[] = [
   { text: 'artanh', locales: ['id', 'ja'], why: 'notation' },
   // "Momentum" is also the Indonesian word.
   { text: 'Momentum', locales: ['id'], why: 'same word' },
-  // A numerical problem's given values; F_motor is its symbol for the motor's force.
-  { text: 'm = 10 kg; vᵢ = 2 m/s; Fmotor = 50 N; fₖ = 10 N; d = 4 m', locales: ['id', 'ja'], why: 'problem formula: awaiting a decision' },
 ]
 
 export function isReviewed(text: string, locale: TranslatedLocale): boolean {

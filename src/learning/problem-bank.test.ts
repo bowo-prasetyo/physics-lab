@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import katex from 'katex'
 import { describe, expect, it } from 'vitest'
 import { IMPLEMENTED_EXPERIMENTS, MODULES } from '@/modules'
 import { router } from '@/router'
@@ -66,7 +67,7 @@ describe('problem copy', () => {
       expect(Object.keys(PROBLEM_COPY[locale]).sort(), locale).toEqual([...ids].sort())
       for (const id of ids) {
         const copy = PROBLEM_COPY[locale][id]!
-        for (const text of [copy.title, copy.scenario, copy.given, copy.target, copy.unit, copy.formula, copy.hint]) {
+        for (const text of [copy.title, copy.scenario, copy.given, copy.target, copy.unit, copy.hint]) {
           expect(text.trim(), `${locale} ${id}`).not.toBe('')
         }
         expect(copy.steps.length, `${locale} ${id}`).toBeGreaterThanOrEqual(3)
@@ -75,6 +76,58 @@ describe('problem copy', () => {
           expect(copy.scenario, `${locale} ${id}`).not.toBe(PROBLEM_COPY.en[id]!.scenario)
           expect(copy.hint, `${locale} ${id}`).not.toBe(PROBLEM_COPY.en[id]!.hint)
         }
+      }
+    }
+  })
+})
+
+/** A subscripted symbol in a formula, as TeX writes it: `T_1`, `\theta_0`, `a_{\rm e}`. */
+const SUBSCRIPTED = /(\\[A-Za-z]+|[A-Za-z])_(?:\{(?:\\rm\s*)?([A-Za-z0-9])\}|([A-Za-z0-9]))/g
+const GREEK: Record<string, string> = { '\\theta': 'θ', '\\mu': 'μ', '\\tau': 'τ', '\\varphi': 'φ', '\\sigma': 'σ' }
+const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉'
+const SUBSCRIPT_LETTERS: Record<string, string> = { e: 'ₑ', k: 'ₖ', x: 'ₓ' }
+
+/** How problem text may write a subscripted symbol: `T₁`, `T_1`, or `μk`. */
+function plainForms(base: string, sub: string): string[] {
+  const letter = GREEK[base] ?? base
+  const unicode = /\d/.test(sub) ? SUBSCRIPT_DIGITS[Number(sub)] : SUBSCRIPT_LETTERS[sub]
+  return [unicode ? letter + unicode : null, `${letter}_${sub}`, `${letter}${sub}`].filter((form): form is string => form !== null)
+}
+
+function problemText(locale: (typeof SUPPORTED_LOCALES)[number], id: string): string {
+  const copy = PROBLEM_COPY[locale][id]!
+  return [copy.scenario, copy.given, copy.target, copy.hint, ...copy.steps].join('\n')
+}
+
+describe('problem formulas', () => {
+  // Formulas hold symbols, not words (docs/product/FAMILY.md, principle 6). Each
+  // problem has one TeX formula for every language; formula-notation.test.ts
+  // checks it for words, like every other formula in the source.
+  it('renders every formula without a TeX error', () => {
+    for (const p of PROBLEM_SOURCES) {
+      expect(() => katex.renderToString(p.formula, { throwOnError: true }), p.id).not.toThrow()
+    }
+  })
+
+  it('names every subscripted symbol in each language’s text', () => {
+    const missing: string[] = []
+    for (const p of PROBLEM_SOURCES) {
+      for (const match of p.formula.matchAll(SUBSCRIPTED)) {
+        const forms = plainForms(match[1]!, match[2] ?? match[3]!)
+        for (const locale of SUPPORTED_LOCALES) {
+          if (!forms.some((form) => problemText(locale, p.id).includes(form))) missing.push(`${locale} ${p.id}: ${forms[0]}`)
+        }
+      }
+    }
+    expect(missing).toEqual([])
+  })
+
+  it('writes symbols, not words, as subscripts in problem text', () => {
+    // A subscript is a symbol: T₁, r_s, μk. A word or a translated name (T_Moon, a_現在) is not.
+    const wordSubscript = /[A-Za-zα-ω]_[^\s\d.,;:、。=+−×/()（）]{2,}/u
+    for (const locale of SUPPORTED_LOCALES) {
+      for (const p of PROBLEM_SOURCES) {
+        expect(problemText(locale, p.id), `${locale} ${p.id}`).not.toMatch(wordSubscript)
       }
     }
   })

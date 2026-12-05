@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import { useLocale } from '@/composables/useLocale'
+import MathFormula from '@/components/MathFormula.vue'
 import { isNumericallyCorrect, type PhysicsProblem } from './problem-bank'
 import { numericFeedback } from './numeric-feedback'
 
@@ -78,7 +79,7 @@ function retry(): void {
     </div>
     <section v-if="solutionVisible" class="solution" :aria-label="t('learning.problem.worked')">
       <h6>{{ t('learning.problem.formula') }}</h6>
-      <p class="formula"><code>{{ problem.formula }}</code></p>
+      <MathFormula class="formula" :tex="problem.formula" display />
       <p class="solution-progress" aria-live="polite">{{ solutionProgress }}</p>
       <ol><li v-for="(step, index) in problem.steps.slice(0, solutionStep)" :key="index">{{ step }}</li></ol>
       <div class="actions">
@@ -121,8 +122,7 @@ function retry(): void {
 .solution { padding-top: 10px; border-top: 1px solid var(--border); }
 .solution h6 { margin: 0 0 5px; font-size: .9rem; }
 .solution-progress { margin: 0; color: var(--text-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
-.formula { margin: 0 0 8px; }
-.formula code { display: inline-block; max-width: 100%; padding: 5px 8px; border-radius: 5px; background: var(--surface-2); white-space: normal; overflow-wrap: anywhere; }
+.formula { max-width: 100%; margin: 0 0 8px; padding: 6px 10px; border-radius: 5px; background: var(--surface-2); }
 .solution ol { display: grid; gap: 7px; padding-left: 22px; }
 .final-answer { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); }
 @media (max-width: 480px) { .givens div { grid-template-columns: 1fr; gap: 2px; } }
