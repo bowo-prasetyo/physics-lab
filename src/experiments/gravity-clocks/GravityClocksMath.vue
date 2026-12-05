@@ -61,7 +61,7 @@ const weakExample = computed(() => {
   const approx = weakFieldShift(g.value, heightDiff.value)
   return (
     `\\begin{aligned} \\frac{\\Delta\\tau}{\\tau} &\\approx \\frac{g\\,h}{c^2} \\\\ &= \\frac{${formatNumber(g.value)} \\times ${texLength(heightDiff.value)}}{c^2} \\\\ ` +
-    `&= ${tex(approx)} \\\\ \\text{exact: } &\\phantom{=}\\ ${tex(props.rateBvsA)} \\end{aligned}`
+    `&= ${tex(approx)} \\end{aligned}`
   )
 })
 const weakApplies = computed(() => props.body.hasSurface && Math.abs(heightDiff.value) < 0.01 * props.body.radius)
@@ -117,15 +117,17 @@ const perDay = (x: number) => formatDuration(x * SECONDS_PER_DAY)
       </p>
       <MathFormula display tex="\frac{\Delta\tau}{\tau} \approx \frac{\Delta\Phi}{c^2} = \frac{g\,h}{c^2}" />
       <MathFormula v-if="weakApplies" display :tex="weakExample" />
+      <p v-if="weakApplies">{{ tx('Exact result:') }} <MathFormula :tex="tex(rateBvsA)" /></p>
       <p v-else class="muted">
         {{ tx('Put both clocks close to the surface of a body (a height difference under 1% of its radius) to compare this approximation with the exact result.') }}
       </p>
       <p>{{ tx('Pound and Rebka measured exactly this in 1959, with gamma rays sent up a 22.5 m tower:') }} <MathFormula tex="gh/c^2 = 2.5 \times 10^{-15}" />.</p>
 
       <h3>{{ tx('GPS: two effects with opposite signs') }}</h3>
+      <p>{{ tx('The first term is gravity, which makes the higher clock run faster; the second is speed, which makes the moving clock run slower:') }}</p>
       <MathFormula
         display
-        tex="\frac{\Delta\tau}{\tau} \approx \underbrace{\frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right)}_{\text{gravity: faster up high}} \; \underbrace{- \frac{v^2}{2c^2}}_{\text{speed: slower}}"
+        tex="\frac{\Delta\tau}{\tau} \approx \frac{GM}{c^2}\left(\frac{1}{R} - \frac{1}{r}\right) - \frac{v^2}{2c^2}"
       />
       <p>
         {{ tx('With') }} <MathFormula tex="v^2 = GM/r" /> {{ tx('for a circular orbit: gravity') }} <strong>+{{ perDay(gps.gravity) }}</strong> {{ tx('per day, speed') }}
@@ -147,7 +149,7 @@ const perDay = (x: number) => formatDuration(x * SECONDS_PER_DAY)
 
       <h3>{{ tx('The lapse is the clock rate') }}</h3>
       <p>
-        {{ tx('In the ADM 3 + 1 split from “Space and time versus spacetime”,') }} <MathFormula tex="ds^2 = -N^2 dt^2 + (\text{spatial part})" />. {{ tx('Here the lapse is') }}
+        {{ tx('In the ADM 3 + 1 split from “Space and time versus spacetime”,') }} <MathFormula tex="ds^2 = -N^2 dt^2 + d\ell^2" />{{ tx(', where dℓ² is the spatial part, and the lapse is') }}
         <MathFormula tex="N = \sqrt{1 - r_s/r}" />{{ tx(': the rate of a static clock. It falls to zero at the horizon. the formula from “Space and time versus spacetime” is now something you can measure.') }}
       </p>
 
@@ -167,8 +169,8 @@ const perDay = (x: number) => formatDuration(x * SECONDS_PER_DAY)
       <MathFormula display tex="\frac{d\tau}{dt} = \tfrac{3}{2}\sqrt{1 - \frac{r_s}{R}} - \tfrac{1}{2}\sqrt{1 - \frac{r_s\,r^2}{R^3}}, \qquad r < R" />
 
       <h3>{{ tx('Why the observers agree') }}</h3>
-      <p>{{ tx('Light sent from a static emitter to a static receiver arrives with frequency ratio') }}</p>
-      <MathFormula display tex="\frac{f_{\text{received}}}{f_{\text{emitted}}} = \sqrt{\frac{1 - r_s/r_{\text{emit}}}{1 - r_s/r_{\text{receive}}}}" />
+      <p>{{ tx('Light sent at frequency fₑ by a static emitter at radius rₑ arrives at a static receiver at radius rᵣ with frequency fᵣ, in the ratio') }}</p>
+      <MathFormula display tex="\frac{f_{\mathrm r}}{f_{\mathrm e}} = \sqrt{\frac{1 - r_s/r_{\mathrm e}}{1 - r_s/r_{\mathrm r}}}" />
       <p>
         {{ tx('which is a property of the two clocks’ positions in a static spacetime, not of anyone’s frame. The upward and downward ratios are exact inverses, so both observers agree that the lower clock is slow. This is unlike “Different clocks”, where the clocks were in symmetric relative motion.') }}
       </p>

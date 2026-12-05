@@ -10,6 +10,7 @@ const copy: Record<string, readonly [string, string] | string> = {
   'Key idea': ['Gagasan utama', '重要な考え方'],
   'Distance is how far you went; displacement is how far you ended up from where you started, and in which direction. A round trip has a distance but no displacement.': ['Jarak menunjukkan seberapa jauh Anda bergerak; perpindahan menunjukkan seberapa jauh dan ke arah mana posisi akhir Anda dari titik awal. Perjalanan pulang-pergi memiliki jarak tempuh, tetapi perpindahannya nol.', '距離は移動した道のりを表します。変位は、始点から終点までの距離と方向を表します。往復すると移動距離はありますが、変位はゼロです。'],
   'Displacements add as vectors': ['Perpindahan dijumlahkan sebagai vektor', '変位はベクトルとして加算される'],
+  'Displacements add component by component:': ['Perpindahan dijumlahkan komponen demi komponen:', '変位は成分ごとに足し合わせます：'],
   'Changing the coordinate system': ['Mengubah sistem koordinat', '座標系を変える'],
   'The origin cancels from every displacement. The rotation changes the components, but not the length, because a rotation matrix satisfies': ['Titik asal saling menghapus dalam setiap perpindahan. Rotasi mengubah komponennya, tetapi tidak mengubah panjangnya, karena matriks rotasi memenuhi', '変位では原点の項が相殺されます。回転によって成分は変わりますが、回転行列は次の関係を満たすため、大きさは変わりません。'],
   'Your journey in both coordinate systems:': ['Perjalanan Anda dalam kedua sistem koordinat:', '2 つの座標系で表した今回の移動：'],

@@ -56,6 +56,7 @@ const translations: Record<string, readonly [string, string]> = {
   'Coordinates depend on the frame, but the': ['Koordinat bergantung pada kerangka acuan, tetapi', '座標は慣性系によって異なりますが、'],
   'spacetime interval': ['interval ruang-waktu', '時空間隔'],
   'between two events does not:': ['antara dua peristiwa tidak berubah:', 'は変わりません。'],
+  "), where τ is the time the ship clock shows:": ["), dengan τ adalah waktu yang ditunjukkan jam kapal:", "）。ここで τ は宇宙船の時計が示す時刻です。"],
   "From the passing event to the ship clock's current event, in the frame you are viewing from (with": ['Dari peristiwa saat kedua jam berpapasan hingga peristiwa saat ini pada jam kapal, dalam kerangka yang sedang Anda gunakan (dengan', 'すれ違いの事象から宇宙船の時計の現在の事象までを、現在表示している慣性系で表すと（'],
   'Switch frames and run again:': ['Ganti kerangka acuan dan jalankan kembali:', '慣性系を切り替えて、もう一度実行してください。'],
   'and': ['dan', 'と'],

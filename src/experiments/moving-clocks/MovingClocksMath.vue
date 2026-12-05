@@ -63,7 +63,7 @@ const intervalExample = computed(() => {
   const s2 = intervalSquared(e)
   return (
     `\\begin{aligned} s^2 &= t^2 - x^2 = ${f(e.t)}^2 - ${e.x < 0 ? `(${f(e.x)})` : f(e.x)}^2 \\\\ ` +
-    `&= ${f(s2)}\\ \\text{s}^2 = \\tau_{\\text{ship}}^2 = ${f(e.tau)}^2 \\end{aligned}`
+    `&= ${f(s2)}\\ \\text{s}^2 = \\tau^2 = ${f(e.tau)}^2 \\end{aligned}`
   )
 })
 
@@ -143,7 +143,7 @@ const phi = computed(() => (props.beta < 1 ? rapidity(props.beta) : 0))
       <h3>{{ tx('The invariant interval') }}</h3>
       <p>{{ tx('Coordinates depend on the frame, but the') }} <strong>{{ tx('spacetime interval') }}</strong> {{ tx('between two events does not:') }}</p>
       <MathFormula display tex="s^2 = c^2\Delta t^2 - \Delta x^2 = c^2\Delta t'^2 - \Delta x'^2." />
-      <p>{{ tx("From the passing event to the ship clock's current event, in the frame you are viewing from (with") }} <MathFormula tex="c = 1" />):</p>
+      <p>{{ tx("From the passing event to the ship clock's current event, in the frame you are viewing from (with") }} <MathFormula tex="c = 1" />{{ tx('), where τ is the time the ship clock shows:') }}</p>
       <MathFormula display :tex="intervalExample" />
       <p>{{ tx('Switch frames and run again:') }} <MathFormula tex="t" /> {{ tx('and') }} <MathFormula tex="x" /> {{ tx('change, but') }} <MathFormula tex="s^2" /> {{ tx('does not.') }}</p>
 

@@ -202,7 +202,7 @@ onBeforeUnmount(clearAnimationTimer)
       <summary>{{ experimentSectionLabel('mathematicsDisclosure', locale) }}</summary>
       <section aria-labelledby="maths-title" class="card prose">
         <h2 id="maths-title"><span class="step-no">3</span> {{ experimentSectionLabel('mathematics', locale) }}</h2>
-        <p>{{ tx('Beginner: momentum is mass multiplied by velocity. In an isolated collision, the total momentum before and after is the same. Kinetic energy may decrease in an inelastic collision.') }}</p>
+        <p>{{ tx('Beginner: momentum p is mass m multiplied by velocity v. In an isolated collision, the total momentum after the collision, Σp′, is the same as before it, Σp. Kinetic energy may decrease in an inelastic collision.') }}</p>
         <template v-if="intermediate">
           <p>{{ tx('Intermediate: use conservation of momentum together with the coefficient of restitution e, the ratio of relative separation speed to relative approach speed. e = 1 is elastic; e = 0 is perfectly inelastic.') }}</p>
           <MathFormula display tex="m_1u_1+m_2u_2=m_1v_1+m_2v_2" />
@@ -213,7 +213,7 @@ onBeforeUnmount(clearAnimationTimer)
           <MathFormula display tex="V_{CM}=\frac{m_1u_1+m_2u_2}{m_1+m_2}" />
           <MathFormula display tex="\Delta K=-\frac12\mu(1-e^2)(u_1-u_2)^2,\quad \mu=\frac{m_1m_2}{m_1+m_2}" />
         </template>
-        <MathFormula display tex="p = mv, \qquad p_{\text{before}} = p_{\text{after}}" />
+        <MathFormula display tex="p = mv, \qquad \textstyle\sum p = \sum p'" />
       </section>
     </details>
 

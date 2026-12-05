@@ -37,7 +37,7 @@ export const SCENARIO_INFO: Record<Scenario, ScenarioInfo> = {
     tab: 'Two flashes',
     setup:
       `Two lightning bolts strike the ground at the same moment in the Earth frame, ${2 * FLASH_HALF_SEPARATION} light-seconds apart. ` +
-      'A spaceship flies past at speed v, heading towards the front bolt.',
+      'A spaceship flies past at speed v, heading towards the front bolt. For the ship, the front flash happens at t′₁ and the rear flash at t′₂.',
     quantity: 'How much earlier the front flash happens, for the ship',
     axis: 'front flash earlier by (s)',
     unit: 's',
@@ -139,20 +139,20 @@ export function derivation(scenario: Scenario, description: Description, beta: n
 
   if (scenario === 'flashes') {
     if (description === 'galilean')
-      return `\\begin{aligned} t'_{\\text{front}} &= t'_{\\text{rear}} \\\\ &= t = 0 \\\\ \\text{lead} &= ${f(value, 3)}\\ \\text{s} \\end{aligned}`
+      return `\\begin{aligned} t'_1 &= t'_2 \\\\ &= t = 0 \\\\ t'_2 - t'_1 &= ${f(value, 3)}\\ \\text{s} \\end{aligned}`
     if (description === 'lorentz') {
       const a = gamma(beta) * beta * L
       return (
         `\\begin{aligned} t' &= \\gamma\\,(t - v\\,x/c^2) \\\\ ` +
-        `t'_{\\text{front}} &= ${g}\\,(0 - ${b} \\times ${L}) \\\\ &= ${f(-a, 3)} \\\\ ` +
-        `t'_{\\text{rear}} &= ${f(a, 3)} \\\\ ` +
-        `\\text{lead} &= ${f(value, 3)}\\ \\text{s} \\end{aligned}`
+        `t'_1 &= ${g}\\,(0 - ${b} \\times ${L}) \\\\ &= ${f(-a, 3)} \\\\ ` +
+        `t'_2 &= ${f(a, 3)} \\\\ ` +
+        `t'_2 - t'_1 &= ${f(value, 3)}\\ \\text{s} \\end{aligned}`
       )
     }
     return (
-      `\\begin{aligned} \\Delta x^\\mu &= (0, ${2 * L}) \\\\ s^2 &= -${(2 * L) ** 2} \\ \\text{(spacelike)} \\\\ ` +
-      `c\\,\\Delta t' &= -${2 * L} \\sinh\\varphi \\\\ \\varphi &= ${f(rapidity(beta), 4)} \\\\ ` +
-      `\\text{lead} &= ${f(value, 3)}\\ \\text{s} \\end{aligned}`
+      `\\begin{aligned} \\Delta x^\\mu &= (0, ${2 * L}) \\\\ s^2 &= -${(2 * L) ** 2} < 0 \\\\ ` +
+      `c\\,(t'_1 - t'_2) &= -${2 * L} \\sinh\\varphi \\\\ \\varphi &= ${f(rapidity(beta), 4)} \\\\ ` +
+      `t'_2 - t'_1 &= ${f(value, 3)}\\ \\text{s} \\end{aligned}`
     )
   }
 
