@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Physica</title>
+  <desc id="desc">Physica's symbol and wordmark on midnight blue, with the line “Interactive experiments about space, time and motion”, the four steps of every experiment, and a faint spacetime diagram with a worldline.</desc>
+  <!-- Social preview for the GitHub repository (1280 × 640). Render with: node scripts/render-social-preview.mjs -->
+  <rect width="1280" height="640" fill="#142B4A"/>
+
+  <!-- A spacetime diagram, drawn faintly so the text stays first: time up, space across, a light cone and a worldline with clock ticks. -->
+  <g transform="translate(1060 560)">
+    <g fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round">
+      <path d="M0 0V-470"/>
+      <path d="M-150 0H180"/>
+      <path d="M0 0L-150 -150M0 0L180 -180" stroke-dasharray="2 10"/>
+    </g>
+    <g fill="#FFFFFF" fill-opacity="0.32" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-style="italic">
+      <text x="12" y="-452">ct</text>
+      <text x="166" y="-14">x</text>
+    </g>
+    <path id="worldline" d="M0 0C6 -120 40 -220 92 -300C128 -356 150 -410 154 -462" fill="none" stroke="#67D5CF" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#FFFFFF" fill-opacity="0.7">
+      <circle cx="3" cy="-80" r="4.5"/>
+      <circle cx="22" cy="-170" r="4.5"/>
+      <circle cx="62" cy="-252" r="4.5"/>
+      <circle cx="112" cy="-330" r="4.5"/>
+      <circle cx="146" cy="-405" r="4.5"/>
+    </g>
+  </g>
+
+  <!-- Symbol: the favicon's geometry and colours, scaled 3× (48 → 144). On the midnight canvas its tile merges with the background, leaving the mark itself. -->
+  <g transform="translate(78 100) scale(3)">
+    <rect width="48" height="48" rx="14" fill="#142B4A"/>
+    <path d="M14 37V11" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M14 36C15.5 24 21 10 33 9.5C39 9.2 41 13.5 38 18C34.5 23 26 24 19 24" fill="none" stroke="#67D5CF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36.5" cy="10.5" r="4" fill="#FFC857"/>
+  </g>
+
+  <!-- Wordmark. -->
+  <text x="236" y="222" fill="#FFFFFF" font-family="Avenir Next, Inter, Segoe UI, sans-serif" font-size="116" font-weight="700" letter-spacing="-4">Physica</text>
+
+  <!-- What it is. -->
+  <g fill="#E7EAF1" font-family="Inter, Segoe UI, sans-serif" font-size="38" font-weight="500" letter-spacing="-0.4">
+    <text x="96" y="338">Interactive experiments about</text>
+    <text x="96" y="388">space, time and motion</text>
+  </g>
+  <text x="96" y="436" fill="#AAB4C7" font-family="Inter, Segoe UI, sans-serif" font-size="25">From clocks to curved spacetime and the expanding universe</text>
+
+  <!-- How every experiment runs. -->
+  <text x="96" y="530" fill="#67D5CF" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="600" letter-spacing="0.6" xml:space="preserve">PREDICT<tspan fill="#AAB4C7">  →  </tspan>EXPERIMENT<tspan fill="#AAB4C7">  →  </tspan>MATHEMATICS<tspan fill="#AAB4C7">  →  </tspan>MEANING</text>
+  <text x="96" y="578" fill="#AAB4C7" font-family="Inter, IPAGothic, Segoe UI, sans-serif" font-size="22">English · Bahasa Indonesia · 日本語</text>
+</svg>

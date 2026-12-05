@@ -11,6 +11,8 @@ The Physica symbol is a compact, abstract spacetime path. Its upright white refe
 
 Both assets are SVG, scale-independent, and use the same geometry and palette.
 
+- `docs/brand/social-preview.svg` and `social-preview.png`: the GitHub repository's social preview (1280 × 640), the image shown when a link to the repository is shared. Regenerate the PNG with `node scripts/render-social-preview.mjs` after changing the SVG, and upload it under the repository's **Settings → General → Social preview**; GitHub has no API for it.
+
 ## Brand palette
 
 | Color | Hex | Role |
@@ -41,6 +43,16 @@ The application uses the brand palette within a restrained, neutral interface. T
 The shared CSS tokens `--series-1` through `--series-4` provide a coordinated palette for plotted quantities. Use teal and amber for meaningful experimental quantities and highlights, while keeping axes and grids neutral. Use line styles, point shapes, labels, or other non-color cues alongside color so the data remains distinguishable for users with color-vision deficiencies and in monochrome output.
 
 The observer/reference-frame color remains separate from the brand accents. Semantic success and warning colors retain their own meaning and should not be repurposed as decorative brand colors.
+
+## Social preview
+
+The social preview is the one place the brand appears reversed, on a midnight-blue canvas, because link cards are small and shown on both light and dark feeds.
+
+- **Symbol:** the favicon's geometry and colours, unchanged. Its midnight tile merges with the canvas, leaving the mark itself.
+- **Wordmark:** white, at the logo's weight. Supporting text uses the dark theme's text colours (`#E7EAF1`, `#AAB4C7`); the four steps of every experiment are in signal teal.
+- **Amber:** only in the symbol's event point. The spacetime diagram on the right is drawn in white at low opacity, with a teal worldline and white clock ticks, so it stays behind the text.
+- **Claims:** it says what Physica is and how its experiments run, never that it improves learning.
+- **Safe area:** text stays at least 60 px from every edge, so crops to 1.91 : 1 keep it whole.
 
 ## Accessibility
 
