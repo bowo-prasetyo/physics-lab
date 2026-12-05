@@ -10,6 +10,7 @@ import { setLocale, SUPPORTED_LOCALES, type Locale } from './index'
 import { IMPLEMENTED_EXPERIMENTS } from '@/modules'
 import { useLevel } from '@/composables/useLevel'
 import { markExplored, resetExplored } from '@/learning/session-progress'
+import { isEnglishLike, isReviewed, REVIEWED_UNCHANGED_COPY } from './localization-review.testing'
 
 const ROUTES = [
   { path: '/', name: 'home' },
@@ -43,14 +44,6 @@ const ROUTES = [
   { path: '/time/pendulum?level=advanced&L=2&amp=35&m=5&planet=mars', name: 'pendulum-mars-large-swing-state' },
 ] as const satisfies readonly { path: string; name: string; unlockAll?: boolean }[]
 
-const INTENTIONALLY_SHARED_COPY = new Set([
-  'English',
-  'Bahasa Indonesia',
-  'Physica',
-  'MIT License',
-  'LEARNING_EFFECTIVENESS.md',
-])
-
 const REVIEWED_ATTRIBUTES = [
   'aria-label',
   'aria-description',
@@ -70,18 +63,6 @@ type CopyRecord = {
 
 function normalize(value: string): string {
   return value.replace(/\s+/g, ' ').trim()
-}
-
-function isEnglishLike(value: string): boolean {
-  if (INTENTIONALLY_SHARED_COPY.has(value)) return false
-  // Resource filenames and standalone scientific measurements are identifiers/data, not prose.
-  if (/^[A-Z0-9_-]+(?:\.[A-Z0-9_-]+)+$/.test(value)) return false
-  if (/^\d+(?:[.,]\d+)?\s+(?:Gly|Gyr)$/.test(value)) return false
-  const words = value.match(/[A-Za-z]{3,}/g) ?? []
-  if (words.length === 0 || value.length < 5) return false
-  if (/^https?:\/\//i.test(value)) return false
-  if (/^[A-Z\d\s._:+\/()–—-]+$/.test(value)) return false
-  return true
 }
 
 /** Collect rendered copy, including labels that are not visible as text nodes. */
@@ -271,6 +252,16 @@ describe('runtime localization audit', () => {
       expect(candidates.some((candidate) => candidate.text === reviewedFalsePositive), reviewedFalsePositive).toBe(false)
     }
 
+    // English left on a translated page fails, unless a person has reviewed it
+    // (localization-review.testing.ts)…
+    const unreviewed = candidates.filter((candidate) => !isReviewed(candidate.text, candidate.locale))
+    expect(unreviewed, 'Translate this text, or review it in localization-review.testing.ts').toEqual([])
+    // …and a reviewed entry the pages no longer show is removed from the list.
+    const stale = REVIEWED_UNCHANGED_COPY.flatMap(({ text, locales }) =>
+      locales.filter((locale) => !candidates.some((candidate) => candidate.text === text && candidate.locale === locale)).map((locale) => `${text} (${locale})`),
+    )
+    expect(stale, 'Remove reviewed entries that no longer appear').toEqual([])
+
     expect(documentLanguageIssues, 'The document language must follow the selected locale').toEqual([])
     // The detector catches the mixed labels that reached main twice (#83, #85)…
     expect(ENGLISH_GLUE.test('加速度 (m/s²) versus 合力 (N)')).toBe(true)
@@ -301,7 +292,7 @@ describe('runtime localization audit', () => {
         unnamedElements: accessibilityIssues,
         documentLanguageMismatches: documentLanguageIssues,
       },
-      interpretation: 'Candidates are review leads, not confirmed translation defects. Shared scientific terms, proper nouns, formulas, and intentionally identical labels may appear. Review each item in context.',
+      interpretation: 'Every candidate must be translated or listed, with a reason, in src/i18n/localization-review.testing.ts; any other candidate fails the audit. Listed formula words are a known gap awaiting a family decision.',
       limitations: [
         'The audit renders each route’s default state plus representative non-default states restored from supported experiment-link query parameters; it does not exhaustively click every control or advance every animation and prediction.',
         'Text drawn directly into Canvas or WebGL surfaces is not represented in the DOM and requires a separate visual review.',
@@ -329,7 +320,7 @@ describe('runtime localization audit', () => {
       `- Unnamed interactive/graphic elements: ${report.summary.unnamedInteractiveElements}`,
       `- Document language mismatches: ${report.summary.documentLanguageMismatches}`,
       '',
-      '> Candidates are review leads, not confirmed translation defects. Shared scientific terms, proper nouns, formulas, and intentionally identical labels may appear.',
+      '> Every candidate below has been reviewed in `src/i18n/localization-review.testing.ts`; any other candidate fails the audit.',
       '',
       '## Accessibility localization checks',
       '',

@@ -20,6 +20,22 @@ export function localizeMovingClocksFrameName(frame: 'earth' | 'ship', locale: L
   return frame === 'earth' ? 'the Earth' : 'the ship'
 }
 
+/** The diagram's "now" line, named for the frame it is drawn in, as one phrase so each language keeps its word order. */
+export function localizeMovingClocksFrameNowLabel(frame: 'earth' | 'ship', locale: Locale): string {
+  const name = localizeMovingClocksFrameName(frame, locale)
+  if (locale === 'id') return `Sekarang menurut ${name}`
+  if (locale === 'ja') return `${name}から見た現在`
+  return `Now in ${name}`
+}
+
+/** Which frame the run is shown from, as one phrase so each language keeps its word order. */
+export function localizeMovingClocksSeenFrom(frame: 'earth' | 'ship', locale: Locale): string {
+  const name = localizeMovingClocksFrameName(frame, locale)
+  if (locale === 'id') return `dilihat dari ${name}`
+  if (locale === 'ja') return `${name}から見た様子`
+  return `seen from ${name}`
+}
+
 /** Build the changing simultaneity annotation as a complete localized phrase. */
 export function localizeMovingClocksNowLabel(other: 'Earth' | 'ship', locale: Locale): string {
   if (locale === 'id') return other === 'Earth' ? 'Waktu “sekarang” Bumi' : 'Waktu “sekarang” kapal'

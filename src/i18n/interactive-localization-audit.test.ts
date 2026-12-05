@@ -7,6 +7,7 @@ import App from '@/App.vue'
 import { router } from '@/router'
 import { localizeForceLabText } from '@/experiments/force-lab/copy'
 import { setLocale, SUPPORTED_LOCALES, type Locale } from './index'
+import { isEnglishLike, isReviewed } from './localization-review.testing'
 
 const ROUTES = [
   { path: '/', name: 'home' },
@@ -40,10 +41,6 @@ const ROUTES = [
 const REVIEWED_ATTRIBUTES = [
   'aria-label', 'aria-description', 'aria-valuetext', 'alt', 'title', 'placeholder',
 ] as const
-const INTENTIONALLY_SHARED_COPY = new Set([
-  'English', 'Bahasa Indonesia', 'Physica', 'MIT License', 'LEARNING_EFFECTIVENESS.md',
-])
-
 type CopyRecord = {
   kind: 'visible-text' | 'accessibility-attribute'
   attribute?: string
@@ -53,15 +50,6 @@ type Candidate = CopyRecord & { route: string; locale: Exclude<Locale, 'en'>; st
 
 function normalize(value: string): string {
   return value.replace(/\s+/g, ' ').trim()
-}
-
-function isEnglishLike(value: string): boolean {
-  if (INTENTIONALLY_SHARED_COPY.has(value)) return false
-  if (/^[A-Z0-9_-]+(?:\.[A-Z0-9_-]+)+$/.test(value)) return false
-  if (/^\d+(?:[.,]\d+)?\s+(?:Gly|Gyr)$/.test(value)) return false
-  const words = value.match(/[A-Za-z]{3,}/g) ?? []
-  return words.length > 0 && value.length >= 5 && !/^https?:\/\//i.test(value)
-    && !/^[A-Z\d\s._:+\/()–—-]+$/.test(value)
 }
 
 function collectCopy(root: HTMLElement): CopyRecord[] {
@@ -365,6 +353,8 @@ describe('interactive runtime localization audit', () => {
     lines.push('', '## Limitations', '', ...report.limitations.map((item) => '- ' + item))
     await writeFile(resolve(outputDir, 'localization-interactive-audit.md'), lines.join('\n') + '\n', 'utf8')
 
+    const unreviewed = candidates.filter((candidate) => !isReviewed(candidate.text, candidate.locale))
+    expect(unreviewed.map(({ route, locale, text }) => ({ route, locale, text })), 'Translate this text, or review it in localization-review.testing.ts').toEqual([])
     expect(languageIssues, 'The document language must follow the selected locale in every exercised state').toEqual([])
     expect(accessibilityIssues, 'Interactive elements must retain accessible names after state changes').toEqual([])
     expect(stats.forceLabDifficultyChecks).toBe(3 * SUPPORTED_LOCALES.length)

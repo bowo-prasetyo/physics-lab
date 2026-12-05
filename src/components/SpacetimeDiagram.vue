@@ -33,6 +33,8 @@ const props = defineProps<{
   worldlines: readonly DiagramWorldline[]
   simultaneity: DiagramSimultaneity | null
   frameName: string
+  /** The "now" line's label, a complete phrase in the learner's language. */
+  nowLabel: string
 }>()
 
 const id = useId()
@@ -156,7 +158,7 @@ const description = computed(() => {
 
         <!-- This frame's "now" -->
         <line :x1="M.left" :x2="M.left + plotW" :y1="sy(t)" :y2="sy(t)" class="now" />
-        <text :x="M.left + 6" :y="sy(t) - 6 < M.top + 14 ? sy(t) + 16 : sy(t) - 6" class="now-label">{{ localizeExperimentText('Now in', locale) }} {{ localizeExperimentText(frameName, locale) }}: t = {{ fixed(t, 2) }} s</text>
+        <text :x="M.left + 6" :y="sy(t) - 6 < M.top + 14 ? sy(t) + 16 : sy(t) - 6" class="now-label">{{ nowLabel }}: t = {{ fixed(t, 2) }} s</text>
 
         <!-- Worldlines with a tick at every second of proper time -->
         <g v-for="line in lines" :key="line.id" :class="['worldline', line.kind]">

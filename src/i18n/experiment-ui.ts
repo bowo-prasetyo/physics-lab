@@ -738,6 +738,10 @@ const text: Record<string, readonly [string, string]> = {
   'slowing down': ['melambat', '減速中'],
   'coasting': ['laju ekspansi konstan', '等速膨張'],
   'model fails': ['model tidak berlaku', 'モデルの適用限界'],
+  "Highest point": ["Titik tertinggi", "最高点"],
+  "Energy per kg": ["Energi per kg", "1 kg あたりのエネルギー"],
+  "Deceleration q": ["Parameter perlambatan q", "減速パラメータ q"],
+  "A second coordinate system (x′, y′, z′)": ["Sistem koordinat kedua (x′, y′, z′)", "2 つ目の座標系（x′, y′, z′）"],
 }
 
 const patterns: Array<{ test: RegExp; render: (match: RegExpMatchArray, locale: Exclude<Locale, 'en'>) => string }> = [

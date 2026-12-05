@@ -9,6 +9,6 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "env.d.ts"],
-  "exclude": ["src/physics/**", "src/**/*.test.ts"],
+  "exclude": ["src/physics/**", "src/**/*.test.ts", "src/**/*.testing.ts"],
   "references": [{ "path": "./tsconfig.physics.json" }]
 }

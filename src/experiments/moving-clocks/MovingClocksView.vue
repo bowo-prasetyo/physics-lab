@@ -24,8 +24,10 @@ import { localizeExperimentText } from '@/i18n/experiment-ui'
 import { localizePredictions } from '@/i18n/experiment-content'
 import {
   localizeMovingClocksFrameName,
+  localizeMovingClocksFrameNowLabel,
   localizeMovingClocksMeetingLabel,
   localizeMovingClocksNowLabel,
+  localizeMovingClocksSeenFrom,
   localizeMovingClocksSimultaneityLabel,
 } from '@/i18n/moving-clocks-view'
 
@@ -167,7 +169,7 @@ const signed = (value: number, digits = 2) => {
               <span class="dot ship" /> {{ tx('the ship') }}
             </label>
           </fieldset>
-          <SpacetimeDiagram :duration="DURATION" :t="t" :worldlines="worldlines" :simultaneity="simultaneity" :frame-name="frameName" />
+          <SpacetimeDiagram :duration="DURATION" :t="t" :worldlines="worldlines" :simultaneity="simultaneity" :frame-name="frameName" :now-label="localizeMovingClocksFrameNowLabel(frame, locale)" />
         </div>
 
         <div class="lab-side card">
@@ -183,7 +185,7 @@ const signed = (value: number, digits = 2) => {
               <span class="clock-note">{{ tx(frame === 'ship' ? 'at rest in this frame' : 'moving in this frame') }}</span>
             </div>
           </div>
-          <p class="status muted">{{ statusText }} · {{ tx('seen from') }} {{ tx(frameName) }}</p>
+          <p class="status muted">{{ statusText }} · {{ localizeMovingClocksSeenFrom(frame, locale) }}</p>
 
           <div class="buttons">
             <button class="btn btn-primary" type="button" @click="primaryAction">{{ primaryLabel }}</button>
