@@ -292,7 +292,7 @@ describe('runtime localization audit', () => {
         unnamedElements: accessibilityIssues,
         documentLanguageMismatches: documentLanguageIssues,
       },
-      interpretation: 'Every candidate must be translated or listed, with a reason, in src/i18n/localization-review.testing.ts; any other candidate fails the audit. Listed formula words are a known gap awaiting a family decision.',
+      interpretation: 'Every candidate must be translated or listed, with a reason, in src/i18n/localization-review.testing.ts; any other candidate fails the audit. Listed formula words are a known gap: by the family rule they are to become symbols defined in translated text.',
       limitations: [
         'The audit renders each route’s default state plus representative non-default states restored from supported experiment-link query parameters; it does not exhaustively click every control or advance every animation and prediction.',
         'Text drawn directly into Canvas or WebGL surfaces is not represented in the DOM and requires a separate visual review.',
