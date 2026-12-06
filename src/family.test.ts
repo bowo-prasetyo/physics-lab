@@ -55,6 +55,30 @@ describe('sister app links in the footer', () => {
     expect(links).toEqual(EXPECTED[locale].links)
     app.unmount()
   })
+
+  // Instruments, the page of all the product owner's apps (FAMILY.md, "How
+  // they connect"): a plain link with no parameters, its label translated.
+  it.each<[Locale, string]>([
+    ['en', 'Instruments, all apps by Bowo Prasetyo'],
+    ['id', 'Instruments, semua aplikasi Bowo Prasetyo'],
+    ['ja', 'Instruments（Bowo Prasetyo のアプリ一覧）'],
+  ])('links to Instruments, in %s', async (locale, label) => {
+    setLocale(locale)
+    const root = document.createElement('div')
+    document.body.append(root)
+    const app = createApp(App)
+    app.use(router)
+    await router.push('/')
+    await router.isReady()
+    app.mount(root)
+    await nextTick()
+
+    const link = root.querySelector('.instruments a')!
+    expect(link.textContent?.trim()).toBe(label)
+    expect(link.getAttribute('href')).toBe('https://bowo-prasetyo.github.io/projects/')
+    expect(link.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
+    app.unmount()
+  })
 })
 
 // The content bridge from Comparing clocks to Glass Qubit's interference

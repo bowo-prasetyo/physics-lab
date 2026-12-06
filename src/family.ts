@@ -17,3 +17,12 @@ export const QUANTICA_URL = 'https://bowo-prasetyo.github.io/quantum-mechanics/'
 export function sisterAppUrl(locale: Locale, lessonId?: string): string {
   return `${SISTER_APP_URL}?lang=${locale}${lessonId ? `#/lessons/${lessonId}` : ''}`
 }
+
+/**
+ * Instruments, the page that lists all the product owner's apps
+ * (docs/product/FAMILY.md, "How they connect"). Linked once, from the footer,
+ * with no tracking parameters. The page is in English only, so its link
+ * carries no language.
+ */
+export const INSTRUMENTS_NAME = 'Instruments'
+export const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/'
