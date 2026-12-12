@@ -28,7 +28,7 @@ const level = useLevel()
 const { locale } = useLocale()
 const tx = (value: string) => localizeExperimentText(value, locale.value) ?? value
 
-// A setup can be shared as a link, e.g. #/space/space-vs-time?x0=-4&v=1.5
+// A setup can be shared as a link, e.g. /space/space-vs-time/?x0=-4&v=1.5
 const experiment = useSpaceVsTime({
   x0: snapToRange(route.query.x0, X0_RANGE, -6),
   v: snapToRange(route.query.v, V_RANGE, 1.5),

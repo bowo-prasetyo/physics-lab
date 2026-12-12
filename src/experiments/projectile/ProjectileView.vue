@@ -29,7 +29,7 @@ const { locale } = useLocale()
 const tx = (value: string) => localizeExperimentText(value, locale.value) ?? value
 const fmtGravity = (value: number) => formatNumber(value, { maximumFractionDigits: 2 })
 
-// A setup can be shared as a link, e.g. #/mechanics/projectile?level=beginner&v=20&angle=45&h=0&planet=earth&air=0
+// A setup can be shared as a link, e.g. /mechanics/projectile/?level=beginner&v=20&angle=45&h=0&planet=earth&air=0
 if (isLevel(route.query.level)) level.value = route.query.level
 const {
   speed,

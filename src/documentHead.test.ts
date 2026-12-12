@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { router } from '@/router'
 import { setLocale, SUPPORTED_LOCALES } from '@/i18n'
 import { getLocalizedModules } from '@/i18n/home-catalog'
-import { documentTitle } from './documentTitle'
+import { documentTitle } from './documentHead'
 
 const pages = router.getRoutes().filter((r) => r.components && !r.path.includes(':'))
 

@@ -29,7 +29,7 @@ const { locale } = useLocale()
 const tx = (value: string) => localizeExperimentText(value, locale.value) ?? value
 const fmtGravity = (value: number) => formatNumber(value, { maximumFractionDigits: 2 })
 
-// A setup can be shared as a link, e.g. #/time/pendulum?level=beginner&L=1&amp=10&m=1&planet=earth
+// A setup can be shared as a link, e.g. /time/pendulum/?level=beginner&L=1&amp=10&m=1&planet=earth
 if (isLevel(route.query.level)) level.value = route.query.level
 const { length, amplitude, mass, planetId, planet, timeScale, running, state, samples, swings, lastPeriod, measurements, smallAngle, exact, clock, reset } =
   usePendulum({

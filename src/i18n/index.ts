@@ -1,11 +1,26 @@
 import { ref, watch } from 'vue'
+import { legacyAddress, parseAddress, withinBase } from '@/addresses'
 import { DEFAULT_LOCALE, initialLocale, type Locale } from './locales'
 import { translate, type MessageKey } from './messages'
 
 const STORAGE_KEY = 'physica-locale'
 
+/** The language the page's address names, if any (src/addresses.ts). Old `#/` and `?lang=` addresses count too. */
+function readAddressLanguage(): Locale | null {
+  if (typeof window === 'undefined') return null
+  const base = import.meta.env.BASE_URL
+  const url = new URL(window.location.href)
+  return parseAddress(legacyAddress(url, base) ?? withinBase(url.pathname, base)).language
+}
+
+/**
+ * The language the address names, or null at a page's default address. The
+ * router's history (src/addressHistory.ts) keeps it in step with the address.
+ */
+export const addressLanguage = ref<Locale | null>(readAddressLanguage())
+
 function readInitialLocale(): Locale {
-  if (typeof window === 'undefined') return DEFAULT_LOCALE
+  if (typeof window === 'undefined') return addressLanguage.value ?? DEFAULT_LOCALE
 
   let stored: string | null = null
   try {
@@ -15,7 +30,7 @@ function readInitialLocale(): Locale {
   }
 
   return initialLocale({
-    search: window.location.search,
+    address: addressLanguage.value,
     stored,
     languages: window.navigator.languages?.length ? window.navigator.languages : [window.navigator.language],
   })
@@ -23,28 +38,26 @@ function readInitialLocale(): Locale {
 
 export const locale = ref<Locale>(readInitialLocale())
 
-// The page's language and its description for search engines follow the
-// language. The title is Physica's name, which is not translated.
+// An address in another language, reached by going back, brings its language.
+watch(addressLanguage, (language) => {
+  if (language) locale.value = language
+})
+
+// The page's language follows the language. Its title and description follow
+// the page too, so the router sets them (src/documentHead.ts).
 watch(locale, (nextLocale) => {
-  if (typeof document === 'undefined') return
-  document.documentElement.lang = nextLocale
-  document.querySelector('meta[name="description"]')?.setAttribute('content', translate(nextLocale, 'meta.description'))
+  if (typeof document !== 'undefined') document.documentElement.lang = nextLocale
 }, { immediate: true })
 
 /**
- * The learner chose a language: switch to it and remember it. A `?lang=` in
- * the address would override that choice on the next visit, so it is removed,
- * keeping the rest of the address and the route.
+ * The learner chose a language: switch to it and remember it. At an address
+ * that names a language, the address moves to the chosen one, so it keeps
+ * naming the language the page is in; a default address stays as it is.
  */
 export function setLocale(nextLocale: Locale): void {
   locale.value = nextLocale
+  if (addressLanguage.value) addressLanguage.value = nextLocale
   if (typeof window === 'undefined') return
-
-  const url = new URL(window.location.href)
-  if (url.searchParams.has('lang')) {
-    url.searchParams.delete('lang')
-    window.history.replaceState(window.history.state, '', url)
-  }
 
   try {
     window.localStorage.setItem(STORAGE_KEY, nextLocale)

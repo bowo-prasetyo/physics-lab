@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-const base='http://127.0.0.1:4173/#'
+const base='http://127.0.0.1:4173/physics-lab'
 const routes=['/space/displacement-3d','/mechanics/force-lab','/gravity/geodesic-motion','/cosmology/evolving-space']
 const browser=await chromium.launch({headless:true})
 try{
@@ -12,7 +12,7 @@ try{
   await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{
    configurable:true,value:{saveData:true,effectiveType:'3g',downlink:0.4,rtt:400},
   }))
-  await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000})
+  await page.goto(base+route+'/',{waitUntil:'domcontentloaded',timeout:30000})
   await page.locator('main h1').first().waitFor({state:'visible',timeout:20000})
   const m=await page.evaluate(()=>{
    const nav=performance.getEntriesByType('navigation')[0]

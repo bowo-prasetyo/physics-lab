@@ -34,7 +34,7 @@ const { points, shift, yaw, pitch, frame, frameIsStandard, current, start, displ
   useDisplacement3D()
 
 // The level and the second coordinate system can be shared as a link,
-// e.g. #/space/displacement-3d?level=intermediate&ox=2&oy=0&oz=0&yaw=40&pitch=0
+// e.g. /space/displacement-3d/?level=intermediate&ox=2&oy=0&oz=0&yaw=40&pitch=0
 function readQuery(query: LocationQuery) {
   if (isLevel(query.level)) level.value = query.level
   shift.value.x = snapToRange(query.ox, SHIFT_RANGE, 0)

@@ -3,7 +3,9 @@ import { readFile } from 'node:fs/promises'
 import { chromium, firefox, webkit } from 'playwright'
 import axe from 'axe-core'
 
-const baseUrl='http://127.0.0.1:4173/'
+// Where the preview serves the build (vite.config.ts: base); each page at its default address (src/addresses.ts).
+const baseUrl='http://127.0.0.1:4173/physics-lab/'
+const at=path=>baseUrl+path.replace(/^\/+|\/+$/g,'')+'/'
 const routes=JSON.parse(await readFile(new URL('./experiment-routes.json',import.meta.url),'utf8'))
 const viewports=[{width:390,height:844,label:'mobile'},{width:1365,height:900,label:'desktop'}]
 const representativePaths=new Set(['/space/displacement-3d','/mechanics/force-lab','/relativity/length-contraction','/gravity/geodesic-motion','/cosmology/evolving-space'])
@@ -19,7 +21,7 @@ for(const {name,engine,paths,viewports:sizes} of engines){
    const page=await browser.newPage({viewport,reducedMotion:'reduce'})
    const pageErrors=[]
    page.on('pageerror',error=>pageErrors.push(error.message))
-   await page.goto(baseUrl+'#'+route.path,{waitUntil:'domcontentloaded'})
+   await page.goto(at(route.path),{waitUntil:'domcontentloaded'})
    await page.locator('main h1').first().waitFor({state:'visible',timeout:15000})
    await page.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{})
    assert.equal(await page.locator('main h1').count(),1,name+' '+route.path+': one primary heading')
@@ -67,3 +69,26 @@ for(const {name,engine,paths,viewports:sizes} of engines){
   }
  }finally{await browser.close()}
 }
+
+// Addresses (docs/engineering/ADDRESSES.md): a page built in a language opens in it,
+// a default address follows the saved choice, and old links land on their new address.
+const addresses=[
+ {url:baseUrl+'ja/relativity/moving-clocks/',stored:'id',lang:'ja',path:'/physics-lab/ja/relativity/moving-clocks/'},
+ {url:baseUrl+'learning/',stored:'id',lang:'id',path:'/physics-lab/learning/'},
+ {url:baseUrl+'?lang=ja#/learning?module=4',lang:'ja',path:'/physics-lab/ja/learning/?module=4'},
+ {url:baseUrl+'#/mechanics/projectile',lang:'en',path:'/physics-lab/mechanics/projectile/'},
+]
+const addressBrowser=await chromium.launch({headless:true})
+try{
+ for(const address of addresses){
+  const context=await addressBrowser.newContext({locale:'en-US'})
+  if(address.stored) await context.addInitScript(stored=>localStorage.setItem('physica-locale',stored),address.stored)
+  const page=await context.newPage()
+  await page.goto(address.url)
+  await page.locator('main h1').first().waitFor({state:'visible',timeout:15000})
+  await page.waitForFunction(path=>location.pathname+location.search===path,address.path,{timeout:5000})
+  assert.equal(await page.locator('html').getAttribute('lang'),address.lang,address.url+': page language')
+  await context.close()
+  process.stdout.write('PASS '+address.url+'\n')
+ }
+}finally{await addressBrowser.close()}

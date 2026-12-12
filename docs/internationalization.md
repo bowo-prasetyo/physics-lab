@@ -13,10 +13,11 @@ Physica supports English (`en`), Indonesian (`id`), and Japanese (`ja`). English
 
 ## Locale behavior
 
-- A valid `physica-locale` local-storage preference takes precedence.
+- The language the address names comes first: `/en/`, `/id/` or `/ja/` after `/physics-lab/`, as in `https://bowo-prasetyo.github.io/physics-lab/id/learning/` (or `?lang=id` in an old address). Every page has an address in each language and a default one; the build writes each as a page of its own, so search engines find every page in every language ([ADDRESSES.md](ADDRESSES.md)).
+- Otherwise a valid `physica-locale` local-storage preference takes precedence.
 - On a first visit, the app selects the first supported language in the browser's language preference list.
 - Unsupported browser languages fall back to English.
-- An explicit language selection is persisted and updates `<html lang>`.
+- An explicit language selection is persisted and updates `<html lang>`, the title and the description. On an address that names a language, the address moves to the chosen one; a default address stays as it is.
 - Locale selection is independent of experiment query strings, so shared experiment links remain stable.
 
 ## Number and date formatting

@@ -35,7 +35,7 @@ const reviewQuestions = computed(() => chapter.value.steps.filter((step) => isEx
   ...visibleSyntheses(step.syntheses).filter((item) => item.requires.every((required) => isExplored(required.path))).map((item) => item.question),
 ]))
 
-// The chosen chapter is in the link (#/learning?module=4), so a teacher can share it.
+// The chosen chapter is in the link (/learning/?module=4), so a teacher can share it.
 const chapterFromQuery = () => {
   const n = Number(route.query.module)
   return path.value.chapters.some((c) => c.number === n) ? n : 1

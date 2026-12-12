@@ -47,7 +47,7 @@ const tx = (value: string) => localizeGravityClocksViewText(value, locale.value)
 const isMode = (value: unknown): value is Mode => value === 'clocks' || value === 'gps'
 const num = (value: unknown) => (typeof value === 'string' && value.trim() !== '' ? Number(value) : undefined)
 
-// A setup can be shared as a link, e.g. #/gravity/clock-rates?level=beginner&body=earth&a=0&b=8848
+// A setup can be shared as a link, e.g. /gravity/clock-rates/?level=beginner&body=earth&a=0&b=8848
 if (isLevel(route.query.level)) level.value = route.query.level
 const initialBody = isBodyId(route.query.body) ? route.query.body : 'earth'
 const experiment = useGravityClocks({

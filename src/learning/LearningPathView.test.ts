@@ -138,7 +138,7 @@ describe('home page front door', () => {
     const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="experiments"'))
     const buttons = hero.match(/class="btn[^"]*"/g) ?? []
     expect(buttons).toHaveLength(1)
-    expect(hero).toContain('href="#/learning"')
+    expect(hero).toContain('href="/learning/"')
     expect(hero).toContain('Start the learning path')
     expect(html).not.toContain('problem-solving')
   })

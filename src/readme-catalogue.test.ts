@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { IMPLEMENTED_EXPERIMENTS, MODULES } from './modules'
+import { pageAddress } from './addresses'
 
 /**
  * The README's experiment list is generated from src/modules.ts, so its
@@ -27,7 +28,7 @@ export function catalogueMarkdown(): string {
   for (const module of MODULES) {
     lines.push('', `**Module ${module.number} · ${module.title}.** ${module.role}`, '')
     for (const experiment of module.experiments) {
-      const title = experiment.path ? `[${experiment.title}](https://bowo-prasetyo.github.io/physics-lab/#${experiment.path})` : `${experiment.title} (planned)`
+      const title = experiment.path ? `[${experiment.title}](${pageAddress(experiment.path)})` : `${experiment.title} (planned)`
       lines.push(`- ${title}: ${experiment.summary}`)
     }
   }
