@@ -56,12 +56,13 @@ describe('sister app links in the footer', () => {
   })
 
   // Instruments, the page of all the product owner's apps (FAMILY.md, "How
-  // they connect"): a plain link with no parameters, its label translated.
-  it.each<[Locale, string]>([
-    ['en', 'Instruments, all apps by Bowo Prasetyo'],
-    ['id', 'Instruments, semua aplikasi Bowo Prasetyo'],
-    ['ja', 'Instruments（Bowo Prasetyo のアプリ一覧）'],
-  ])('links to Instruments, in %s', async (locale, label) => {
+  // they connect"): a plain link with no parameters to the page in the
+  // learner's language, its label translated.
+  it.each<[Locale, string, string]>([
+    ['en', 'Instruments, all apps by Bowo Prasetyo', 'https://bowo-prasetyo.github.io/projects/'],
+    ['id', 'Instruments, semua aplikasi Bowo Prasetyo', 'https://bowo-prasetyo.github.io/projects/id/'],
+    ['ja', 'Instruments（Bowo Prasetyo のアプリ一覧）', 'https://bowo-prasetyo.github.io/projects/ja/'],
+  ])('links to Instruments, in %s', async (locale, label, href) => {
     setLocale(locale)
     const root = document.createElement('div')
     document.body.append(root)
@@ -74,7 +75,7 @@ describe('sister app links in the footer', () => {
 
     const link = root.querySelector('.instruments a')!
     expect(link.textContent?.trim()).toBe(label)
-    expect(link.getAttribute('href')).toBe('https://bowo-prasetyo.github.io/projects/')
+    expect(link.getAttribute('href')).toBe(href)
     expect(link.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
     app.unmount()
   })
