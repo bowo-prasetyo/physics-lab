@@ -24,43 +24,43 @@ Fifteen experiments across six modules. Modules 1–3 build the everyday picture
 
 **Module 1 · Understanding space.** Where things are: positions, distances and displacements, and which of them depend on the coordinates you choose.
 
-- [Space versus time](https://bowo-prasetyo.github.io/physics-lab/#/space/space-vs-time): Move an object along a track, then stop it. Does time stop too?
-- [Displacement in 3D](https://bowo-prasetyo.github.io/physics-lab/#/space/displacement-3d): Move an object through 3D space, measure its displacement, and find out what changing the coordinates does.
+- [Space versus time](https://bowo-prasetyo.github.io/physics-lab/space/space-vs-time/): Move an object along a track, then stop it. Does time stop too?
+- [Displacement in 3D](https://bowo-prasetyo.github.io/physics-lab/space/displacement-3d/): Move an object through 3D space, measure its displacement, and find out what changing the coordinates does.
 
 **Module 2 · Understanding time.** How time is measured: every clock is a physical process that repeats, and it keeps time only as well as its physics allows.
 
-- [Pendulum clocks](https://bowo-prasetyo.github.io/physics-lab/#/time/pendulum): Measure a pendulum’s period, take a pendulum clock to the Moon, and ask what a clock really measures.
-- [Comparing clocks](https://bowo-prasetyo.github.io/physics-lab/#/time/comparing-clocks): Time a pendulum by hand, then leave a pendulum clock, a quartz watch and an atomic clock in a warm or a cold room. Which can you trust?
+- [Pendulum clocks](https://bowo-prasetyo.github.io/physics-lab/time/pendulum/): Measure a pendulum’s period, take a pendulum clock to the Moon, and ask what a clock really measures.
+- [Comparing clocks](https://bowo-prasetyo.github.io/physics-lab/time/comparing-clocks/): Time a pendulum by hand, then leave a pendulum clock, a quartz watch and an atomic clock in a warm or a cold room. Which can you trust?
 
 **Module 3 · Understanding motion.** How motion through space changes over time, and why: forces, momentum and reference frames. This Newtonian picture is the one relativity later revises.
 
-- [Force, mass and acceleration](https://bowo-prasetyo.github.io/physics-lab/#/mechanics/newtonian): Vary net force and cart mass to investigate Newton’s second law.
-- [Force Lab: free-body diagrams and multiple forces](https://bowo-prasetyo.github.io/physics-lab/#/mechanics/force-lab): Build a free-body diagram, resolve forces on a level surface or incline, and test how the net force determines acceleration.
-- [Momentum and collisions](https://bowo-prasetyo.github.io/physics-lab/#/mechanics/momentum-collisions): Predict how two carts move after colliding; compare elastic and inelastic outcomes, momentum conservation and kinetic-energy changes.
-- [Projectile launcher](https://bowo-prasetyo.github.io/physics-lab/#/mechanics/projectile): Launch a ball on the Earth, Moon, Mars or Jupiter, with or without air, and watch it from the ground or a moving train.
-- [Circular motion and orbits](https://bowo-prasetyo.github.io/physics-lab/#/mechanics/circular-orbits): Launch a satellite sideways: find the speed for a circular orbit, see what gravity must supply, and push it into an ellipse or out of reach.
+- [Force, mass and acceleration](https://bowo-prasetyo.github.io/physics-lab/mechanics/newtonian/): Vary net force and cart mass to investigate Newton’s second law.
+- [Force Lab: free-body diagrams and multiple forces](https://bowo-prasetyo.github.io/physics-lab/mechanics/force-lab/): Build a free-body diagram, resolve forces on a level surface or incline, and test how the net force determines acceleration.
+- [Momentum and collisions](https://bowo-prasetyo.github.io/physics-lab/mechanics/momentum-collisions/): Predict how two carts move after colliding; compare elastic and inelastic outcomes, momentum conservation and kinetic-energy changes.
+- [Projectile launcher](https://bowo-prasetyo.github.io/physics-lab/mechanics/projectile/): Launch a ball on the Earth, Moon, Mars or Jupiter, with or without air, and watch it from the ground or a moving train.
+- [Circular motion and orbits](https://bowo-prasetyo.github.io/physics-lab/mechanics/circular-orbits/): Launch a satellite sideways: find the speed for a circular orbit, see what gravity must supply, and push it into an ellipse or out of reach.
 
 **Module 4 · Special relativity.** Near the speed of light, measurements of time and length depend on the observer, and space and time combine into spacetime.
 
-- [Different clocks, different elapsed times](https://bowo-prasetyo.github.io/physics-lab/#/relativity/moving-clocks): A spaceship passes the Earth. Compare their clocks on a spacetime diagram, from either point of view.
-- [Space and time versus spacetime](https://bowo-prasetyo.github.io/physics-lab/#/relativity/two-perspectives): Two perspectives: compare Galilean, space + time (Lorentz) and spacetime predictions with what experiments find.
-- [Length contraction](https://bowo-prasetyo.github.io/physics-lab/#/relativity/length-contraction): Measure a moving spaceship by recording both endpoints at the same time. Compare its measured length with its proper length.
+- [Different clocks, different elapsed times](https://bowo-prasetyo.github.io/physics-lab/relativity/moving-clocks/): A spaceship passes the Earth. Compare their clocks on a spacetime diagram, from either point of view.
+- [Space and time versus spacetime](https://bowo-prasetyo.github.io/physics-lab/relativity/two-perspectives/): Two perspectives: compare Galilean, space + time (Lorentz) and spacetime predictions with what experiments find.
+- [Length contraction](https://bowo-prasetyo.github.io/physics-lab/relativity/length-contraction/): Measure a moving spaceship by recording both endpoints at the same time. Compare its measured length with its proper length.
 
 **Module 5 · General relativity.** Gravity as the geometry of spacetime: clocks at different heights run at different rates, and free fall follows the straightest possible paths.
 
-- [Gravity and clock rates](https://bowo-prasetyo.github.io/physics-lab/#/gravity/clock-rates): Two clocks at different heights, from the Earth to a black hole, and why GPS needs relativity.
-- [Geodesic Motion Lab](https://bowo-prasetyo.github.io/physics-lab/#/gravity/geodesic-motion): Compare Newtonian orbits with free-fall paths through Schwarzschild spacetime; investigate periapsis precession.
+- [Gravity and clock rates](https://bowo-prasetyo.github.io/physics-lab/gravity/clock-rates/): Two clocks at different heights, from the Earth to a black hole, and why GPS needs relativity.
+- [Geodesic Motion Lab](https://bowo-prasetyo.github.io/physics-lab/gravity/geodesic-motion/): Compare Newtonian orbits with free-fall paths through Schwarzschild spacetime; investigate periapsis precession.
 
 **Module 6 · Cosmology.** Space and time on the largest scale: how the universe’s own expansion evolves, and where our models stop being reliable.
 
-- [Evolving space](https://bowo-prasetyo.github.io/physics-lab/#/cosmology/evolving-space): Run a model universe forwards and backwards: Hubble’s law, redshift, dark energy and where the model breaks down.
+- [Evolving space](https://bowo-prasetyo.github.io/physics-lab/cosmology/evolving-space/): Run a model universe forwards and backwards: Hubble’s law, redshift, dark energy and where the model breaks down.
 <!-- catalogue:end -->
 
 Every experiment page has shareable links that encode the level and setup, an investigation guide, and full translations into Indonesian and Japanese.
 
-**Learning path:** the [learning path](https://bowo-prasetyo.github.io/physics-lab/#/learning) walks the same thread chapter by chapter, from Module 1 to Module 6. Each step links to an experiment and says what to know first. Once the learner has tested a prediction in that experiment, the step unlocks concept questions, graph questions where the step has a graph, and then an **Apply it** set of numerical problems with an optional model → substitution → reasonableness workspace, hints, worked solutions and feedback on the likely slip (answers within 2% count as correct). Progress is session-only by default; learners can opt in to remembering explored experiments in this browser on this device, and forget them again at any time. At the end of each chapter, an unscored chapter review mixes questions from the steps already explored. The home page has one call to action, *Start the learning path*; the experiment catalogue below it is for browsing.
+**Learning path:** the [learning path](https://bowo-prasetyo.github.io/physics-lab/learning/) walks the same thread chapter by chapter, from Module 1 to Module 6. Each step links to an experiment and says what to know first. Once the learner has tested a prediction in that experiment, the step unlocks concept questions, graph questions where the step has a graph, and then an **Apply it** set of numerical problems with an optional model → substitution → reasonableness workspace, hints, worked solutions and feedback on the likely slip (answers within 2% count as correct). Progress is session-only by default; learners can opt in to remembering explored experiments in this browser on this device, and forget them again at any time. At the end of each chapter, an unscored chapter review mixes questions from the steps already explored. The home page has one call to action, *Start the learning path*; the experiment catalogue below it is for browsing.
 
-**For teachers:** the in-app [teacher guide](https://bowo-prasetyo.github.io/physics-lab/#/teachers) has a lesson outline for every experiment: learning intentions, timings, a classroom sequence, discussion prompts and a check for understanding. The [learning assessment pilot](https://bowo-prasetyo.github.io/physics-lab/#/assessment-pilot) runs short, anonymous pre/post checks; see the [pilot plan](docs/product/ASSESSMENT_PILOT_PLAN.md).
+**For teachers:** the in-app [teacher guide](https://bowo-prasetyo.github.io/physics-lab/teachers/) has a lesson outline for every experiment: learning intentions, timings, a classroom sequence, discussion prompts and a check for understanding. The [learning assessment pilot](https://bowo-prasetyo.github.io/physics-lab/assessment-pilot/) runs short, anonymous pre/post checks; see the [pilot plan](docs/product/ASSESSMENT_PILOT_PLAN.md).
 
 ## Sister apps
 

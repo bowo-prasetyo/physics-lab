@@ -48,7 +48,7 @@ const { locale } = useLocale()
 const tx = (value: string) => localizeExperimentText(value, locale.value) ?? value
 const num = (value: unknown) => (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : undefined)
 
-// A setup can be shared as a link, e.g. #/cosmology/evolving-space?level=advanced&model=our&t=13.8
+// A setup can be shared as a link, e.g. /cosmology/evolving-space/?level=advanced&model=our&t=13.8
 if (isLevel(route.query.level)) level.value = route.query.level
 const { model, cosmology, expansion, t, direction, running, home, target, lookback, readings, accelerationTime, record, run, stop, setTime, setHome, galaxiesObserved, observeGalaxies, clearGalaxies } =
   useEvolvingSpace({

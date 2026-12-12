@@ -38,7 +38,7 @@ const tx = (value: string) => localizeExperimentText(value, locale.value) ?? val
 
 const isFrame = (value: unknown): value is Frame => value === 'earth' || value === 'ship'
 
-// A setup can be shared as a link, e.g. #/relativity/moving-clocks?level=advanced&beta=0.8&frame=ship
+// A setup can be shared as a link, e.g. /relativity/moving-clocks/?level=advanced&beta=0.8&frame=ship
 if (isLevel(route.query.level)) level.value = route.query.level
 const { beta, frame, status, t, view, lorentz, allRuns, start, pause, reset } = useMovingClocks({
   beta: snapToRange(route.query.beta, BETA_RANGE, 0.8),

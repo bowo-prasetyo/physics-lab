@@ -28,7 +28,7 @@ const level = useLevel()
 const { locale } = useLocale()
 const tx = (value: string) => localizeExperimentText(value, locale.value) ?? value
 
-// A setup can be shared as a link, e.g. #/relativity/two-perspectives?level=advanced&scenario=flashes&beta=0.6
+// A setup can be shared as a link, e.g. /relativity/two-perspectives/?level=advanced&scenario=flashes&beta=0.6
 if (isLevel(route.query.level)) level.value = route.query.level
 const { scenario, beta, measured, observations, predictions, measurement, measure, dataShown, compareWithData } = useTwoPerspectives({
   scenario: isScenario(route.query.scenario) ? route.query.scenario : 'light',

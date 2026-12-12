@@ -7,17 +7,17 @@
     <meta name="theme-color" content="#142b4a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Physica</title>
-    <!-- One address per language, for search engines (docs/product/FAMILY.md, principle 6; src/i18n/locales.ts). -->
-    <link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/physics-lab/?lang=en" />
-    <link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/physics-lab/?lang=id" />
-    <link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/physics-lab/?lang=ja" />
-    <link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/physics-lab/" />
+    <!-- The build adds each page's canonical address and its address in every language (docs/engineering/ADDRESSES.md). -->
+    <style>html[data-relocalize] #app { visibility: hidden; }</style>
     <script>
       (() => {
         const supported = ['en', 'id', 'ja']
-        // The same order as initialLocale (src/i18n/locales.ts): the address's ?lang=, the saved choice, the browser.
-        const fromAddress = new URLSearchParams(location.search).get('lang')
-        let locale = supported.includes(fromAddress) ? fromAddress : null
+        // The same order as initialLocale (src/i18n/locales.ts): the language the address names
+        // (/physics-lab/ja/…, or ?lang=ja in an old address), the saved choice, the browser.
+        const base = '%BASE_URL%'
+        const fromPath = location.pathname.startsWith(base) ? location.pathname.slice(base.length).split('/')[0] : null
+        const fromQuery = new URLSearchParams(location.search).get('lang')
+        let locale = supported.includes(fromPath) ? fromPath : supported.includes(fromQuery) ? fromQuery : null
         if (!locale) {
           try {
             const stored = localStorage.getItem('physica-locale')
@@ -35,7 +35,14 @@
             if (normalized === 'en' || normalized.startsWith('en-')) { locale = 'en'; break }
           }
         }
-        document.documentElement.lang = locale || 'en'
+        locale = locale || 'en'
+        // A page the build wrote in another language stays hidden until the app has shown it in this one (src/main.ts), or for 3 s at most.
+        const built = document.documentElement.dataset.prerendered
+        if (built && built !== locale) {
+          document.documentElement.dataset.relocalize = ''
+          setTimeout(() => delete document.documentElement.dataset.relocalize, 3000)
+        }
+        document.documentElement.lang = locale
 
         let theme = 'system'
         try {
