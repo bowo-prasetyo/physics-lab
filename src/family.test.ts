@@ -9,28 +9,27 @@ import { sisterAppUrl } from '@/family'
 import comparingClocks from '@/experiments/comparing-clocks/ComparingClocksView.vue?raw'
 
 // The footer links to both sister apps (docs/product/FAMILY.md) with plain
-// addresses: Glass Qubit's carries only the learner's language, which it
-// reads; Quantica's carries nothing, since it reads no parameter.
+// addresses that carry only the learner's language, which both read.
 const EXPECTED: Record<Locale, { label: string; links: [string, string][] }> = {
   en: {
     label: 'Sister apps:',
     links: [
       ['Glass Qubit, how a quantum computer works', 'https://bowo-prasetyo.github.io/quantum-lab/?lang=en'],
-      ['Quantica, the foundations of quantum physics', 'https://bowo-prasetyo.github.io/quantum-mechanics/'],
+      ['Quantica, the foundations of quantum physics', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=en'],
     ],
   },
   id: {
     label: 'Aplikasi saudara:',
     links: [
       ['Glass Qubit, cara kerja komputer kuantum', 'https://bowo-prasetyo.github.io/quantum-lab/?lang=id'],
-      ['Quantica, dasar-dasar fisika kuantum', 'https://bowo-prasetyo.github.io/quantum-mechanics/'],
+      ['Quantica, dasar-dasar fisika kuantum', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=id'],
     ],
   },
   ja: {
     label: '姉妹アプリ：',
     links: [
       ['Glass Qubit（量子コンピューターのしくみ）', 'https://bowo-prasetyo.github.io/quantum-lab/?lang=ja'],
-      ['Quantica（量子物理の基礎）', 'https://bowo-prasetyo.github.io/quantum-mechanics/'],
+      ['Quantica（量子物理の基礎）', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=ja'],
     ],
   },
 }

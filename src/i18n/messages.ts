@@ -2,6 +2,7 @@ import type { Locale } from './locales'
 
 export const messages = {
   en: {
+    'meta.description': 'Interactive physics experiments about space, time and motion.',
     'app.brand.homeLabel': 'Physica home',
     'teacherGuide.learningEffectivenessLink': 'learning-effectiveness guidance',
     'app.navigation.main': 'Main navigation',
@@ -157,6 +158,7 @@ export const messages = {
     'learning.progress.localPrivacy': 'Saved only in this browser on this device; nothing is sent to Physica or shared with a teacher. On a shared or school device, the next person will see this progress: choose “Forget progress on this device” when you finish.',
   },
   id: {
+    'meta.description': 'Eksperimen fisika interaktif tentang ruang, waktu, dan gerak.',
     'app.brand.homeLabel': 'Beranda Physica',
     'teacherGuide.learningEffectivenessLink': 'panduan efektivitas pembelajaran',
     'app.navigation.main': 'Navigasi utama',
@@ -312,6 +314,7 @@ export const messages = {
     'learning.progress.localPrivacy': 'Disimpan hanya di peramban pada perangkat ini; tidak ada yang dikirim ke Physica atau dibagikan kepada pengajar. Pada perangkat bersama atau milik sekolah, orang berikutnya akan melihat kemajuan ini: pilih “Lupakan kemajuan di perangkat ini” setelah selesai.',
   },
   ja: {
+    'meta.description': '空間・時間・運動をめぐるインタラクティブな物理実験。',
     'app.brand.homeLabel': 'Physica ホーム',
     'teacherGuide.learningEffectivenessLink': '学習効果に関するガイド',
     'app.navigation.main': 'メインナビゲーション',

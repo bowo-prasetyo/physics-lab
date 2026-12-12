@@ -7,15 +7,24 @@
     <meta name="theme-color" content="#142b4a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Physica</title>
+    <!-- One address per language, for search engines (docs/product/FAMILY.md, principle 6; src/i18n/locales.ts). -->
+    <link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/physics-lab/?lang=en" />
+    <link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/physics-lab/?lang=id" />
+    <link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/physics-lab/?lang=ja" />
+    <link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/physics-lab/" />
     <script>
       (() => {
         const supported = ['en', 'id', 'ja']
-        let locale = null
-        try {
-          const stored = localStorage.getItem('physica-locale')
-          if (supported.includes(stored)) locale = stored
-        } catch {
-          // Browser language detection remains available when storage is disabled.
+        // The same order as initialLocale (src/i18n/locales.ts): the address's ?lang=, the saved choice, the browser.
+        const fromAddress = new URLSearchParams(location.search).get('lang')
+        let locale = supported.includes(fromAddress) ? fromAddress : null
+        if (!locale) {
+          try {
+            const stored = localStorage.getItem('physica-locale')
+            if (supported.includes(stored)) locale = stored
+          } catch {
+            // Browser language detection remains available when storage is disabled.
+          }
         }
         if (!locale) {
           const languages = navigator.languages?.length ? navigator.languages : [navigator.language]

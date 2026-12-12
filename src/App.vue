@@ -4,7 +4,7 @@ import LevelSwitcher from '@/components/LevelSwitcher.vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 import ExperimentNavigation from '@/components/ExperimentNavigation.vue'
 import { useLocale } from '@/composables/useLocale'
-import { INSTRUMENTS_NAME, INSTRUMENTS_URL, QUANTICA_NAME, QUANTICA_URL, SISTER_APP_NAME, sisterAppUrl } from '@/family'
+import { INSTRUMENTS_NAME, INSTRUMENTS_URL, QUANTICA_NAME, quanticaUrl, SISTER_APP_NAME, sisterAppUrl } from '@/family'
 
 const { t, locale } = useLocale()
 const logo = `${import.meta.env.BASE_URL}physica-logo.svg`
@@ -36,7 +36,7 @@ const logo = `${import.meta.env.BASE_URL}physica-logo.svg`
         · {{ t('app.footer.sisters') }}
         <a :href="sisterAppUrl(locale)">{{ t('app.footer.glassQubit').replace('{name}', SISTER_APP_NAME) }}</a>
         ·
-        <a :href="QUANTICA_URL">{{ t('app.footer.quantica').replace('{name}', QUANTICA_NAME) }}</a>
+        <a :href="quanticaUrl(locale)">{{ t('app.footer.quantica').replace('{name}', QUANTICA_NAME) }}</a>
       </span>
       <span class="instruments">
         ·
