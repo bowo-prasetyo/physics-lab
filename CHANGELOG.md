@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's comparison with QuVis
+
+- **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now compares QuVis with Quantica** on how each guides the learner, handles random outcomes and treats interpretation, from the full texts of three QuVis papers, with Table 1 and the reference list to match. It records one gap the comparison found in Quantica: two pages can show the model's expected distribution before the evidence decides the prediction. It reports no learning outcomes for these apps and claims none. Nothing in the app changes.
+
 ### The paper's software citations
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now cites Quirk and IBM Quantum Composer** in Section 2, its Table 1 and the reference list, in place of a placeholder. Quirk is cited by its source repository and release, and IBM Quantum Composer by its address and IBM's documentation, with the date accessed; neither has a DOI. Section 2 now says what each tool is for, as its own documentation describes it. The family document's citation still waits for archived versions. Nothing in the app changes.
