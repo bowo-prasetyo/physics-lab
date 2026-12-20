@@ -27,7 +27,7 @@ The introduction argues that simulations make it easy to watch without predictin
 
 ## 2 Related work
 
-The closest neighbours each share one feature with this family, but none enforces prediction, labels result kinds and decides statistical predictions together. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#2-related-work), with a reference list checked against Crossref; the table below was its plan. The detailed comparison with QuVis is still to be made.
+The closest neighbours each share one feature with this family, but none enforces prediction, labels result kinds and decides statistical predictions together. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#2-related-work), with a reference list checked against Crossref; the table below was its plan. The detailed comparison with QuVis is drafted there too.
 
 | Work | Overlaps with | How this family differs |
 | --- | --- | --- |
@@ -173,7 +173,8 @@ The conclusion restates the four principles as rules other developers can adopt.
 - [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.
 - [ ] Authorship and any conflicts of interest.
 - [ ] Check each summary of another work's findings in Section 2 against the full text. Done against the published abstracts (December 2026), which corrected several summaries; White and Gunstone (1992) and Sokoloff and Thornton (1997) still rest on a book description and a conference abstract.
-- [ ] Make the detailed comparison with QuVis in Section 2.
+- [x] Make the detailed comparison with QuVis in Section 2. Done from the full texts of three QuVis papers (2014, 2015, 2017), on guidance, random outcomes and interpretation; the current simulations were not examined.
+- [ ] Quantica's double-slit and measurement-uncertainty pages can show the model's expected distribution from the first event, before the evidence decides the prediction it bears on. Found in the QuVis comparison; Section 2 says so. Decide whether to hold it back until the evidence is in, as the explanation is.
 - [x] Add software citations for Quirk and IBM Quantum Composer. Done: Quirk by its source repository and release, IBM Quantum Composer by its address and IBM's guide, with the date accessed; neither has a DOI.
 - [ ] Cite the family document by archived version, once the apps are archived.
 - [x] Make Figures 1 to 4. Done in [`figures/`](figures/), from the apps' main branches in December 2026; remake them from the archived versions the paper cites.
