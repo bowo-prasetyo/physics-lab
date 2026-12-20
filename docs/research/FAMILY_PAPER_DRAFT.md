@@ -452,14 +452,14 @@ These rules cost little to state, but they are easily lost as an app grows. Writ
 
 Whether the design helps learners is not known. No learner has yet been studied using any of the apps, and this paper claims no learning gains. The next step is the classroom study in Section 7: a comparison with an established simulation or demonstration, measured with established instruments, in Indonesian and Japanese classrooms as well as English-speaking ones, with items aimed at each of the four rules.
 
-### Figures (planned)
+### Figures
 
-The figures are still to be made from the apps as they are in the version the paper cites:
+The figures are in [`figures/`](figures/), with a note on how each was made and from which version of each app.
 
-- **Figure 1.** A prediction before and after its run in each app: a prediction card in Physica and Quantica, and a lesson's prediction step in Glass Qubit (Section 3).
-- **Figure 2.** The parts of an experiment page in order, with the point where the explanation unlocks marked (Section 4.1).
-- **Figure 3.** The number of events needed against the gap between the predicted and the nearest alternative probability, with the 4 and 54 examples marked (Section 4.2).
-- **Figure 4.** The Bell test page's Meaning section with its four labels (Section 4.4).
+- **Figure 1** ([`figure-1-prediction-stages.png`](figures/figure-1-prediction-stages.png)). One prediction in each app, in three stages: predicting, waiting for the evidence, and after it. Physica's *Circular motion and orbits* card; Quantica's Stern–Gerlach card, which says after 10 of 20 atoms that nothing is yet known about the prediction; and Glass Qubit's *Superposition* lesson, whose verdict appears only after "Show me" (Sections 3, 4.1 and 4.2).
+- **Figure 2** ([`figure-2-page-parts.svg`](figures/figure-2-page-parts.svg)). The parts of an experiment page in order, with the point where the explanation unlocks, and the shorter order of a Glass Qubit lesson (Section 4.1).
+- **Figure 3** ([`figure-3-events-needed.svg`](figures/figure-3-events-needed.svg)). The number of events needed to tell a predicted probability of 0.5 from an alternative, against the gap between them, computed with Quantica's own rule, with the 4 and 54 examples and the Stern–Gerlach page's floor of 20 atoms marked (Section 4.2).
+- **Figure 4** ([`figure-4-bell-meaning.png`](figures/figure-4-bell-meaning.png)). The Meaning section of Quantica's Bell test page, with its four kinds of statement (Section 4.4).
 
 ## References
 
