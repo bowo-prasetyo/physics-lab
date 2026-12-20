@@ -67,6 +67,7 @@ Every experiment page has the same five parts: phenomenon, predict, experiment, 
 
 - **Justify with:** predict–observe–explain and interactive lecture demonstrations (Section 2).
 - **Show:** the gating rule, and the layout test that checks every page has the same sections in the same order.
+- Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#41-predict-then-evidence).
 
 ### 4.2 Statistical evidence decides statistical predictions
 
@@ -165,6 +166,7 @@ The conclusion restates the four principles as rules other developers can adopt.
 **Open questions for the authors**
 
 - [x] One family paper, or a paper per app? Decided: one family paper. Sections 4.2 to 4.4 remain its main contribution.
+- [ ] Glass Qubit marks a prediction and shows the lesson's result as soon as the learner predicts, before the evidence. Bring it into line with the family's principle 3 before submission, or report the difference?
 - [ ] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first?
 - [ ] Who will do an independent expert review of the physics before submission?
 - [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.

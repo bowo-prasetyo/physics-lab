@@ -2,6 +2,53 @@
 
 > Status: **working draft**, December 2026. Sections are drafted one at a time against [the outline](FAMILY_PAPER_OUTLINE.md); sections not yet drafted are listed there. The draft reports no learning outcomes and claims none (house rule: *claim nothing unmeasured*). Citations marked `[ref: …]` are placeholders still to be looked up and checked. Code paths refer to the [Quantica repository](https://github.com/bowo-prasetyo/quantum-mechanics); numbers are as they were in December 2026.
 
+## 4.1 Predict, then evidence
+
+The oldest of the four principles is also the simplest: a learner commits to a prediction before seeing the result, and the explanation comes only after the evidence. This is the predict–observe–explain sequence [ref: White and Gunstone] that interactive lecture demonstrations brought into physics classrooms [ref: Sokoloff and Thornton]. A simulation makes it easy to skip the first step. The learner can move a slider, watch what happens and read the explanation without ever having expected anything, so the surprise that makes the observation informative never happens. In Physica and Quantica the software itself holds the order.
+
+### The cycle on every page
+
+Every experiment page in Physica and Quantica has the same parts in the same order: the phenomenon, *Predict*, *Experiment*, *Mathematics* and *Meaning*. *Mathematics* and *Meaning* start collapsed, so the page leads with the question. A layout test fails if any page breaks this order. In Physica it also fails if any explanation, such as a background note, sits anywhere but inside *Meaning*, after the evidence.
+
+### The prediction card
+
+Predictions are made on a prediction card that every experiment shares. Each card moves through three stages, which it shows at its top: predict, observe and explain.
+
+1. **Predict.** The learner chooses one option and presses "Lock in my prediction".
+2. **Observe.** The card repeats the prediction and says what to do to test it, under the label "Now test it". If the learner is running the experiment but not yet in the way that tests this prediction, the card can add a hint, for example "Choose one magnet to test this prediction."
+3. **Explain.** Once the evidence is in, the card says whether the observation matches the prediction, states what was observed, and gives the explanation. The learner may then predict again.
+
+Each prediction carries a test that decides when its evidence is in: a function of the runs the learner has made. For a deterministic experiment, one run of the right kind is enough. For a statistical one, the test also counts events, as Section 4.2 describes. The explanation is shown only when the learner has committed a prediction *and* the test is satisfied.
+
+This enforces one order strictly: evidence before explanation. It asks for, but does not enforce, prediction before running. A learner who runs the experiment first and commits afterwards sees the explanation as soon as they commit. The paper should state this plainly. Forcing the other order would mean locking the experiment until every prediction on the page was made, which would also block the open exploration that the *Experiment* section invites.
+
+### Wrong options are real misconceptions
+
+The options are written so that each wrong option is a view a learner might really hold. Physica's house rules say so directly: "Three credible options beat four with fillers." In Quantica's first Stern–Gerlach prediction, the options are two spots, one long smear, and a single spot in the middle. The smear is what a classical magnetic moment would produce, and what Gerlach and Stern set out to test. A learner who predicts the smear is therefore wrong in a historically meaningful way, and the explanation can say why.
+
+### Levels add predictions
+
+Each app has three levels: Beginner, Intermediate and Advanced. They differ in mathematical depth, not in topic. A higher level shows the predictions of the lower levels and adds its own; no topic is hidden at a lower level.
+
+| App | Experiments | First shown at Beginner | At Intermediate | At Advanced | Total |
+| --- | --- | --- | --- | --- | --- |
+| Physica | 15 | 39 | 38 | 32 | 109 |
+| Quantica | 10 | 28 | 17 | 8 | 53 |
+
+In Physica a test requires every experiment to have at least one prediction that first appears at each level. It was added after one experiment, *Force, mass and acceleration*, was found to have only Beginner predictions, so that its higher levels added mathematics but nothing to test. Quantica has no such test yet, and three of its ten experiments (photoelectric effect, double slit, wave-packet evolution) add no Advanced prediction.
+
+### What the prediction unlocks
+
+In Physica the prediction cycle also gates practice. A step of the learning path unlocks its concept questions, graph questions and numerical problems only after the learner has tested a prediction in that step's experiment. The practice gives feedback but is never scored, and the chapter review at the end of each chapter keeps no score either. The record that a prediction was tested stays in page memory unless the learner opts in to remembering it on their own device.
+
+### Glass Qubit differs
+
+Glass Qubit's 25 lessons each begin with a prediction, and the learner's first prediction for each lesson is recorded in a tally. The family's shared principles say that "the explanation comes after the evidence". In Glass Qubit's lesson page, though, the moment the learner picks an option, it is marked right or wrong and the lesson's result card ("What happened") is shown, before the learner has run the lesson's steps. Glass Qubit's lessons do check their results against the simulator (Section 5), but the order on the page is prediction, then answer, then evidence. The paper should report this as it stands. Bringing Glass Qubit into line with the other two apps is a product decision for its owner, and may be made before submission.
+
+### What the cycle is designed to do
+
+The cycle is designed to make every observation answer a question the learner has already committed to, and to make every explanation follow evidence the learner has seen. Whether this produces the learning gains reported for predict–observe–explain in classrooms [ref: e.g. Crouch, Fagen, Callan and Mazur 2004, on predictions before demonstrations] is not established for these apps. The planned study (Section 7) is designed to start answering that.
+
 ## 4.2 Statistical evidence decides statistical predictions
 
 Quantum outcomes are random, and this creates a difficulty for any learning design built on prediction. In a deterministic experiment, one run settles a prediction: a cart either accelerates or it does not. In a quantum experiment, one run is a single random event, and a short run of events can easily look like support for a wrong prediction or evidence against a right one. A learner who predicts "about half the atoms go up" and sees seven of ten go up may conclude that the prediction failed. Another who predicts "all of them go up" and sees the first four go up may conclude that it succeeded. If the software then reveals the explanation, it has endorsed a conclusion that the evidence does not support. Predict–observe–explain sequences [ref: White and Gunstone] assume that the observation is informative; with random outcomes, that is true only for a large enough sample.
