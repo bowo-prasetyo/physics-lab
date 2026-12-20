@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's software citations
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now cites Quirk and IBM Quantum Composer** in Section 2, its Table 1 and the reference list, in place of a placeholder. Quirk is cited by its source repository and release, and IBM Quantum Composer by its address and IBM's documentation, with the date accessed; neither has a DOI. Section 2 now says what each tool is for, as its own documentation describes it. The family document's citation still waits for archived versions. Nothing in the app changes.
+
 ### The paper's figures
 
 - **[docs/research/figures/](docs/research/figures/) holds Figures 1 to 4 of the family paper:** screenshots of one prediction in each app in three stages, a diagram of the page's parts and where the explanation unlocks, a plot of the events needed to decide a prediction computed with Quantica's own rule, and the Bell test page's Meaning section. A note records how each was made and from which commit of each app. Nothing in the app changes.
