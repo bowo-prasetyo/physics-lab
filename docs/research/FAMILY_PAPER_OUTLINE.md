@@ -115,7 +115,7 @@ Two kinds of automated test run on every change. One checks the physics; the oth
 
 ## 6 Languages, privacy and access
 
-This is a short section, about 600 words. It covers the choices that make the apps usable in schools outside the English-speaking world.
+This is a short section, about 600 words. It covers the choices that make the apps usable in schools outside the English-speaking world. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#6-languages-privacy-and-access); the notes below were its plan.
 
 - **Three complete languages.** Every word a learner reads or hears is in English, Bahasa Indonesia and Japanese, including accessible labels. Every page has its own address in each language.
 - **Formulas hold symbols, not words.** A formula reads the same in every language; the translated text beside it defines each symbol. This is a small, reusable rule worth stating for other multilingual projects.

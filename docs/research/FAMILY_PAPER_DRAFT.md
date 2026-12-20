@@ -299,3 +299,39 @@ The rule that claims must match evidence also covers the project's own process. 
 ### What the tests do not establish
 
 Passing tests show that the code agrees with specified equations, limits, benchmarks and published values. They do not show that the chosen model describes the real system, and they are not expert review. Physica's validation policy says so in its first paragraph. The tests were also written by the same people who wrote the apps, so they share the authors' understanding, including any misunderstanding. An independent review of the physics by a physicist outside the project would address this, and could be reported here if it is done before submission. No such review has been done yet.
+
+## 6 Languages, privacy and access
+
+The apps are meant for schools and self-learners well beyond the English-speaking world. This section describes the choices that make that possible. Each is a principle in the family document, and most are checked by tests.
+
+### Three complete languages
+
+All three apps run in English, Bahasa Indonesia and Japanese. Every word a learner reads or hears is translated, including the labels that screen readers announce. Accessible labels are built from translated templates with slots, never by joining translated words with English ones such as "versus". Physica and Quantica check this twice: an audit of the source fails on English left in a template, and an audit of every rendered page in Indonesian and Japanese fails on English that reaches the learner. Glass Qubit's tests check that each translation has the same keys and markup as the English text, and render the app in a generated pseudo-language, in which any text that bypasses translation stands out.
+
+Every page has an address in each language. Physica and Quantica write each page in each language as a separate file when they build, so a search engine finds every page in every language; Glass Qubit, a single page, names the language with `?lang=ja`. All three apps read `?lang=`, so a link between them carries the learner's language.
+
+For Quantica and Glass Qubit, Indonesian and Japanese glossaries fix how each physics term is translated. Quantica's tests read its glossaries and fail when a translation renders a listed term differently. Physica has no glossary yet.
+
+### Formulas hold symbols, not words
+
+A formula reads the same in every language. It holds symbols, numbers with English digits and international unit symbols, and the translated sentence beside it defines each symbol ("where *f*ₑ is the emitted frequency"). A word inside a formula either becomes a symbol or moves into the sentence. Standard abbreviations that Indonesian and Japanese texts also write unchanged, such as GR, may stay. Physica and Quantica each keep a short list of the unit symbols, abbreviations and operator names they use, and a test reads every TeX formula in the source and fails on any other word. The rule costs little and suits any multilingual project that writes mathematics.
+
+### Numbers come in three kinds
+
+Text a learner reads uses the language's number format. A link's parameters are data and keep plain digits (8848, not 8,848), so a shared link works whatever the language of the person who opens it. TeX also keeps English digits. Physica and Quantica each have a test that checks share links and mathematics in every language.
+
+### Privacy
+
+None of the apps has accounts, tracking or analytics, and nothing about a learner is ever sent anywhere. Each app keeps what it needs in the browser, and no more:
+
+- **Physica** keeps the learner's progress, the experiments they have explored, for the session only. The learner may opt in to remembering it on their device.
+- **Glass Qubit** does the same with its tally of first predictions.
+- **Quantica** stores only the chosen language, theme and level. Predictions and runs are gone when the page closes.
+
+Whenever remembering is on, the app shows a visible "Forget progress on this device" control and a note that on a shared or school device the next person will see the progress. Practice answers stay in page memory, and Physica's practice is never scored.
+
+This choice also limits research. The apps collect nothing that a study could analyse. Physica's anonymous assessment pilot is the one exception, and it exports only aggregate results. The study in Section 7 therefore has to gather its data outside the apps, with the consent that requires.
+
+### Access
+
+The apps are free, need no installation, and are static pages that any modern browser can open. They work from the keyboard, give text descriptions for visual results, and never use colour alone to carry meaning. Physica's and Quantica's browser tests run automated accessibility checks (axe, with the WCAG 2.1 A and AA rules) on every experiment page. Glass Qubit's browser tests check that text contrast meets WCAG AA (at least 4.5:1) and that every action is announced to screen readers together with the outcome it leaves. Automated checks catch only some barriers. The repositories record no testing with learners who use assistive technology, and the paper should say so.
