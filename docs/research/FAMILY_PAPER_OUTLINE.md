@@ -83,7 +83,7 @@ For whole distributions, Quantica uses a χ² test with a power condition instea
 
 ### 4.3 Saying what kind of result it is
 
-Every Quantica view says which of four kinds its result is: published measurement, exact model, numerical model or simulated sample. A simulation is never presented as a measurement. Where real data exist, the page shows it with its source and uncertainty. Examples are Millikan's photoelectric measurements, and the Davisson–Germer and C₆₀ interference data on the double-slit page.
+Every Quantica view says which of four kinds its result is: published measurement, exact model, numerical model or simulated sample. A simulation is never presented as a measurement. Where real data exist, the page shows it with its source and uncertainty. Examples are Millikan's photoelectric measurements, and the Davisson–Germer and C₆₀ interference data on the double-slit page. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#43-saying-what-kind-of-result-it-is).
 
 ### 4.4 Four kinds of Meaning
 
@@ -130,7 +130,7 @@ The main limitation is that no learner has yet been studied using any of the app
 - **No learner data.** Physica's in-app [assessment pilot](../product/ASSESSMENT_PILOT_PLAN.md) is ready but has not run.
 - **The authors are also the designers.** The design rationale is not independent review.
 - **Tests check agreement, not truth.** They show agreement with specified models, not expert endorsement.
-- **Uneven scope.** Glass Qubit follows the same principles but uses a different codebase and has no Meaning section or result labels. Quantica's hydrogen atom experiment is still planned.
+- **Uneven scope.** Only Quantica labels each result's kind; Physica and Glass Qubit do not yet. Glass Qubit also uses a different codebase and has no Meaning section. Quantica's hydrogen atom experiment is still planned.
 
 **Planned study** (describe it, without results)
 
@@ -153,7 +153,9 @@ The conclusion restates the four principles as rules other developers can adopt.
 | Figure 2 | The five-part cycle with the unlock gate marked | 4.1 |
 | Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 4 and 54 examples marked | 4.2 |
 | Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
-| Table 2 | Verification layers | 5 |
+| Table 2 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
+| Table 3 | The four kinds of result and their labels | 4.3 |
+| Table 4 | Verification layers | 5 |
 
 **Open questions for the authors**
 
