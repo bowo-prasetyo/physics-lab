@@ -154,7 +154,7 @@ The conclusion restates the four principles as rules other developers can adopt.
 | --- | --- | --- |
 | Table 1 | The closest neighbours, and how this family differs | 2 |
 | Table 2 | The three apps compared | 3 |
-| Figure 1 | A prediction before and after its run in each app (a card in Physica and Quantica, a lesson's prediction step in Glass Qubit) | 3 |
+| Figure 1 | One prediction in each app, in three stages: predicting, waiting for the evidence, and after it | 3 |
 | Figure 2 | The parts of an experiment page in order, with the point where the explanation unlocks marked | 4.1 |
 | Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 4 and 54 examples marked | 4.2 |
 | Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
@@ -175,4 +175,4 @@ The conclusion restates the four principles as rules other developers can adopt.
 - [ ] Check each summary of another work's findings in Section 2 against the full text. Done against the published abstracts (December 2026), which corrected several summaries; White and Gunstone (1992) and Sokoloff and Thornton (1997) still rest on a book description and a conference abstract.
 - [ ] Make the detailed comparison with QuVis in Section 2.
 - [ ] Add software citations for Quirk and IBM Quantum Composer, and cite the family document by archived version.
-- [ ] Make Figures 1 to 4.
+- [x] Make Figures 1 to 4. Done in [`figures/`](figures/), from the apps' main branches in December 2026; remake them from the archived versions the paper cites.

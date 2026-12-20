@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's figures
+
+- **[docs/research/figures/](docs/research/figures/) holds Figures 1 to 4 of the family paper:** screenshots of one prediction in each app in three stages, a diagram of the page's parts and where the explanation unlocks, a plot of the events needed to decide a prediction computed with Quantica's own rule, and the Bell test page's Meaning section. A note records how each was made and from which commit of each app. Nothing in the app changes.
+
 ### The paper's summaries of other work
 
 - **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now summarises each cited work as its published abstract does.** Several summaries said more than the abstracts support and are corrected (PhET's guidance, QuVis's topics, the review findings, Styer's list, Ayene et al.'s categories, Baily and Finkelstein's findings), and the matching sentences in Sections 1 and 4.2 now cite what supports them. The draft says the check was against abstracts, not yet full texts. It reports no learning outcomes for these apps and claims none. Nothing in the app changes.
