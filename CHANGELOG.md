@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### A paper outline for the three apps
+
+- **[docs/research/FAMILY_PAPER_OUTLINE.md](docs/research/FAMILY_PAPER_OUTLINE.md) plans one design paper about Physica, Quantica and Glass Qubit:** its four design principles, how they are verified, and the classroom study that would test them. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### Instruments in the learner's language
 
 - **The footer's link to Instruments opens it in the learner's language,** now that the page has an Indonesian and a Japanese version: `…/projects/id/` and `…/projects/ja/`, and `…/projects/` in English. It still carries no tracking or query parameters. The [family document](docs/product/FAMILY.md) says so, with the same text as in Quantica and Glass Qubit. `src/family.test.ts` checks the address in every language.
