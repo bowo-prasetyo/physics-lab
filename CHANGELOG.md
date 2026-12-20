@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 4.4
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 4.4,** on how Quantica marks each statement in its *Meaning* sections as an observation, a prediction, a postulate or an interpretation. It covers what the test checks and the limits of its word lists, and compares Physica's simpler form. The outline links to it and adds the matching questions to the planned study. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 4.3
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 4.3,** on how Quantica labels every result as a published measurement, an exact model, a numerical model or a simulated sample, and how its published values are checked against the originals. It notes that Physica and Glass Qubit do not yet carry the labels, and the outline's limitations say the same. It reports no learning outcomes and claims none. Nothing in the app changes.
