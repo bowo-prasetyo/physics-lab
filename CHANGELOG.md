@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's first drafted section
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) drafts Section 4.2 of the family paper,** on how Quantica decides predictions about random outcomes: the two decision rules, how each experiment checks its rule by seeded simulation, and the double-slit margin that check led to. The outline links to it. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### A paper outline for the three apps
 
 - **[docs/research/FAMILY_PAPER_OUTLINE.md](docs/research/FAMILY_PAPER_OUTLINE.md) plans one design paper about Physica, Quantica and Glass Qubit:** its four design principles, how they are verified, and the classroom study that would test them. It reports no learning outcomes and claims none. Nothing in the app changes.
