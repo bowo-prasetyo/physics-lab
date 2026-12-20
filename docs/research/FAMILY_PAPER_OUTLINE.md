@@ -126,7 +126,7 @@ This is a short section, about 600 words. It covers the choices that make the ap
 
 ## 7 Limitations and planned evaluation
 
-The main limitation is that no learner has yet been studied using any of the apps, so the paper makes no claim about learning. State this in the abstract, here and in the conclusion.
+The main limitation is that no learner has yet been studied using any of the apps, so the paper makes no claim about learning. State this in the abstract, here and in the conclusion. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#7-limitations-and-planned-evaluation); the notes below were its plan.
 
 **Limitations to state**
 

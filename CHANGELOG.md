@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 7
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 7, Limitations and planned evaluation:** no learner data, the designers describing their own design, rules enforced only in part, the family's unevenness, and a planned study with a comparison group, established instruments, three languages, an item for each design principle, and ethics approval. It reports no learning outcomes and claims none, and says no study has been run. Nothing in the app changes.
+
 ### The paper's Section 6
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 6, Languages, privacy and access:** the three complete languages and their addresses, glossaries, symbols-only formulas, the three kinds of number, what each app keeps in the browser, and which accessibility checks run. It says what the privacy choice means for research, and that no testing with learners who use assistive technology is recorded. It reports no learning outcomes and claims none. Nothing in the app changes.

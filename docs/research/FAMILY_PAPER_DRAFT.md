@@ -335,3 +335,38 @@ This choice also limits research. The apps collect nothing that a study could an
 ### Access
 
 The apps are free, need no installation, and are static pages that any modern browser can open. They work from the keyboard, give text descriptions for visual results, and never use colour alone to carry meaning. Physica's and Quantica's browser tests run automated accessibility checks (axe, with the WCAG 2.1 A and AA rules) on every experiment page. Glass Qubit's browser tests check that text contrast meets WCAG AA (at least 4.5:1) and that every action is announced to screen readers together with the outcome it leaves. Automated checks catch only some barriers. The repositories record no testing with learners who use assistive technology, and the paper should say so.
+
+## 7 Limitations and planned evaluation
+
+The main limitation is simple: no learner has yet been studied using any of the three apps. This paper therefore makes no claim that they improve learning. It describes what the apps are designed to do and how the design is checked, and this section sets out the study that would test the design.
+
+### Limitations
+
+**No learner data.** Physica has an in-app assessment pilot, with items, a scoring rubric and an export of aggregate results, but it has not yet been run with a class. Quantica and Glass Qubit have no assessment of their own. Nothing in Sections 3 to 6 is evidence of learning.
+
+**The designers describe their own design.** The authors built the apps and wrote this paper, so the rationale in Section 4 is the designers' account, not an independent evaluation. The same holds for the tests (Section 5): they were written by the people who wrote the code, and agree with the models the authors specified. They are not expert review of the physics. No independent review has been done yet.
+
+**Some rules are enforced only in part.** The prediction card enforces evidence before explanation, but only asks for prediction before running: a learner who runs an experiment first and predicts afterwards sees the explanation as soon as they commit (Section 4.1). Glass Qubit's lessons hold the order more strictly, but only since December 2026. The Meaning test checks that every statement has a kind, and searches interpretations for a short list of words that present them as settled fact. It cannot judge whether a statement is honest about its kind (Section 4.4).
+
+**The family is uneven.** Only Quantica labels the kind of each result (Section 4.3). Only Quantica marks four kinds of Meaning statement; Physica uses a simpler form, and Glass Qubit has no Meaning section. Physica has a test that every experiment adds predictions at each level; Quantica does not, and three of its experiments add no Advanced prediction (Section 4.1). Glass Qubit is built differently from the other two and shares no code with them.
+
+**The apps are at different stages.** Physica and Glass Qubit are live. Quantica is not yet released, and one of its planned experiments, the hydrogen atom, is not yet built. Counts in this paper are as they were in December 2026.
+
+### Planned evaluation
+
+The study below is a plan. It has not been run, and no results are reported.
+
+**Design.** A pre-test and post-test with a comparison group: classes that meet the same topic through another simulation without the enforced cycle, such as a PhET simulation [ref: PhET], or through a standard teacher demonstration. Classes, not individual learners, would be assigned to each condition, and the analysis would take that clustering into account. A delayed post-test, two to four weeks later, would show whether any difference lasts.
+
+**Instruments.** Established instruments rather than new items: selected items of the Force Concept Inventory [ref: Hestenes, Wells and Swackhamer 1992] for Physica's *Force, mass and acceleration* and *Force Lab*; the Relativity Concept Inventory [ref: Aslanides and Savage 2013] for *Length contraction*; and the Quantum Mechanics Conceptual Survey [ref: McKagan, Perkins and Wieman 2010] for Quantica. Physica's pilot uses five new items per session: two before the experiment, two parallel items after it and one in a changed context, with a facilitator-scored written explanation. These have not been validated and would be kept only as a secondary measure.
+
+**Setting.** Indonesian and Japanese classrooms as well as English-speaking ones. The three complete languages (Section 6) make this possible. They also make it a test of the translations: results that differ sharply between languages would point to the translation before the physics.
+
+**Questions for the design principles.** Beyond overall gains, the study would include items aimed at each principle:
+
+- **Statistical evidence (Section 4.2).** After a statistical experiment, learners are shown the result of one short run and asked what it shows. Do learners who had to wait for enough events judge it differently from those who did not? Classroom observation or short interviews would show how learners experience the wait.
+- **Result labels (Section 4.3).** Do learners notice the labels? Asked whether a simulated pattern is evidence for the model that produced it, do they answer differently from the comparison group?
+- **Kinds of Meaning statement (Section 4.4).** Can learners sort statements from an experiment they have not used into observation, prediction, postulate and interpretation?
+- **Predict, then evidence (Section 4.1).** How often do learners run an experiment before predicting, which the card permits? Since the apps record nothing, this would be observed, not logged.
+
+**Ethics and privacy.** Each setting would need the approval it requires: from the school, from guardians, or from a research ethics committee. Participation would be voluntary and anonymous. The apps send nothing about a learner (Section 6), so all data would be collected on paper or in the pilot's aggregate export, with the consent the setting requires. The pilot's own acknowledgement screen does not replace that approval.
