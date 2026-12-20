@@ -42,7 +42,7 @@ Also to cite: research on quantum misconceptions (for example, uncertainty seen 
 
 ## 3 The three apps
 
-The three apps share an audience and a method but follow separate subjects, each along one thread. They share no code. All are aimed at high-school and first-year university learners, self-learners and their teachers. See [the family document](../product/FAMILY.md).
+The three apps share an audience and a method but follow separate subjects, each along one thread. They share no code. All are aimed at high-school and first-year university learners, self-learners and their teachers. See [the family document](../product/FAMILY.md). Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#3-the-three-apps), with Table 1 and the running example.
 
 | | Physica | Quantica | Glass Qubit |
 | --- | --- | --- | --- |
