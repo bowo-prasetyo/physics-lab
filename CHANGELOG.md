@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 6
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 6, Languages, privacy and access:** the three complete languages and their addresses, glossaries, symbols-only formulas, the three kinds of number, what each app keeps in the browser, and which accessibility checks run. It says what the privacy choice means for research, and that no testing with learners who use assistive technology is recorded. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 3
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 3, The three apps:** what each app covers, the kind of evidence it gives and how it is built (Table 1), where Quantica's and Glass Qubit's subjects meet, and the Stern–Gerlach page as the running example for Section 4. The outline links to it. It reports no learning outcomes and claims none. Nothing in the app changes.
