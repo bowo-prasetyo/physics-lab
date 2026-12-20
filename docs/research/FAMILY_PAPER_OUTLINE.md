@@ -1,0 +1,164 @@
+# Paper outline: design principles of the Physica, Quantica and Glass Qubit family
+
+> Status: **draft outline**, December 2026. It plans a design paper about the three sister apps. It reports no learning outcomes and claims none (house rule: *claim nothing unmeasured*). Decided: one family paper, not a paper per app.
+
+This is a design paper: it describes and justifies the apps and reports no learning outcomes. Target *Physics Education* (IOP) or the *European Journal of Physics*, about 6,000 words; a shorter version could go to the PERC or GIREP proceedings.
+
+**Working title:** Predict before you see: design principles for a family of open, trilingual physics learning apps, from space and time to quantum measurement
+
+**Draft abstract (about 180 words).** We describe three free, browser-based learning apps that share one set of design principles. Physica covers space, time and motion, from pendulum clocks to relativity and cosmology (15 experiments). Quantica covers the foundations of quantum physics, from the photoelectric effect to the Bell test (10 experiments built). Glass Qubit teaches how a quantum computer works with one to three qubits. In every experiment the learner commits to a prediction before running it, and its explanation stays locked until a run has tested it. For random quantum outcomes, each prediction declares how many events decide it, so one lucky run cannot settle it. Every result is labelled as a published measurement, an exact model, a numerical model or a simulated sample. Interpretive claims are marked as observation, prediction, postulate or interpretation. These rules are enforced by automated tests, alongside tests that validate the physics against exact solutions. All three apps run in English, Indonesian and Japanese, without accounts or tracking. We report the design and its verification, not learning gains, and outline the classroom study that would test them.
+
+Counts in this outline (experiments, lessons, test files) are as they were in December 2026; the code is the source for today's numbers.
+
+## 1 Introduction
+
+The introduction argues that simulations make it easy to watch without predicting, and to mistake a model for a measurement. These apps are built so that neither happens by accident.
+
+1. **The problem.** Interactive simulations are widely used in physics teaching. Learners can run them without first committing to an expectation, and many do not show whether a result is data or a model.
+2. **Why it matters more in quantum physics.** Outcomes are random, so a single run can look like a confirmation or a refutation. Interpretations are contested, so a simulation's narration can teach an interpretation as fact.
+3. **What we did.** We built three apps with one shared cycle (phenomenon, predict, experiment, mathematics, meaning) and wrote the cycle's rules as automated tests.
+4. **Contributions.**
+    - A predict-first cycle that the software enforces: explanations unlock only after the run that tests them.
+    - Statistical decision rules for predictions about random outcomes.
+    - Labels for the kind of each result and the kind of each interpretive statement.
+    - Teaching rules written as automated tests, beside physics validated against exact solutions and published data.
+    - Complete delivery in three languages (English, Indonesian, Japanese), with no accounts or tracking.
+5. **What this paper does not claim.** It reports no learning gains; Section 7 sets out the study that would test them.
+
+## 2 Related work
+
+The closest neighbours each share one feature with this family, but none enforces prediction, labels result kinds and decides statistical predictions together. The section must engage each of them directly. The references below are from memory and still need to be looked up and checked.
+
+| Work | Overlaps with | How this family differs |
+| --- | --- | --- |
+| PhET Interactive Simulations (University of Colorado Boulder) | Physica: mechanics, orbits | PhET leaves predicting to the teacher; here the page requires it and gates the explanation |
+| QuVis (University of St Andrews) | Quantica: same quantum topics | Closest overlap. Compare their guided questions with prediction gating, statistical rules and Meaning labels |
+| Quirk; IBM Quantum Composer | Glass Qubit | Built for building circuits, not for a beginner's guided path with prediction before each run |
+| Predict–observe–explain (White and Gunstone) | The cycle itself | Theoretical basis; this paper implements and enforces it in software |
+| Interactive lecture demonstrations (Sokoloff and Thornton) | Prediction before a demonstration | Same idea delivered in class; here delivered by the page itself |
+| Concept inventories: Force Concept Inventory, Relativity Concept Inventory, Quantum Mechanics Conceptual Survey | Evaluation | Not a competitor: the instruments proposed for the study in Section 7 |
+
+Also to cite: research on quantum misconceptions (for example, uncertainty seen as instrument clumsiness, which Quantica's roadmap targets) and on simulations in physics teaching generally.
+
+## 3 The three apps
+
+The three apps share an audience and a method but follow separate subjects, each along one thread. They share no code. All are aimed at high-school and first-year university learners, self-learners and their teachers. See [the family document](../product/FAMILY.md).
+
+| | Physica | Quantica | Glass Qubit |
+| --- | --- | --- | --- |
+| Thread | Space, time and motion | From the failures of classical physics to the quantum description | How a quantum computer works |
+| Content | 15 experiments in 6 modules: space, time, motion, special relativity, general relativity, cosmology | 10 of 11 planned experiments in 8 modules, from the photoelectric effect to the Bell test | 25 lessons with 1, 2 and 3 qubits, up to noise and three algorithms |
+| Kind of evidence | Mostly deterministic runs, compared with published measurements | Mostly statistical: single events build distributions; seeded, replayable runs | Each lesson's result checked against the simulator |
+| Depth | Beginner, Intermediate, Advanced add mathematics to the same experiment | As Physica | Advanced views appear later in the lessons |
+| Around the experiments | Learning path with practice, teacher guide, assessment pilot | Not yet | Prediction tally |
+| Built with | Vue 3, TypeScript, Vite | Vue 3, TypeScript, Vite | Plain JavaScript modules, no build step |
+
+**Figure 1 (planned):** one screenshot per app of the same moment: a prediction card before the run, and the same card after the run, with the explanation unlocked.
+
+Use one experiment as a running example through Sections 3 and 4. The Stern–Gerlach or Bell test page suits this best, because it shows all four design features at once.
+
+## 4 Design principles
+
+This is the core of the paper: four principles, each stated, justified from the literature and shown in code. Give each about 800 words, with one figure or listing.
+
+### 4.1 Predict, then evidence
+
+Every experiment page has the same five parts: phenomenon, predict, experiment, mathematics, meaning. The learner commits to a prediction on a shared prediction card. That prediction's explanation stays locked until a run has tested it. Each level (Beginner, Intermediate, Advanced) adds predictions; none removes a topic.
+
+- **Justify with:** predict–observe–explain and interactive lecture demonstrations (Section 2).
+- **Show:** the gating rule, and the layout test that checks every page has the same sections in the same order.
+
+### 4.2 Statistical evidence decides statistical predictions
+
+This is the most original contribution, so give it the most space. A prediction about random outcomes is judged only after enough events to tell the right answer from the nearest wrong one at 95% confidence. Until then, the card says the sample is still too small. For two outcome probabilities, Quantica computes the required number of events (`eventsToDistinguish` in its `src/physics/statistics.ts`) as:
+
+$$
+n = \left\lceil \left( \frac{z\,\left(\sqrt{p_1(1-p_1)} + \sqrt{p_2(1-p_2)}\right)}{\lvert p_1 - p_2 \rvert} \right)^{2} \right\rceil, \qquad z = 1.96
+$$
+
+For whole distributions, Quantica uses a χ² test with a power condition instead.
+
+- **Worked example for the paper:** telling 50% from 100% takes 4 events; telling 50% from 25% takes 54. The number of events depends on how close the wrong answers are.
+- **Also discuss:** runs are seeded, so a learner can share and replay the exact sample. And why this rule matters for teaching: it shows learners that a single run decides nothing.
+
+### 4.3 Saying what kind of result it is
+
+Every Quantica view says which of four kinds its result is: published measurement, exact model, numerical model or simulated sample. A simulation is never presented as a measurement. Where real data exist, the page shows it with its source and uncertainty. Examples are Millikan's photoelectric measurements, and the Davisson–Germer and C₆₀ interference data on the double-slit page.
+
+### 4.4 Four kinds of Meaning
+
+Every statement in a Quantica *Meaning* section is labelled observation, prediction, postulate or interpretation. A test checks that each section has at least one observation and one prediction. No interpretation may be written as settled fact. Physica's simpler form separates evidence, theory and interpretation.
+
+- **Justify with:** students' difficulty separating quantum formalism from interpretation.
+- **Show:** the Bell test page's Meaning section (Figure 4, planned).
+
+## 5 Verification
+
+Two kinds of automated test run on every change. One checks the physics; the other checks that the teaching rules are followed. Physica has 96 test files, Quantica 86 and Glass Qubit 20. Report the number of test cases from a run at submission time.
+
+| Layer | What a test checks | Example |
+| --- | --- | --- |
+| Input domain | A model rejects inputs outside its stated range instead of returning a plausible-looking number | Policy in both scientific validation documents |
+| Exact limits | Special cases with known answers | Zero speed, weak field, circular orbit, matter-only expansion |
+| Independent benchmarks | Agreement with textbook values or a separate numerical method | Numerical orbits against exact solutions |
+| Conservation | Invariants hold across inputs | Momentum and energy; the spacetime interval |
+| Published data | Each empirical value has a recorded source and uncertainty | Millikan's stopping voltages; work functions |
+| Teaching rules | The design principles of Section 4 hold on every page | Page layout; coverage claims tied to predictions; Meaning labels |
+| Language | No English is left in any page in Indonesian or Japanese, accessible labels included | Static and runtime localisation audits |
+
+**Point to make:** most educational software tests its code. These apps also test their teaching claims. For example, a topic counts as covered only if an experiment lets learners predict and see evidence for it.
+
+**Limit to state:** passing tests show agreement with specified equations and benchmarks. They are not expert review, as [the scientific validation policy](../product/SCIENTIFIC_VALIDATION.md) says. Expert review of the physics could be reported here if it is done before submission.
+
+## 6 Languages, privacy and access
+
+This is a short section, about 600 words. It covers the choices that make the apps usable in schools outside the English-speaking world.
+
+- **Three complete languages.** Every word a learner reads or hears is in English, Bahasa Indonesia and Japanese, including accessible labels. Every page has its own address in each language.
+- **Formulas hold symbols, not words.** A formula reads the same in every language; the translated text beside it defines each symbol. This is a small, reusable rule worth stating for other multilingual projects.
+- **Numbers follow the language, links and maths do not.** Text a learner reads uses the language's number format. Share links and TeX keep plain English digits, so a link works in any language.
+- **Glossaries.** Indonesian and Japanese term glossaries fix the physics vocabulary.
+- **Privacy.** No accounts, tracking or analytics; nothing about a learner leaves the browser. Progress is session-only unless the learner opts in, with a visible "Forget progress on this device" control. Why it matters: schools can use the apps without data-protection paperwork, which also limits what any study can collect.
+- **Access.** Free, no installation, static pages. Usable by keyboard, with screen-reader text for visual results and WCAG AA contrast.
+
+## 7 Limitations and planned evaluation
+
+The main limitation is that no learner has yet been studied using any of the apps, so the paper makes no claim about learning. State this in the abstract, here and in the conclusion.
+
+**Limitations to state**
+
+- **No learner data.** Physica's in-app [assessment pilot](../product/ASSESSMENT_PILOT_PLAN.md) is ready but has not run.
+- **The authors are also the designers.** The design rationale is not independent review.
+- **Tests check agreement, not truth.** They show agreement with specified models, not expert endorsement.
+- **Uneven scope.** Glass Qubit follows the same principles but uses a different codebase and has no Meaning section or result labels. Quantica's hydrogen atom experiment is still planned.
+
+**Planned study** (describe it, without results)
+
+1. **Design.** Pre-test and post-test with a comparison class, for example the same lesson taught with PhET or a standard demonstration.
+2. **Instruments.** Established instruments rather than new items: Force Concept Inventory items for Force Lab, the Relativity Concept Inventory for length contraction, the Quantum Mechanics Conceptual Survey for Quantica. Physica's pilot uses five new items per session; keep them only as a secondary measure.
+3. **Setting.** Indonesian and Japanese classrooms as well as English-speaking ones, which the three languages make possible.
+4. **Specific question for 4.2.** Do learners who must wait for enough events judge random results differently? Could be tested with an item on what one run shows.
+5. **Ethics and privacy.** School or ethics approval; only aggregate data, as the pilot already exports.
+
+## 8 Conclusion, figures and open questions
+
+The conclusion restates the four principles as rules other developers can adopt. It names the classroom study as the next step, and claims nothing about learning.
+
+**Figures and tables**
+
+| Item | Content | Section |
+| --- | --- | --- |
+| Table 1 | The three apps compared | 3 |
+| Figure 1 | A prediction card before and after its run, one per app | 3 |
+| Figure 2 | The five-part cycle with the unlock gate marked | 4.1 |
+| Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 4 and 54 examples marked | 4.2 |
+| Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
+| Table 2 | Verification layers | 5 |
+
+**Open questions for the authors**
+
+- [x] One family paper, or a paper per app? Decided: one family paper. Sections 4.2 to 4.4 remain its main contribution.
+- [ ] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first?
+- [ ] Who will do an independent expert review of the physics before submission?
+- [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.
+- [ ] Authorship and any conflicts of interest.
