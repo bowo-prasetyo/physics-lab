@@ -70,7 +70,7 @@ Every experiment page has the same five parts: phenomenon, predict, experiment, 
 
 ### 4.2 Statistical evidence decides statistical predictions
 
-This is the most original contribution, so give it the most space. A prediction about random outcomes is judged only after enough events to tell the right answer from the nearest wrong one at 95% confidence. Until then, the card says the sample is still too small. For two outcome probabilities, Quantica computes the required number of events (`eventsToDistinguish` in its `src/physics/statistics.ts`) as:
+This is the most original contribution, so give it the most space. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#42-statistical-evidence-decides-statistical-predictions). A prediction about random outcomes is judged only after enough events to tell the right answer from the nearest wrong one at 95% confidence. Until then, the card says the sample is still too small. For two outcome probabilities, Quantica computes the required number of events (`eventsToDistinguish` in its `src/physics/statistics.ts`) as:
 
 $$
 n = \left\lceil \left( \frac{z\,\left(\sqrt{p_1(1-p_1)} + \sqrt{p_2(1-p_2)}\right)}{\lvert p_1 - p_2 \rvert} \right)^{2} \right\rceil, \qquad z = 1.96
