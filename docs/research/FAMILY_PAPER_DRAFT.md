@@ -4,7 +4,7 @@
 
 ## 4.1 Predict, then evidence
 
-The oldest of the four principles is also the simplest: a learner commits to a prediction before seeing the result, and the explanation comes only after the evidence. This is the predict–observe–explain sequence [ref: White and Gunstone] that interactive lecture demonstrations brought into physics classrooms [ref: Sokoloff and Thornton]. A simulation makes it easy to skip the first step. The learner can move a slider, watch what happens and read the explanation without ever having expected anything, so the surprise that makes the observation informative never happens. In Physica and Quantica the software itself holds the order.
+The oldest of the four principles is also the simplest: a learner commits to a prediction before seeing the result, and the explanation comes only after the evidence. This is the predict–observe–explain sequence [ref: White and Gunstone] that interactive lecture demonstrations brought into physics classrooms [ref: Sokoloff and Thornton]. A simulation makes it easy to skip the first step. The learner can move a slider, watch what happens and read the explanation without ever having expected anything, so the surprise that makes the observation informative never happens. In all three apps the software itself holds the order.
 
 ### The cycle on every page
 
@@ -41,9 +41,11 @@ In Physica a test requires every experiment to have at least one prediction that
 
 In Physica the prediction cycle also gates practice. A step of the learning path unlocks its concept questions, graph questions and numerical problems only after the learner has tested a prediction in that step's experiment. The practice gives feedback but is never scored, and the chapter review at the end of each chapter keeps no score either. The record that a prediction was tested stays in page memory unless the learner opts in to remembering it on their own device.
 
-### Glass Qubit differs
+### Glass Qubit's lessons
 
-Glass Qubit's 25 lessons each begin with a prediction, and the learner's first prediction for each lesson is recorded in a tally. The family's shared principles say that "the explanation comes after the evidence". In Glass Qubit's lesson page, though, the moment the learner picks an option, it is marked right or wrong and the lesson's result card ("What happened") is shown, before the learner has run the lesson's steps. Glass Qubit's lessons do check their results against the simulator (Section 5), but the order on the page is prediction, then answer, then evidence. The paper should report this as it stands. Bringing Glass Qubit into line with the other two apps is a product decision for its owner, and may be made before submission.
+Glass Qubit's 25 lessons each begin with a prediction, and the learner's first prediction for each lesson is recorded in a tally. It does not use the shared prediction card, but its lesson page holds the same order in its own way. Before the learner predicts, the two buttons that produce the lesson's evidence stay disabled: "Show me", which runs the lesson's steps, and "Check my result", which tests the circuit the learner has built. Once the learner picks an option, the page says only that the prediction is locked in. No option is marked right or wrong, and the lesson's result card ("What happened") stays hidden. Both appear once the lesson's check passes, and only then does the prediction enter the tally. The checks are run against the simulator (Section 5).
+
+The lesson page is in one respect stricter than the card: the evidence buttons need a prediction first, so a learner cannot run a lesson's check before predicting. The learner can still build gates on the circuit freely before predicting. Glass Qubit's lessons worked differently until December 2026, when this order was introduced: the option was marked and "What happened" shown as soon as the learner picked it, before the evidence. The paper describes the current version.
 
 ### What the cycle is designed to do
 
@@ -214,7 +216,7 @@ The three apps are checked by automated tests that run on every proposed change,
 | --- | --- | --- | --- |
 | Physica | 795 in 96 files | 271 in 28 files | Vitest |
 | Quantica | 677 in 86 files | 192 in 20 files | Vitest |
-| Glass Qubit | 265 in 19 files | Simulator and lessons; not split the same way | Node's built-in test runner |
+| Glass Qubit | 267 in 19 files | Simulator and lessons; not split the same way | Node's built-in test runner |
 
 Each app also runs tests in a real browser in continuous integration. In Physica and Quantica these include automated accessibility checks and an audit of each rendered page in Indonesian and Japanese; Glass Qubit runs its lessons in a browser.
 
