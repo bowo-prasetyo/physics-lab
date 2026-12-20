@@ -6,7 +6,7 @@ This is a design paper: it describes and justifies the apps and reports no learn
 
 **Working title:** Predict before you see: design principles for a family of open, trilingual physics learning apps, from space and time to quantum measurement
 
-**Draft abstract (about 180 words).** We describe three free, browser-based learning apps that share one set of design principles. Physica covers space, time and motion, from pendulum clocks to relativity and cosmology (15 experiments). Quantica covers the foundations of quantum physics, from the photoelectric effect to the Bell test (10 experiments built). Glass Qubit teaches how a quantum computer works with one to three qubits. In every experiment the learner commits to a prediction before running it, and its explanation stays locked until a run has tested it. For random quantum outcomes, each prediction declares how many events decide it, so one lucky run cannot settle it. Every result is labelled as a published measurement, an exact model, a numerical model or a simulated sample. Interpretive claims are marked as observation, prediction, postulate or interpretation. These rules are enforced by automated tests, alongside tests that validate the physics against exact solutions. All three apps run in English, Indonesian and Japanese, without accounts or tracking. We report the design and its verification, not learning gains, and outline the classroom study that would test them.
+**Draft abstract (about 180 words).** We describe three free, browser-based learning apps that share one set of design principles. Physica covers space, time and motion, from pendulum clocks to relativity and cosmology (15 experiments). Quantica covers the foundations of quantum physics, from the photoelectric effect to the Bell test (10 experiments built). Glass Qubit teaches how a quantum computer works with one to three qubits. In every experiment the learner is asked to commit to a prediction, and its explanation stays locked until a run has tested it. For random quantum outcomes, each prediction declares how many events decide it, so one lucky run cannot settle it. In Quantica, every result is labelled as a published measurement, an exact model, a numerical model or a simulated sample, and interpretive claims are marked as observation, prediction, postulate or interpretation. These rules are enforced by automated tests, alongside tests that validate the physics against exact solutions. All three apps run in English, Indonesian and Japanese, without accounts or tracking. We report the design and its verification, not learning gains, and outline the classroom study that would test them.
 
 Counts in this outline (experiments, lessons, test files) are as they were in December 2026; the code is the source for today's numbers.
 
@@ -146,7 +146,7 @@ The main limitation is that no learner has yet been studied using any of the app
 
 ## 8 Conclusion, figures and open questions
 
-The conclusion restates the four principles as rules other developers can adopt. It names the classroom study as the next step, and claims nothing about learning.
+The conclusion restates the four principles as rules other developers can adopt. It names the classroom study as the next step, and claims nothing about learning. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#8-conclusion), with the planned figures. All sections are now drafted.
 
 **Figures and tables**
 
@@ -154,8 +154,8 @@ The conclusion restates the four principles as rules other developers can adopt.
 | --- | --- | --- |
 | Table 1 | The closest neighbours, and how this family differs | 2 |
 | Table 2 | The three apps compared | 3 |
-| Figure 1 | A prediction card before and after its run, one per app | 3 |
-| Figure 2 | The five-part cycle with the unlock gate marked | 4.1 |
+| Figure 1 | A prediction before and after its run in each app (a card in Physica and Quantica, a lesson's prediction step in Glass Qubit) | 3 |
+| Figure 2 | The parts of an experiment page in order, with the point where the explanation unlocks marked | 4.1 |
 | Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 4 and 54 examples marked | 4.2 |
 | Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
 | Table 3 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
@@ -172,3 +172,7 @@ The conclusion restates the four principles as rules other developers can adopt.
 - [ ] Who will do an independent expert review of the physics before submission?
 - [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.
 - [ ] Authorship and any conflicts of interest.
+- [ ] Check each summary of another work's findings in Section 2 against the paper itself; the bibliographic details are already checked against Crossref.
+- [ ] Make the detailed comparison with QuVis in Section 2.
+- [ ] Add software citations for Quirk and IBM Quantum Composer, and cite the family document by archived version.
+- [ ] Make Figures 1 to 4.
