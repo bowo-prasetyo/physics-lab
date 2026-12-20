@@ -94,6 +94,8 @@ Every statement in a Quantica *Meaning* section is labelled observation, predict
 
 ## 5 Verification
 
+Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#5-verification); the notes below were its plan.
+
 Two kinds of automated test run on every change. One checks the physics; the other checks that the teaching rules are followed. Physica has 96 test files, Quantica 86 and Glass Qubit 20. Report the number of test cases from a run at submission time.
 
 | Layer | What a test checks | Example |
@@ -157,7 +159,8 @@ The conclusion restates the four principles as rules other developers can adopt.
 | Table 2 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
 | Table 3 | The four kinds of result and their labels | 4.3 |
 | Table 4 | The four kinds of Meaning statement, with their numbers | 4.4 |
-| Table 5 | Verification layers | 5 |
+| Table 5 | Automated tests by app | 5 |
+| Table 6 | Layers of physics testing | 5 |
 
 **Open questions for the authors**
 

@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 5
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 5, Verification:** the test counts of the three apps, the layers of physics testing, the tests of teaching rules, and what passing tests do not establish. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 4.4
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 4.4,** on how Quantica marks each statement in its *Meaning* sections as an observation, a prediction, a postulate or an interpretation. It covers what the test checks and the limits of its word lists, and compares Physica's simpler form. The outline links to it and adds the matching questions to the planned study. It reports no learning outcomes and claims none. Nothing in the app changes.
