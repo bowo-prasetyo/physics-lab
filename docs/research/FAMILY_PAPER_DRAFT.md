@@ -2,6 +2,42 @@
 
 > Status: **working draft**, December 2026. Sections are drafted one at a time against [the outline](FAMILY_PAPER_OUTLINE.md); sections not yet drafted are listed there. The draft reports no learning outcomes and claims none (house rule: *claim nothing unmeasured*). Citations marked `[ref: …]` are placeholders still to be looked up and checked. Code paths refer to the [Quantica repository](https://github.com/bowo-prasetyo/quantum-mechanics); numbers are as they were in December 2026.
 
+## 3 The three apps
+
+The three apps share an audience, a method and a set of principles, but each follows its own subject along one thread. All three are aimed at curious beginners: high-school and first-year university learners, self-learners, and the teachers who work with them. All are free, run in the browser as static files with no accounts or back end, and are released under the MIT licence. A family document, kept identical in the three repositories, records the eight principles they share and where they differ on purpose [ref: FAMILY.md, cited by repository and version]. They share no code. Quantica's skeleton was copied once from Physica and has been independent since; Glass Qubit is built differently.
+
+**Table 1.** The three apps in December 2026.
+
+| | Physica | Quantica | Glass Qubit |
+| --- | --- | --- | --- |
+| Thread | Space, time and motion | From the failures of classical physics to the quantum description | How a quantum computer works |
+| Content | 15 experiments in 6 modules: space, time, motion, special relativity, general relativity, cosmology | 10 experiments in 7 modules, from the photoelectric effect to the Bell test; an eighth module (the hydrogen atom) is planned | 25 lessons in 4 parts: one qubit (8), two qubits (6), three qubits (8), and Deutsch–Jozsa, Grover's search and teleportation (3); an open lab with 1 to 3 qubits |
+| Kind of evidence | Mostly deterministic runs, compared with published measurements | Mostly statistical: single events build distributions, in seeded runs that can be replayed | Each lesson's result checked against the simulator |
+| Depth | Beginner, Intermediate and Advanced add mathematics to the same experiment | As Physica | Advanced views (density matrix, unitary, noise) appear from Part 3 of the lessons, or with one switch |
+| Around the experiments | A learning path with unscored practice, a teacher guide and an anonymous assessment pilot | Not yet | A tally of first predictions |
+| Release | Live | Not yet released | Live, version 1.0.0 |
+| Built with | Vue 3, TypeScript and Vite | Vue 3, TypeScript and Vite | Plain JavaScript modules and Vue from a CDN, with no build step |
+
+### Physica
+
+Physica follows one thread: space, time and motion. It starts with where things are and how clocks keep time, moves through Newtonian motion, and ends with relativity and an expanding universe. Its six modules hold 15 experiments, from *Pendulum clocks* and *Projectile launcher* to *Gravity and clock rates* and *Evolving space*. Most runs are deterministic, so one run of the right kind tests a prediction. Where real data exist, the model is compared with them: published time-dilation measurements, the gravitational-wave signal GW150914, and the Pantheon+ supernovae, which the learner fits to estimate the Hubble constant. A learning path follows the catalogue of experiments. Each of its steps unlocks concept, graph and numerical practice once the learner has tested a prediction in that step's experiment (Section 4.1). A teacher guide and an anonymous assessment pilot, which exports only aggregate results, are for teachers.
+
+### Quantica
+
+Quantica follows the foundations of quantum physics: why classical predictions fail, how states give probabilities, what measurement does, and what spin and entanglement show. Ten experiments are built in seven modules, from the photoelectric effect and blackbody radiation to the Stern–Gerlach experiment and the Bell test; a module on the hydrogen atom is planned. Its evidence is mostly statistical. Single events arrive one at a time and build up a distribution, and every random outcome comes from a seeded generator, so a run can be replayed and shared. These are the conditions that the rules of Sections 4.2 to 4.4 were written for. Quantica is not yet released.
+
+### Glass Qubit
+
+Glass Qubit teaches how a quantum computer works, with one, two and three qubits. It has an open lab, where the learner builds circuits and sees the state as a table of amplitudes, as probabilities, as measurement shots and on Bloch spheres. Its 25 lessons run in four parts: one qubit, two qubits, three qubits, and algorithms. The last part holds Deutsch–Jozsa, Grover's search and teleportation. Each lesson starts with a prediction and ends with a check of the lab's state against the lesson's expected result (Sections 4.1 and 5). It has no levels; instead, its advanced views appear once the learner reaches Part 3, or with one switch. It treats the interpretation of quantum mechanics as outside its subject. Glass Qubit is a single page built from plain JavaScript modules, with no build step.
+
+### Where the subjects meet
+
+Quantica and Glass Qubit share their mathematics: spin-½ systems, superposition, complex amplitudes, measurement and entanglement. They are separated by the question they ask, not by the mathematics they use. Quantica asks how nature behaves at the quantum level; Glass Qubit asks how to compute with quantum states. Where an idea continues from one app to another, a page links to the other once and says what carries over. For example, Quantica's *Stern–Gerlach experiment* and Glass Qubit's *Reading the Bloch sphere* link to each other: a spin ½ is a two-level system, and its probability of "up" along an axis at angle θ is cos²(θ/2), as is a qubit's probability of 0 when its Bloch vector is at θ from the north pole. Each app's tests check that the pages it links to still exist. No app counts another's content towards its own coverage.
+
+### A running example
+
+Quantica's Stern–Gerlach page serves as the running example in Section 4, because it shows every principle at once. Atoms with magnetic moments pointing in every direction pass one at a time through a magnet. The learner first predicts what forms on the screen: two separate spots, one long smear, or one spot in the middle. The smear is what a classical magnetic moment would give, and what Gerlach and Stern set out to test. Later predictions add a second and a third magnet at other angles. The two spots build up atom by atom, so the prediction is decided only after enough atoms (Section 4.2). The view is labelled a simulated sample (Section 4.3). Its *Meaning* section marks each statement as an observation, a prediction, a postulate or an interpretation (Section 4.4).
+
 ## 4.1 Predict, then evidence
 
 The oldest of the four principles is also the simplest: a learner commits to a prediction before seeing the result, and the explanation comes only after the evidence. This is the predict–observe–explain sequence [ref: White and Gunstone] that interactive lecture demonstrations brought into physics classrooms [ref: Sokoloff and Thornton]. A simulation makes it easy to skip the first step. The learner can move a slider, watch what happens and read the explanation without ever having expected anything, so the surprise that makes the observation informative never happens. In all three apps the software itself holds the order.

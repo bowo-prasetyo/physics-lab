@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 3
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 3, The three apps:** what each app covers, the kind of evidence it gives and how it is built (Table 1), where Quantica's and Glass Qubit's subjects meet, and the Stern–Gerlach page as the running example for Section 4. The outline links to it. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 4.1 and Glass Qubit's lessons
 
 - **Section 4.1 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now describes Glass Qubit's new lesson order:** the evidence buttons wait for a prediction, and the verdict and "What happened" appear only once the lesson's check passes. Table 5 gives Glass Qubit's new test count, and the outline marks its open question as decided. It reports no learning outcomes and claims none. Nothing in the app changes.
