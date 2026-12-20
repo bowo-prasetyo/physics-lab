@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 2 and references
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 2, Related work,** and ends with a reference list of 28 works, each checked against Crossref. The draft's literature placeholders become author–year citations, and its tables are renumbered so that Section 2's comparison is Table 1. Software citations and the detailed comparison with QuVis are still to come. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 1
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 1, Introduction:** the two risks of simulations (watching without predicting, and mistaking a model for a measurement), why quantum physics raises them, the three apps, the four principles as contributions with where each applies, and what the paper does not claim. It reports no learning outcomes and claims none. Nothing in the app changes.

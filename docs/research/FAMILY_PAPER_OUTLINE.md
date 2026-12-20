@@ -27,7 +27,7 @@ The introduction argues that simulations make it easy to watch without predictin
 
 ## 2 Related work
 
-The closest neighbours each share one feature with this family, but none enforces prediction, labels result kinds and decides statistical predictions together. The section must engage each of them directly. The references below are from memory and still need to be looked up and checked.
+The closest neighbours each share one feature with this family, but none enforces prediction, labels result kinds and decides statistical predictions together. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#2-related-work), with a reference list checked against Crossref; the table below was its plan. The detailed comparison with QuVis is still to be made.
 
 | Work | Overlaps with | How this family differs |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Also to cite: research on quantum misconceptions (for example, uncertainty seen 
 
 ## 3 The three apps
 
-The three apps share an audience and a method but follow separate subjects, each along one thread. They share no code. All are aimed at high-school and first-year university learners, self-learners and their teachers. See [the family document](../product/FAMILY.md). Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#3-the-three-apps), with Table 1 and the running example.
+The three apps share an audience and a method but follow separate subjects, each along one thread. They share no code. All are aimed at high-school and first-year university learners, self-learners and their teachers. See [the family document](../product/FAMILY.md). Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#3-the-three-apps), with Table 2 and the running example.
 
 | | Physica | Quantica | Glass Qubit |
 | --- | --- | --- | --- |
@@ -152,16 +152,17 @@ The conclusion restates the four principles as rules other developers can adopt.
 
 | Item | Content | Section |
 | --- | --- | --- |
-| Table 1 | The three apps compared | 3 |
+| Table 1 | The closest neighbours, and how this family differs | 2 |
+| Table 2 | The three apps compared | 3 |
 | Figure 1 | A prediction card before and after its run, one per app | 3 |
 | Figure 2 | The five-part cycle with the unlock gate marked | 4.1 |
 | Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 4 and 54 examples marked | 4.2 |
 | Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
-| Table 2 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
-| Table 3 | The four kinds of result and their labels | 4.3 |
-| Table 4 | The four kinds of Meaning statement, with their numbers | 4.4 |
-| Table 5 | Automated tests by app | 5 |
-| Table 6 | Layers of physics testing | 5 |
+| Table 3 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
+| Table 4 | The four kinds of result and their labels | 4.3 |
+| Table 5 | The four kinds of Meaning statement, with their numbers | 4.4 |
+| Table 6 | Automated tests by app | 5 |
+| Table 7 | Layers of physics testing | 5 |
 
 **Open questions for the authors**
 
