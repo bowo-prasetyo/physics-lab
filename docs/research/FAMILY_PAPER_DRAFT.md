@@ -156,3 +156,61 @@ Physica's subject needs less of this structure, and has less. Its Meaning sectio
 ### Why it matters for teaching
 
 The four labels are designed to let a learner see, on every page, which parts of what they have just read rest on the run they made, which on the mathematics, which on assumptions of the theory, and which on views that physicists still disagree about. They are designed to keep the teaching of interpretation from becoming either dogma or relativism. Whether learners use the labels in this way is not known. The planned study (Section 7) could test it with an item that asks learners to sort statements from an unfamiliar experiment into the four kinds.
+
+## 5 Verification
+
+The three apps are checked by automated tests that run on every proposed change, in continuous integration. Two things are tested: that the physics is right, and that the teaching rules of Section 4 hold. Physics tests make up about a third of Physica's and Quantica's suites; most of the rest check teaching rules, languages and the build.
+
+**Table 5.** Automated tests in December 2026, from a run of each suite.
+
+| App | Tests | Of which physics engine | Test runner |
+| --- | --- | --- | --- |
+| Physica | 795 in 96 files | 271 in 28 files | Vitest |
+| Quantica | 677 in 86 files | 192 in 20 files | Vitest |
+| Glass Qubit | 265 in 19 files | Simulator and lessons; not split the same way | Node's built-in test runner |
+
+Each app also runs tests in a real browser in continuous integration. In Physica and Quantica these include automated accessibility checks and an audit of each rendered page in Indonesian and Japanese; Glass Qubit runs its lessons in a browser.
+
+### The physics
+
+The physics of each app lives in an engine of plain TypeScript or JavaScript with no dependence on the interface. In Physica and Quantica a test enforces this separation: it fails if an engine file imports anything from outside the engine. The engine can therefore be tested on its own. The same functions drive the experiments and decide the predictions, and in Physica they also draw the practice graphs and mark the numerical problems. Each app's scientific validation policy sets the layers of testing (Table 6).
+
+**Table 6.** Layers of physics testing, with examples from the suites.
+
+| Layer | What a test checks | Example |
+| --- | --- | --- |
+| Input domain | A model rejects inputs outside its stated range instead of returning a plausible-looking number | `eventsToDistinguish` refuses two identical probabilities, which no sample can separate |
+| Exact limits | Special cases with known answers | Physica's cosmology matches the closed form t = a²/(2H₀) for a radiation-only universe |
+| Numerical against exact | A numerical method agrees with an exact solution, and converges at its expected order | Quantica's Crank–Nicolson solver reproduces the exact spreading free Gaussian, and converges at second order when the grid and time step are halved together |
+| Independent benchmarks | Agreement with a separate method or with textbook values | Physica's orbits agree with a direct numerical integration of Newton's law |
+| Conservation and invariants | Quantities that must not change, do not | Physica: the work–energy theorem, with negative friction work. Quantica: the norm is preserved to 10⁻¹⁰ over a full run |
+| Statistics | Sampled frequencies converge to the model's probabilities, with fixed seeds | Quantica's Born-rule tests |
+| Published data | Each empirical value reproduces something its source printed | Millikan's nine slopes reproduce his printed mean (Section 4.3) |
+
+Quantica adds eight quantum safeguards that every model must meet: probability and state normalisation, Hermitian observables, Born-rule consistency, unitary evolution, numerical accuracy, boundary conditions and reproducibility. Each has a stated tolerance, for example 10⁻¹² for normalisation of closed-form states. A test that needs a looser tolerance must say why, next to the test.
+
+Glass Qubit's simulator is tested in the same spirit: every gate matrix is unitary, and identities such as H·Z·H = X hold on random states.
+
+### The teaching rules
+
+What is less common is that the apps also test their teaching claims. Examples, all from Physica and Quantica unless stated:
+
+- **Honest coverage.** A module may list a topic as covered only if a test names the experiment predictions in which learners test it. A new claim without one fails, and so does removing a prediction that backs a claim.
+- **One page layout.** Every experiment page has the same sections in the same order. Explanations appear only inside *Meaning*, after the evidence, never above the predictions.
+- **Statistical decisions.** Each statistical prediction's decision number is checked by seeded simulation (Section 4.2).
+- **Result kinds and Meaning.** Every page shows a result label; every Meaning section is checked as described in Sections 4.3 and 4.4.
+- **Practice is checked by the engine.** Every answer to a Physica numerical problem is recomputed by the physics engine and must agree to within half the tolerance used to mark learners' answers.
+- **Lessons give the results they promise.** Each Glass Qubit lesson's checks are run against the simulator with the lesson's intended steps; a lesson that measures is run with 16 seeds, so a check that holds only for lucky outcomes fails. A second test confirms that the checks fail when the steps are skipped, except in lessons designed to end where they start, so no check is trivially true.
+- **Languages.** Every interface text exists in all three languages. A static audit and a rendered audit fail on any English left in an Indonesian or Japanese page, accessible labels included. Share links and formulas keep English digits in every language, and a test checks this.
+
+### A test that found a gap
+
+The coverage rule shows what testing teaching claims can catch. It was first written for one module's work-and-energy topics. When the relativity and cosmology modules were added, those modules listed topics as covered that only practice questions supported; no experiment let learners predict and see evidence for them. The rule was then widened to every module, so that a claim of coverage now needs a named prediction behind it. This is the teaching counterpart of the double-slit margin in Section 4.2: in both cases the project's own checks found that a claim went further than the evidence, and the claim was brought back into line.
+
+### Honest testing records
+
+The rule that claims must match evidence also covers the project's own process. Every pull request lists the checks run before review, and a workflow checks that list. A box may be ticked only if the check was done. A check that could not be done stays unticked with the reason on the same line, and a ticked box that says it was not done fails the workflow.
+
+### What the tests do not establish
+
+Passing tests show that the code agrees with specified equations, limits, benchmarks and published values. They do not show that the chosen model describes the real system, and they are not expert review. Physica's validation policy says so in its first paragraph. The tests were also written by the same people who wrote the apps, so they share the authors' understanding, including any misunderstanding. An independent review of the physics by a physicist outside the project would address this, and could be reported here if it is done before submission. No such review has been done yet.
