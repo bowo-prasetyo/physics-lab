@@ -172,7 +172,7 @@ The conclusion restates the four principles as rules other developers can adopt.
 - [ ] Who will do an independent expert review of the physics before submission?
 - [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.
 - [ ] Authorship and any conflicts of interest.
-- [ ] Check each summary of another work's findings in Section 2 against the paper itself; the bibliographic details are already checked against Crossref.
+- [ ] Check each summary of another work's findings in Section 2 against the full text. Done against the published abstracts (December 2026), which corrected several summaries; White and Gunstone (1992) and Sokoloff and Thornton (1997) still rest on a book description and a conference abstract.
 - [ ] Make the detailed comparison with QuVis in Section 2.
 - [ ] Add software citations for Quirk and IBM Quantum Composer, and cite the family document by archived version.
 - [ ] Make Figures 1 to 4.
