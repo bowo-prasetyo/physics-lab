@@ -45,7 +45,7 @@ The PhET project at the University of Colorado Boulder develops free interactive
 
 QuVis, from the University of St Andrews, is the closest neighbour to Quantica. Its animations and interactive simulations each include a step-by-step exploration of the key points, and target known areas of student difficulty; the authors report learning gains on a diagnostic survey (Kohnle et al. 2010; Kohnle et al. 2012). QuVis simulations on two-level systems are part of the Institute of Physics New Quantum Curriculum, which starts a first university course from two-level systems (Kohnle et al. 2014), and were refined through student observation sessions and in-class trials (Kohnle et al. 2015). A full comparison should set QuVis's guided questions beside Quantica's prediction cards, and ask how each handles random outcomes and the interpretation of quantum mechanics. We have not yet made that comparison in detail, and it is the most important task left for this section.
 
-For quantum computing, circuit simulators such as Quirk and IBM Quantum Composer [ref: software citations to be added] let users build circuits and see the resulting state. They are built for building and exploring circuits, not for a beginner's guided path. Glass Qubit's open lab overlaps with them; its lessons, each with a prediction checked against the simulator, do not.
+For quantum computing, circuit simulators let users build circuits and see the resulting state. Quirk runs in the browser and is intended to help people learn about quantum computing; its README says it assumes users already know background facts such as that each wire of a circuit represents a qubit (Gidney 2019). IBM Quantum Composer lets users drag operations into a circuit, view the qubits' states and run the circuit on IBM's quantum hardware (IBM Quantum 2025). Both are built for building and exploring circuits, not for a beginner's guided path. Glass Qubit's open lab overlaps with them; its lessons, each with a prediction checked against the simulator, do not.
 
 ### Learners' difficulties with quantum physics
 
@@ -64,7 +64,7 @@ Several research-based instruments could measure what learners take from these a
 | Predict–observe–explain (White and Gunstone 1992); interactive lecture demonstrations (Sokoloff and Thornton 1997) | The cycle itself | Same sequence; here the page, not a teacher or worksheet, asks for the prediction and withholds the explanation |
 | PhET (Wieman, Adams and Perkins 2008; McKagan et al. 2008) | Physica's mechanics and orbits; some quantum topics | Open simulations, with prediction left to the activity around them |
 | QuVis (Kohnle et al. 2010, 2012, 2014, 2015) | Quantica's topics | Closest overlap; a detailed comparison of guidance, randomness and interpretation is still to be made |
-| Quirk; IBM Quantum Composer | Glass Qubit's open lab | Built for building circuits, not for a guided path with a prediction before each lesson |
+| Quirk (Gidney 2019); IBM Quantum Composer (IBM Quantum 2025) | Glass Qubit's open lab | Built for building circuits, not for a guided path with a prediction before each lesson |
 | Research on quantum difficulties (Styer 1996; Singh and Marshman 2015; Krijtenburg-Lewerissa et al. 2017) | Sections 4.2 to 4.4 | Not a competitor: the difficulties the design addresses |
 | FCI, RCI, QMCS | Evaluation | Not competitors: the instruments for Section 7 |
 
@@ -463,7 +463,7 @@ The figures are in [`figures/`](figures/), with a note on how each was made and 
 
 ## References
 
-Checked against Crossref in December 2026; each DOI resolves to the work cited. Software and the apps' own documents are still to be added, with archived versions (see the outline's open questions).
+Articles and books were checked against Crossref in December 2026; each DOI resolves to the work cited. Neither piece of software has a DOI: Quirk is cited by its source repository and release, and IBM Quantum Composer, a hosted service without public versions, by its address and IBM's documentation, with the date accessed. The apps' own documents are still to be added, with archived versions (see the outline's open questions).
 
 - Arndt M, Nairz O, Vos-Andreae J, Keller C, van der Zouw G and Zeilinger A 1999 Wave–particle duality of C60 molecules *Nature* **401** 680–2 https://doi.org/10.1038/44348
 - Aslanides J S and Savage C M 2013 Relativity concept inventory: development, analysis, and results *Phys. Rev. ST Phys. Educ. Res.* **9** 010118 https://doi.org/10.1103/PhysRevSTPER.9.010118
@@ -474,9 +474,11 @@ Checked against Crossref in December 2026; each DOI resolves to the work cited. 
 - Crouch C H, Fagen A P, Callan J P and Mazur E 2004 Classroom demonstrations: learning tools or entertainment? *Am. J. Phys.* **72** 835–8 https://doi.org/10.1119/1.1707018
 - Davisson C and Germer L H 1927 Diffraction of electrons by a crystal of nickel *Phys. Rev.* **30** 705–40 https://doi.org/10.1103/PhysRev.30.705
 - Finkelstein N D, Adams W K, Keller C J, Kohl P B, Perkins K K, Podolefsky N S, Reid S and LeMaster R 2005 When learning about the real world is better done virtually: a study of substituting computer simulations for laboratory equipment *Phys. Rev. ST Phys. Educ. Res.* **1** 010103 https://doi.org/10.1103/PhysRevSTPER.1.010103
+- Gidney C 2019 *Quirk: a drag-and-drop toy for exploring and understanding small quantum circuits* version 2.3, software (Apache-2.0 licence; source repository last changed January 2022) https://github.com/Strilanc/Quirk; online at https://algassert.com/quirk
 - Hake R R 1998 Interactive-engagement versus traditional methods: a six-thousand-student survey of mechanics test data for introductory physics courses *Am. J. Phys.* **66** 64–74 https://doi.org/10.1119/1.18809
 - Hensen B *et al* 2015 Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres *Nature* **526** 682–6 https://doi.org/10.1038/nature15759
 - Hestenes D, Wells M and Swackhamer G 1992 Force concept inventory *Phys. Teach.* **30** 141–58 https://doi.org/10.1119/1.2343497
+- IBM Quantum 2025 *IBM Quantum Composer* hosted software, https://quantum.cloud.ibm.com/composer; documentation: IBM Quantum Composer guide, https://quantum.cloud.ibm.com/docs/en/guides/composer (both accessed December 2026)
 - Kohnle A, Douglass M, Edwards T J, Gillies A D, Hooley C A and Sinclair B D 2010 Developing and evaluating animations for teaching quantum mechanics concepts *Eur. J. Phys.* **31** 1441–55 https://doi.org/10.1088/0143-0807/31/6/010
 - Kohnle A, Cassettari D, Edwards T J, Ferguson C, Gillies A D, Hooley C A, Korolkova N, Llama J and Sinclair B D 2012 A new multimedia resource for teaching quantum mechanics concepts *Am. J. Phys.* **80** 148–53 https://doi.org/10.1119/1.3657800
 - Kohnle A, Bozhinova I, Browne D, Everitt M, Fomins A, Kok P, Kulaitis G, Prokopas M, Raine D and Swinbank E 2014 A new introductory quantum mechanics curriculum *Eur. J. Phys.* **35** 015001 https://doi.org/10.1088/0143-0807/35/1/015001
