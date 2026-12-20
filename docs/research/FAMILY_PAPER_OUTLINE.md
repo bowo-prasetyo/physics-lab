@@ -87,7 +87,7 @@ Every Quantica view says which of four kinds its result is: published measuremen
 
 ### 4.4 Four kinds of Meaning
 
-Every statement in a Quantica *Meaning* section is labelled observation, prediction, postulate or interpretation. A test checks that each section has at least one observation and one prediction. No interpretation may be written as settled fact. Physica's simpler form separates evidence, theory and interpretation.
+Every statement in a Quantica *Meaning* section is labelled observation, prediction, postulate or interpretation. A test checks that each section has at least one observation and one prediction. No interpretation may be written as settled fact. Physica's simpler form separates evidence, theory and interpretation. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#44-four-kinds-of-meaning).
 
 - **Justify with:** students' difficulty separating quantum formalism from interpretation.
 - **Show:** the Bell test page's Meaning section (Figure 4, planned).
@@ -138,7 +138,8 @@ The main limitation is that no learner has yet been studied using any of the app
 2. **Instruments.** Established instruments rather than new items: Force Concept Inventory items for Force Lab, the Relativity Concept Inventory for length contraction, the Quantum Mechanics Conceptual Survey for Quantica. Physica's pilot uses five new items per session; keep them only as a secondary measure.
 3. **Setting.** Indonesian and Japanese classrooms as well as English-speaking ones, which the three languages make possible.
 4. **Specific question for 4.2.** Do learners who must wait for enough events judge random results differently? Could be tested with an item on what one run shows.
-5. **Ethics and privacy.** School or ethics approval; only aggregate data, as the pilot already exports.
+5. **Specific questions for 4.3 and 4.4.** Do learners notice the result labels? Can they sort statements from an unfamiliar experiment into the four kinds?
+6. **Ethics and privacy.** School or ethics approval; only aggregate data, as the pilot already exports.
 
 ## 8 Conclusion, figures and open questions
 
@@ -155,7 +156,8 @@ The conclusion restates the four principles as rules other developers can adopt.
 | Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
 | Table 2 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
 | Table 3 | The four kinds of result and their labels | 4.3 |
-| Table 4 | Verification layers | 5 |
+| Table 4 | The four kinds of Meaning statement, with their numbers | 4.4 |
+| Table 5 | Verification layers | 5 |
 
 **Open questions for the authors**
 

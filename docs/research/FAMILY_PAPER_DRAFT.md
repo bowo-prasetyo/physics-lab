@@ -103,3 +103,56 @@ The labels are designed to keep one distinction in view: a model's output, howev
 ### Scope in the family
 
 The rule is fully implemented only in Quantica. Physica's experiments are mostly deterministic runs compared with published measurements, but its pages do not yet carry the label. Glass Qubit shows only simulator results and needs it least, but does not carry it either. The paper should state this unevenness. It is also the most direct extension the design suggests: adding the same four labels to Physica would cost little and make the family consistent.
+
+## 4.4 Four kinds of Meaning
+
+Quantum mechanics is unusual among physical theories in that its predictions are among the best tested in science, while what it says about nature is still debated. Textbooks and popular accounts often blur the two. They state an interpretation ("the electron goes through both slits", "the measurement creates the result") in the same voice as an observation or a calculation. Learners then meet one interpretation as if it were the theory, or come to regard the whole theory as a matter of opinion [ref: research on students' views of quantum interpretation]. A learning app that narrates its experiments faces the same risk, with every sentence it writes.
+
+Quantica's response is to make the kind of each statement explicit. Every experiment page ends with a *Meaning* section in which each statement is marked as one of four kinds (Table 4).
+
+**Table 4.** The four kinds of statement in a Meaning section, with the explanation each group carries on the page, and their numbers across Quantica's ten built experiments.
+
+| Kind | Explanation on the page | Statements |
+| --- | --- | --- |
+| Observation | What the experiment shows, or what was measured in a real laboratory | 22 |
+| Prediction | What the mathematical model calculates | 13 |
+| Postulate | An assumption of the theory, not derived from it | 16 |
+| Interpretation | A view of what is really happening, which the experiment does not settle | 10 |
+
+The page groups the statements by kind, always in the same order, under a heading that names the kind in words and explains it. A *What this model assumes* section follows the four groups. As with every other text, the statements are translated into Indonesian and Japanese.
+
+### An example: the Bell test
+
+The Bell test page shows how the four kinds divide one argument (Figure 4, planned). Its six statements are:
+
+- **Two observations.** In this simulation, entangled pairs reach a score |S| near 2.8, while the hidden-direction model and every answer card stay at or below 2. In the real experiment of 2015, Hensen and colleagues measured S = 2.42 ± 0.20 from 245 trials with electron spins 1.3 km apart.
+- **Two predictions.** For the singlet state, quantum mechanics predicts E(a, b) = −cos(a − b), and so |S| up to 2√2. Any model in which each particle carries answers fixed in advance, independent of the other side's setting, gives |S| ≤ 2.
+- **One postulate.** Two particles can share one state that is not a pair of states, one for each particle, and the Born rule gives the probabilities of their joint outcomes.
+- **One interpretation.** "What the violation tells us about nature is a question of interpretation." The statement then names three positions: giving up the idea that results exist before they are measured; pilot-wave theory's instant influence; and questioning the free choice of settings. It ends: "They all agree on every probability on this page, and none of them lets the correlations carry a message."
+
+The observation about the simulation and the observation from a real laboratory are both called observations. Each says which it is, so the distinction drawn by the result labels (Section 4.3) carries into the Meaning section.
+
+### A pattern in the interpretations
+
+Every built experiment has exactly one interpretation statement, and they follow a common pattern. Each sets out at least two answers to an open question. Eight of the ten then say that the answers make the same predictions. On the double-slit page, "Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Every standard interpretation predicts the same pattern." On the measurement and uncertainty page, pilot-wave theory and the Copenhagen interpretation are set side by side, followed by "All of them predict the same spreads, and the same uncertainty relation." The other two point beyond the page: the photoelectric statement says that the effect alone does not settle whether photons travel as particles, and the tunnelling statement adds that even how long tunnelling takes has several competing definitions.
+
+This pattern is designed to do two things at once. It shows that the open question is real, so the learner is not handed one interpretation as fact. And it shows that the open question does not touch the predictions the learner has just tested, so it gives no reason to doubt them. No test requires one interpretation per page or this wording; both are the authors' practice, and the paper should present them as such.
+
+### What the tests check, and what they cannot
+
+A test (`src/experiments/meaning.test.ts`) checks every experiment's Meaning section for four things:
+
+1. every statement is marked with one of the four kinds;
+2. there is at least one observation and at least one prediction, so the section always connects evidence with theory;
+3. no interpretation contains words that present it as settled fact: "proves", "proven", "settled", "definitely", "certainly" or "really is";
+4. every observation names its source: the simulation, a real experiment, a measurement or a laboratory.
+
+The paper should be candid about the limits of checks 3 and 4. They are lists of words, and they catch only the most direct slips. An interpretation can present itself as fact without any of the banned words, and an observation passes check 4 if it contains the word "experiment". What the tests guarantee is structure: every statement has a kind, and every section has evidence and theory. Whether a statement is honest about its kind still depends on the author, and on review. The tests catch regressions in the obvious cases, which is the role they are designed for.
+
+### Physica's simpler form
+
+Physica's subject needs less of this structure, and has less. Its Meaning sections first list established physics and then, where there is one, a question of interpretation. On the circular orbits page, that question is "Is an orbiting satellite falling?", answered from Newton's picture and from general relativity's. A *What this model assumes* section follows. A test checks that the parts appear in order and that explanations sit only inside Meaning, after the evidence. It does not check the kind of each statement. Glass Qubit treats interpretation as outside its subject and has no Meaning section.
+
+### Why it matters for teaching
+
+The four labels are designed to let a learner see, on every page, which parts of what they have just read rest on the run they made, which on the mathematics, which on assumptions of the theory, and which on views that physicists still disagree about. They are designed to keep the teaching of interpretation from becoming either dogma or relativism. Whether learners use the labels in this way is not known. The planned study (Section 7) could test it with an item that asks learners to sort statements from an unfamiliar experiment into the four kinds.
