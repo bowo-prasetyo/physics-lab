@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 4.3
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 4.3,** on how Quantica labels every result as a published measurement, an exact model, a numerical model or a simulated sample, and how its published values are checked against the originals. It notes that Physica and Glass Qubit do not yet carry the labels, and the outline's limitations say the same. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's first drafted section
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) drafts Section 4.2 of the family paper,** on how Quantica decides predictions about random outcomes: the two decision rules, how each experiment checks its rule by seeded simulation, and the double-slit margin that check led to. The outline links to it. It reports no learning outcomes and claims none. Nothing in the app changes.

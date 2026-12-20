@@ -38,9 +38,9 @@ The required *n* is the smallest for which the statistic, 1.645 standard deviati
 
 Both rules rest on normal approximations, so each experiment tests its own decision numbers with seeded simulation rather than trusting them. On the Stern–Gerlach page, the test draws 1,000 seeded samples of the required size for each prediction. It requires that in at least 95% of them, the observed fraction is closer to the correct option than to every wrong one.
 
-That page also adds a floor. Some wrong options are ruled out by where the atoms land, not by how many go up: a continuous smear, the classical expectation, is refuted when atoms land in only two spots. For these, the rule alone could ask for a single atom. The page asks for at least 20, the smallest number it judges unmistakable: under a uniform smear, the chance that 20 atoms all land near the two spots is below 10⁻¹⁰. Table 1 shows the result.
+That page also adds a floor. Some wrong options are ruled out by where the atoms land, not by how many go up: a continuous smear, the classical expectation, is refuted when atoms land in only two spots. For these, the rule alone could ask for a single atom. The page asks for at least 20, the smallest number it judges unmistakable: under a uniform smear, the chance that 20 atoms all land near the two spots is below 10⁻¹⁰. Table 2 shows the result.
 
-**Table 1.** Atoms that decide each Stern–Gerlach prediction.
+**Table 2.** Atoms that decide each Stern–Gerlach prediction.
 
 | Prediction | Correct option | Nearest wrong option | Rule alone | Required |
 | --- | --- | --- | --- | --- |
@@ -64,3 +64,42 @@ The rule is designed to make one idea visible: a single run, or a short one, doe
 Whether learners take this idea away is an empirical question that this paper does not answer. Research on students' reasoning about measurement and probability in quantum physics [ref: e.g. studies of students' understanding of quantum measurement] suggests that it is worth asking. Section 7 proposes an item for the planned study: after the experiment, what does one run of a few events show?
 
 The rule also has costs. It makes some predictions slower to resolve: 54 atoms is a longer wait than 4. And a learner can still read a pattern into an undecided sample, because the card cannot stop them from looking at the screen. How learners experience the wait is a question for the same study.
+
+## 4.3 Saying what kind of result it is
+
+A simulation can look exactly like a measurement. The dots that build up on Quantica's double-slit screen are drawn from a model by a random number generator. On the screen they are indistinguishable from the single-electron detections of a real experiment [ref: Tonomura et al. 1989; Bach et al. 2013]. A learner who is not told the difference may leave believing they have seen evidence, when they have seen what a model predicts the evidence would look like. Laboratory videos and photographs raise the opposite problem: the learner may not know what model, if any, the result is being compared with. In both cases the learner cannot judge how much the result shows. This matters most in a subject in which the agreement between model and measurement is the whole argument.
+
+Quantica's response is a rule and a label: every result is said to be one of four kinds, and the page says which.
+
+**Table 3.** The four kinds of result and the label each carries (wording from the English interface).
+
+| Kind | Label's explanation | Example in Quantica |
+| --- | --- | --- |
+| Published measurement | A real laboratory result, with its source and uncertainty | Millikan's stopping voltages for sodium (photoelectric page) |
+| Exact model | An exact prediction under ideal assumptions | Energies of a particle in a box |
+| Numerical model | An approximate solution, with its method and limitations | Wave-packet evolution by the Crank–Nicolson method |
+| Simulated sample | Random outcomes drawn from a model, not measurements | Detections on the double-slit screen |
+
+### The label on every page
+
+The label sits at the top of each page's *Experiment* section and reads, for example, "Kind of result: **Simulated sample**. Random outcomes drawn from a model, not measurements." It is translated like every other text, so a learner reading in Indonesian or Japanese sees the same distinction. Two tests keep it in place. One fails if any experiment page lacks a label of one of the four kinds. The other, the page-layout test, fails if the label is not inside the *Experiment* section, after the predictions.
+
+Of the ten experiments built, four show an exact model (photoelectric effect, blackbody radiation, particle in a box, harmonic oscillator). Two show a numerical model (wave-packet evolution, tunnelling), and four a simulated sample (double slit, measurement and uncertainty, Stern–Gerlach, Bell test). Three pages place published measurements beside their model, each in a panel with its own label. The photoelectric page compares Millikan's 1916 measurements with Einstein's relation [ref: Millikan 1916]. The double-slit page carries two such panels: Davisson and Germer's electron beams [ref: Davisson and Germer 1927] and the C₆₀ interference of Arndt and colleagues [ref: Arndt et al. 1999]. The Bell test page shows the loophole-free test of Hensen and colleagues [ref: Hensen et al. 2015]. A learner therefore sees the label change within a page, from *simulated sample* to *published measurement*, at the point where the argument moves from what the model predicts to what a laboratory found.
+
+### Published means checked against the original
+
+A label is only as honest as what stands behind it, and *published measurement* is the label that is easiest to misuse. Quantica's scientific validation policy sets three rules for it.
+
+1. **Every value names its source and page.** The policy keeps a table of verified values: what the value is, the page of the original it was read from, how it was checked, and the file that defines it. A value moves into that table only after it has been checked against the original publication.
+2. **Each value is checked by a test that reproduces something the paper printed.** Millikan's nine slopes reproduce his printed mean. Every one of Davisson and Germer's sixteen tabulated beams reproduces its printed V^½ sin θ to within 0.01. Hensen and colleagues' standard deviation is reproduced from their S and number of trials, and their p = 0.019 from the Gaussian tail.
+3. **The policy says how far each value can be trusted.** Millikan's six sodium points are printed only as a graph. The policy marks them "read from the graph, not printed as numbers" and records how they were read: from a 400 dpi scan, to about ±0.01 V. Where a figure is described rather than read, as for the measured C₆₀ pattern, the page gives the authors' description and no value. The counts in Hensen and colleagues' Fig. 4a, printed only in a figure, are not used at all.
+
+The same policy limits what the comparison claims. Millikan's potentials include the contact potential between his sodium and the copper collector. The page therefore compares only the slope of his line, h/e, with the model, not its offset, which is not a work function. And because no measured work function has yet been checked against a source, the page's work function stays an adjustable model parameter. It is not labelled as any named metal.
+
+### Why it matters for teaching
+
+The labels are designed to keep one distinction in view: a model's output, however realistic, is not evidence for the model. They do this without a lecture on epistemology: the learner meets the distinction on every page, at the moment it applies. Where a page pairs a simulated sample with a published measurement, the label marks exactly where the evidence enters the argument. Whether learners notice the labels, and whether they change how learners judge what a result shows, is not yet known. Section 7 includes it in the planned study.
+
+### Scope in the family
+
+The rule is fully implemented only in Quantica. Physica's experiments are mostly deterministic runs compared with published measurements, but its pages do not yet carry the label. Glass Qubit shows only simulator results and needs it least, but does not carry it either. The paper should state this unevenness. It is also the most direct extension the design suggests: adding the same four labels to Physica would cost little and make the family consistent.
