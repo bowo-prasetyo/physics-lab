@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 8
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 8, Conclusion:** the four principles as rules other developers can adopt, the family's unevenness, the classroom study as the next step, and the planned figures. Every section is now drafted. The outline's draft abstract no longer says the apps enforce prediction before running or that all three label their results, and its open questions list what is left before submission. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 2 and references
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 2, Related work,** and ends with a reference list of 28 works, each checked against Crossref. The draft's literature placeholders become author–year citations, and its tables are renumbered so that Section 2's comparison is Table 1. Software citations and the detailed comparison with QuVis are still to come. It reports no learning outcomes and claims none. Nothing in the app changes.

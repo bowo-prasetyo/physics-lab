@@ -439,6 +439,28 @@ The study below is a plan. It has not been run, and no results are reported.
 
 **Ethics and privacy.** Each setting would need the approval it requires: from the school, from guardians, or from a research ethics committee. Participation would be voluntary and anonymous. The apps send nothing about a learner (Section 6), so all data would be collected on paper or in the pilot's aggregate export, with the consent the setting requires. The pilot's own acknowledgement screen does not replace that approval.
 
+## 8 Conclusion
+
+We have described three learning apps built on one set of design principles, and the tests that hold those principles in place. None of the principles is tied to these apps' subjects. Each can be stated as a rule that other developers of simulations could adopt:
+
+1. **Ask for a prediction, and withhold the explanation until a run has tested it.** The rule needs only a test, for each prediction, that says when its evidence is in. Software can enforce the second half, evidence before explanation, without locking exploration (Section 4.1).
+2. **Let a prediction about random outcomes declare how many events decide it.** Choose the number so that the predicted outcome can be told from the nearest alternative, and say that the sample is too small until then. A single lucky run then cannot decide a prediction, and the software never tells a learner they were wrong on the strength of an unlucky one (Section 4.2).
+3. **Label the kind of every result.** A published measurement, an exact model, a numerical model and a simulated sample look alike on a screen. A label at the moment the learner sees the result keeps a simulation from being taken for evidence (Section 4.3).
+4. **Mark the kind of every interpretive statement.** Separating observation, prediction, postulate and interpretation lets a page discuss contested questions without teaching one answer as fact (Section 4.4).
+
+These rules cost little to state, but they are easily lost as an app grows. Written as automated tests, beside tests of the physics, they are checked on every change (Section 5). The same holds for the family's languages and privacy (Section 6). The family applies the rules unevenly. Only Quantica applies all four, and extending the result labels to Physica is the most direct next step for the software.
+
+Whether the design helps learners is not known. No learner has yet been studied using any of the apps, and this paper claims no learning gains. The next step is the classroom study in Section 7: a comparison with an established simulation or demonstration, measured with established instruments, in Indonesian and Japanese classrooms as well as English-speaking ones, with items aimed at each of the four rules.
+
+### Figures (planned)
+
+The figures are still to be made from the apps as they are in the version the paper cites:
+
+- **Figure 1.** A prediction before and after its run in each app: a prediction card in Physica and Quantica, and a lesson's prediction step in Glass Qubit (Section 3).
+- **Figure 2.** The parts of an experiment page in order, with the point where the explanation unlocks marked (Section 4.1).
+- **Figure 3.** The number of events needed against the gap between the predicted and the nearest alternative probability, with the 4 and 54 examples marked (Section 4.2).
+- **Figure 4.** The Bell test page's Meaning section with its four labels (Section 4.4).
+
 ## References
 
 Checked against Crossref in December 2026; each DOI resolves to the work cited. Software and the apps' own documents are still to be added, with archived versions (see the outline's open questions).
