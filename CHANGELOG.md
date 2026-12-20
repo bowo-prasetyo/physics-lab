@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 4.1
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 4.1, Predict, then evidence:** the shared prediction card and its three stages, which order it enforces and which it only asks for, the prediction counts by level, and how Glass Qubit differs. The outline links to it and adds an open question about Glass Qubit. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 5
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 5, Verification:** the test counts of the three apps, the layers of physics testing, the tests of teaching rules, and what passing tests do not establish. It reports no learning outcomes and claims none. Nothing in the app changes.
