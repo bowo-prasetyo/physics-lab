@@ -2,6 +2,35 @@
 
 > Status: **working draft**, December 2026. Sections are drafted one at a time against [the outline](FAMILY_PAPER_OUTLINE.md); sections not yet drafted are listed there. The draft reports no learning outcomes and claims none (house rule: *claim nothing unmeasured*). Citations marked `[ref: …]` are placeholders still to be looked up and checked. Code paths refer to the [Quantica repository](https://github.com/bowo-prasetyo/quantum-mechanics); numbers are as they were in December 2026.
 
+## 1 Introduction
+
+Interactive simulations are now a common part of physics teaching [ref: e.g. Wieman, Adams and Perkins 2008, on PhET]. They let a learner change a parameter and see its effect at once, which a textbook cannot do. The same ease has two risks. A learner can run a simulation without first expecting anything, so the result never confirms or contradicts a view they hold. And a simulation's output can look like data. Unless the page says so, a learner may not know whether a curve comes from a measurement, from an exact solution, or from a numerical model with assumptions of its own.
+
+### Why quantum physics raises the stakes
+
+In quantum physics both risks are larger. Outcomes are random, so a single short run can look like a confirmation or a refutation when it is neither: four atoms through a Stern–Gerlach magnet can all land in one spot by chance. A simulation that declares the learner right or wrong after such a run teaches the wrong lesson about evidence. Quantum mechanics also has interpretations that physicists still disagree about. A simulation's narration can present one of them, for example that a measurement "collapses" a real wave, as if it were established in the same way as the measured probabilities. Research on students' understanding of quantum measurement suggests these confusions are common [ref: e.g. studies of students' ideas about quantum measurement and probability].
+
+### What we built
+
+We describe three free, browser-based apps that share one set of design principles. Physica covers space, time and motion, from pendulum clocks to relativity and cosmology. Quantica covers the foundations of quantum physics, from the photoelectric effect to the Bell test. Glass Qubit teaches how a quantum computer works, with one to three qubits. Section 3 describes them. Physica's and Quantica's experiment pages share one structure: the phenomenon, a prediction, the experiment, its mathematics, and its meaning. Glass Qubit's lessons follow the same order in a shorter form. The rules that hold this order in place are written as automated tests, which run on every proposed change.
+
+### Contributions
+
+The paper describes four design principles and how they are checked:
+
+1. **Predict, then evidence (Section 4.1).** The learner commits to a prediction on a shared card, and its explanation stays locked until a run has tested it. The software enforces evidence before explanation. It asks for, but does not enforce, prediction before running.
+2. **Statistical evidence decides statistical predictions (Section 4.2).** A prediction about random outcomes declares how many events decide it, worked out so that the right answer can be told from the nearest wrong one. Until then, the card says the sample is still too small. This is the most original part of the design.
+3. **Saying what kind of result it is (Section 4.3).** Every Quantica view is labelled as a published measurement, an exact model, a numerical model or a simulated sample. A simulation is never presented as a measurement.
+4. **Four kinds of Meaning (Section 4.4).** Every statement in a Quantica *Meaning* section is marked as an observation, a prediction, a postulate or an interpretation, and no interpretation is written as settled fact.
+
+These rules are enforced by automated tests that sit beside tests of the physics against exact solutions, limits and published values (Section 5). All three apps are complete in English, Bahasa Indonesia and Japanese, and have no accounts or tracking (Section 6).
+
+The principles are not applied evenly across the family. Only Quantica labels its results and marks four kinds of Meaning statement, and Glass Qubit adopted the predict-then-evidence order in its lessons only in December 2026. The paper reports each principle where it applies and says where it does not.
+
+### What this paper does not claim
+
+This is a design paper. No learner has yet been studied using any of the apps, so it reports no learning gains and claims none. It describes what the apps are designed to do and how the design is verified. Section 7 states the limitations and sets out the study that would test whether the design helps learners.
+
 ## 3 The three apps
 
 The three apps share an audience, a method and a set of principles, but each follows its own subject along one thread. All three are aimed at curious beginners: high-school and first-year university learners, self-learners, and the teachers who work with them. All are free, run in the browser as static files with no accounts or back end, and are released under the MIT licence. A family document, kept identical in the three repositories, records the eight principles they share and where they differ on purpose [ref: FAMILY.md, cited by repository and version]. They share no code. Quantica's skeleton was copied once from Physica and has been independent since; Glass Qubit is built differently.

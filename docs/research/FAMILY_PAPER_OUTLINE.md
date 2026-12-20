@@ -12,7 +12,7 @@ Counts in this outline (experiments, lessons, test files) are as they were in De
 
 ## 1 Introduction
 
-The introduction argues that simulations make it easy to watch without predicting, and to mistake a model for a measurement. These apps are built so that neither happens by accident.
+The introduction argues that simulations make it easy to watch without predicting, and to mistake a model for a measurement. These apps are built so that neither happens by accident. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#1-introduction); the notes below were its plan.
 
 1. **The problem.** Interactive simulations are widely used in physics teaching. Learners can run them without first committing to an expectation, and many do not show whether a result is data or a model.
 2. **Why it matters more in quantum physics.** Outcomes are random, so a single run can look like a confirmation or a refutation. Interpretations are contested, so a simulation's narration can teach an interpretation as fact.

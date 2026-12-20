@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's Section 1
+
+- **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 1, Introduction:** the two risks of simulations (watching without predicting, and mistaking a model for a measurement), why quantum physics raises them, the three apps, the four principles as contributions with where each applies, and what the paper does not claim. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 7
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now drafts Section 7, Limitations and planned evaluation:** no learner data, the designers describing their own design, rules enforced only in part, the family's unevenness, and a planned study with a comparison group, established instruments, three languages, an item for each design principle, and ethics approval. It reports no learning outcomes and claims none, and says no study has been run. Nothing in the app changes.
