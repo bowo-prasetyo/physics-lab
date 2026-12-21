@@ -4,7 +4,11 @@ What Physica has built, and what had to be reworked along the way. The [curricul
 
 Each entry describes what exists and what it is designed to do. None of it is evidence that learning improved: that needs the [assessment pilot](docs/product/ASSESSMENT_PILOT_PLAN.md).
 
-## Unreleased
+## 1.0.0 (2026-12-21)
+
+### Citation
+
+- **`CITATION.cff` describes the app for citation:** its title, a short abstract, its author, licence, source and live site. GitHub shows it as "Cite this repository", and Zenodo uses it to archive each GitHub Release with a DOI.
 
 ### The paper's last unchecked sources, replaced
 
