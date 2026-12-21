@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file, or cite the archived version you used."
+type: software
+title: "Physica: interactive experiments on space, time and motion"
+abstract: "Physica is a free, browser-based learning app with interactive experiments about space, time and motion, from everyday motion to relativity and cosmology, for high-school and undergraduate learners. In every experiment the learner is asked for a prediction, and its explanation stays locked until a run has tested it. It runs in English, Indonesian and Japanese, without accounts or tracking."
+authors:
+  - given-names: Bowo
+    family-names: Prasetyo
+repository-code: "https://github.com/bowo-prasetyo/physics-lab"
+url: "https://bowo-prasetyo.github.io/physics-lab/"
+license: MIT
+keywords:
+  - "physics education"
+  - "interactive simulation"
+  - "predict-observe-explain"
+  - "mechanics"
+  - "relativity"
+  - "cosmology"
