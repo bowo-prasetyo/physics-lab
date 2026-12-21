@@ -1,0 +1,220 @@
+# Waiting for the evidence: design rules for predictions, results and interpretation in an interactive quantum physics simulation
+
+[Author name, affiliation and email, for the authors to complete: the journal's review is single-anonymous, so the manuscript names its authors.]
+
+**Keywords:** quantum mechanics education, interactive simulation, predict–observe–explain, Stern–Gerlach experiment, statistical evidence, interpretation of quantum mechanics
+
+## Abstract
+
+Interactive simulations of quantum experiments let students predict an outcome, run the experiment and read an explanation. Random outcomes make this cycle fragile: a short run of events can seem to confirm a wrong prediction or refute a right one, and a simulation that then reveals its explanation endorses a conclusion the evidence does not support. Simulated data can also be mistaken for measurements, and narration can present one interpretation of quantum mechanics as established fact. We describe three design rules, implemented in Quantica, a free, open-source browser application for first-year undergraduate courses on the foundations of quantum physics, First, every prediction about frequencies or distributions declares how many events decide it, computed from the options it must tell apart; until then, the explanation stays locked and the student is told that the sample is still too small. Second, every result is labelled as a published measurement, an exact model, a numerical model or a simulated sample. Third, every statement in the section that discusses an experiment's meaning is marked as an observation, a prediction, a postulate or an interpretation. Each rule is enforced by automated tests that run beside tests of the physics, and each experiment checks its own decision numbers by seeded simulation; one such check found that the rule for interference patterns needed a safety margin. The rules are illustrated with the Stern–Gerlach experiment, in which the number of atoms needed ranges from 20 to 54. The application has not yet been evaluated with students, and we report no learning gains. We set out the study that would test whether the rules help students, and argue that they can be adopted by other developers of simulations at little cost.
+
+## 1 Introduction
+
+Interactive simulations are now a common part of physics teaching (Wieman, Adams and Perkins 2008). In quantum physics they show what no laboratory course can easily show: single atoms, electrons or photons arriving one at a time and building up a distribution. The same strength brings three risks.
+
+First, outcomes are random, so a short run can mislead. A student who predicts that half the atoms in a Stern–Gerlach experiment are deflected up, and sees seven of the first ten go up, may conclude that the prediction failed. A student who predicts that all of them go up, and sees the first four go up, may conclude that it succeeded. If the simulation then reveals its explanation, it has endorsed a conclusion that the evidence does not support, and it has taught the wrong lesson about evidence. Second, a simulated sample can look exactly like a measurement. The dots that build up on a simulated double-slit screen are indistinguishable from the single-electron detections of a real experiment (Tonomura et al. 1989; Bach et al. 2013). Third, quantum mechanics has interpretations that physicists still debate, and a simulation's narration can state one of them, for example that measurement "collapses" a real wave, in the same voice as a measured probability. Research reports widespread difficulties with the fundamental concepts of quantum mechanics (Singh and Marshman 2015; Krijtenburg-Lewerissa et al. 2017), and students' views of interpretation depend on how explicitly it is taught (Baily and Finkelstein 2010).
+
+This paper describes three design rules that address these risks, as implemented in Quantica, a free, browser-based application on the foundations of quantum physics:
+
+1. **Statistical evidence decides statistical predictions** (section 4). A prediction about random outcomes declares how many events decide it. Until then the explanation stays locked, and the student is told that the sample is still too small.
+2. **Every result says what kind it is** (section 5): a published measurement, an exact model, a numerical model or a simulated sample.
+3. **Every statement about meaning says what kind it is** (section 6): an observation, a prediction, a postulate or an interpretation.
+
+Each rule is written as an automated test that runs on every change to the software (section 7).
+
+Quantica is intended for first-year undergraduate courses in modern physics or introductory quantum mechanics, and for students learning these topics on their own; it is also usable in the final year of secondary school. Its Beginner level needs no more than algebra and probability; its Intermediate and Advanced levels add the formalism, such as state vectors, the Born rule and the Schrödinger equation, to the same experiments. It is complete in English, Indonesian and Japanese, has no accounts or tracking, and is released under the MIT licence (Prasetyo 2026b). It has two sister applications built on the same principles, Physica on space, time and motion (Prasetyo 2026a) and Glass Qubit on quantum computing (Prasetyo 2026c); a shared design document records the principles (Prasetyo 2026d), and an extended account of all three is kept with the software (Prasetyo 2026a).
+
+This is a design paper. No student has yet been studied using the application, so we report no learning gains and claim none. Section 8 sets out the study that would test the design.
+
+## 2 Related work
+
+The predict–observe–explain sequence asks students to predict the result of a demonstration and give their reasons, observe it, and explain any discrepancy (White and Gunstone 1992; Kearney 2004). Interactive lecture demonstrations brought it into physics lectures (Sokoloff and Thornton 1997). In one introductory course, students who predicted a demonstration's outcome before seeing it explained it better on a later test than students who only watched it, at a cost of about two minutes per demonstration (Crouch et al. 2004). Software has asked for predictions before: Kearney and colleagues built computer-based predict–observe–explain tasks with video demonstrations, in which the program recorded each student's prediction and reasons (Kearney et al. 2001; Kearney 2004). In these designs the explanation comes from the students or the teacher. In Quantica the page asks for the prediction and withholds its own explanation until a run has tested it.
+
+The PhET project's simulations, including those on quantum mechanics, are designed as open environments for exploration, refined through student interviews; predictions come from the student's own questions or from activities and clicker questions around the simulation (McKagan et al. 2008; Wieman, Perkins and Adams 2008). QuVis, from the University of St Andrews, is the closest neighbour. Its simulations guide students through the design of the controls, a step-by-step exploration and an accompanying activity, and show the experimentally determined and theoretical probabilities side by side as outcomes accumulate (Kohnle et al. 2014). They were refined through observation sessions and class trials, with gains from pre-test to post-test reported in one class (Kohnle et al. 2015). How many outcomes are enough is left to the student and the activity; one simulation, on quantum key distribution, asks students to compare 20 bits when testing for an eavesdropper (Kohnle and Rizzoli 2017). Two QuVis simulations compare entangled pairs with local hidden-variable models (Kohnle et al. 2014). In the published descriptions we read, neither PhET nor QuVis states a rule for how many outcomes decide a prediction, labels the kind of each result, or labels the kind of each interpretive statement; these are what Quantica adds. QuVis and PhET, unlike Quantica, have been evaluated with students.
+
+Two strands of research motivate the rules. Students often treat quantum uncertainty as measurement error or disturbance (Styer 1996; Ayene, Kriek and Damtie 2011), which a single short run can seem to support. And students' preferred interpretations vary with how explicitly instructors address interpretation; left unattended, students often develop their own (Baily and Finkelstein 2010, 2015).
+
+## 3 Quantica and its prediction cycle
+
+Quantica's ten experiments, in seven modules, run from the photoelectric effect and blackbody radiation through the double slit, the particle in a box, tunnelling and the uncertainty relations to the Stern–Gerlach experiment and a Bell test. Every experiment page has the same sections in the same order: the phenomenon, *Predict*, *Experiment*, *Mathematics* and *Meaning*. *Mathematics* and *Meaning* start collapsed, so the page leads with the question; a test fails if any page breaks the order.
+
+Predictions are made on a card that every experiment shares (figure 1). The student chooses one option and locks it in. The card then says what to do to test the prediction and, if the student is running the experiment in a way that does not test it, gives a hint such as "Choose one magnet to test this prediction". Each prediction carries a function of the student's runs that decides when its evidence is in. The explanation appears only when the student has committed a prediction and that function is satisfied. The card then says whether the observation matches the prediction, what was observed, and why.
+
+The software enforces one order strictly: evidence before explanation. It asks for, but does not enforce, prediction before running. A student who runs the experiment first and predicts afterwards sees the explanation as soon as they commit. Enforcing that order too would mean locking the experiment until every prediction was made, which would block the open exploration the page also invites.
+
+Each wrong option is written to be a view a student might really hold. In the first Stern–Gerlach prediction the options are two separate spots, one long smear, and a single spot in the middle. The smear is what a classical magnetic moment would produce, and what Gerlach and Stern set out to test, so a student who predicts it is wrong in a historically meaningful way. The three levels add predictions as well as mathematics: of Quantica's 53 predictions, 28 appear at Beginner, 17 more at Intermediate and 8 more at Advanced, and no topic is hidden at a lower level.
+
+[Figure 1 about here.]
+
+**Figure 1.** One prediction in each of three sister applications, at three stages: (left) predicting; (middle) waiting for the evidence; (right) after the evidence, when the explanation unlocks. Top row: the Physica application's circular-orbit experiment, a deterministic run. Middle row: Quantica's Stern–Gerlach experiment with one magnet; after 10 of the 20 atoms needed, the card says that nothing is yet known about the prediction. Bottom row: Glass Qubit's lesson on superposition. Screenshots of the archived versions (Prasetyo 2026a, 2026b, 2026c), English interface, Beginner level.
+
+## 4 Statistical evidence decides statistical predictions
+
+Quantica treats the size of the sample as part of a statistical prediction. Every prediction about frequencies or distributions declares how many events decide it. Until a run reaches that number, the card neither reveals the explanation nor tells the student whether they were right. It shows how many events have been collected and how many are needed, and says:
+
+> Not decided yet. With this few events, the options cannot be told apart, so nothing is known yet about your prediction. Keep collecting.
+
+Once the number is reached, the explanation unlocks whatever the student predicted.
+
+### 4.1 Deciding between two probabilities
+
+Most predictions offer options that each claim a probability for one outcome: "all the atoms go up" claims 1, "about half" claims 0.5. The number of events needed is the smallest sample for which the observed frequency can tell the correct probability from the nearest wrong one. After *n* independent events, the frequency of an outcome of probability *p* scatters with standard deviation √(*p*(1 − *p*)/*n*). Two probabilities *p*₁ and *p*₂ are taken to be told apart once their 95% intervals no longer overlap:
+
+$$
+n = \left\lceil \left( \frac{z\,\left(\sqrt{p_1(1-p_1)} + \sqrt{p_2(1-p_2)}\right)}{\lvert p_1 - p_2 \rvert} \right)^{2} \right\rceil, \qquad z \approx 1.96 .
+\tag{1}
+$$
+
+A prediction compares the correct option with every wrong option that claims a probability, and takes the largest *n*. The number grows with the inverse square of the gap between the options (figure 2): telling 0.5 from a certainty takes 4 events, telling 0.5 from 0.75 takes 54. Equation (1) is not a formal hypothesis test with a stated error rate. It is chosen because it gives the right behaviour and can be explained at the student's level: the closer the alternatives, the more events it takes.
+
+[Figure 2 about here.]
+
+**Figure 2.** Events needed by equation (1) to tell a predicted probability of 0.5 from an alternative, against the gap between them, with the examples of 4 and 54 events and the Stern–Gerlach page's minimum of 20 atoms marked. Computed with the application's own function.
+
+### 4.2 Deciding between distributions
+
+Some predictions concern a whole distribution: whether electrons sent one at a time through two slits build an interference pattern or the sum of two single-slit patterns. Here the application asks how many detections make a sample drawn from the correct distribution *p* reject the wrong distribution *q* in a χ² test at the 5% level, in about 95% of samples. With *k* + 1 bins, Pearson's statistic for such a sample has mean about *k* + λ and variance about 2(*k* + 2λ), where
+
+$$
+\lambda = n \sum_i \frac{(p_i - q_i)^2}{q_i} .
+\tag{2}
+$$
+
+The required *n* is the smallest for which the statistic, 1.645 standard deviations below its mean, still exceeds the 5% critical value of χ², computed with the Wilson–Hilferty approximation (Wilson and Hilferty 1931).
+
+### 4.3 Each experiment checks its numbers by simulation
+
+Both rules rest on normal approximations, so each experiment tests its own numbers with seeded simulation rather than trusting them. Every random outcome in Quantica comes from a seeded generator, and the seed is part of the page's address, so a shared link replays the same run and a test can draw thousands of reproducible samples. On the Stern–Gerlach page, a test draws 1000 samples of the required size for each prediction and requires that in at least 95% of them the observed fraction is closer to the correct option than to every wrong one.
+
+That page also sets a minimum. Some wrong options are ruled out by where the atoms land, not by how many go up: a continuous smear, the classical expectation, is refuted when atoms arrive in only two spots, and equation (1) alone could then ask for a single atom. The page asks for at least 20: under a uniform smear, the chance that 20 atoms all land near the two spots is below 10⁻¹⁰. Table 1 gives the result.
+
+**Table 1.** Atoms that decide each Stern–Gerlach prediction. "Rule" is equation (1), or 1 where the wrong option is ruled out by position.
+
+| Prediction | Correct option | Nearest wrong option | Rule | Required |
+| --- | --- | --- | --- | --- |
+| One magnet: what builds up? | Two spots (half up) | A smear or a middle spot | 1 | 20 |
+| Two magnets along the same axis | All up | Three quarters up | 12 | 20 |
+| Second magnet at 90° | Half up | All up | 4 | 20 |
+| Magnets along *z*, then *x*, then *z* | Half up | Three quarters up | 54 | 54 |
+| Second magnet at 60° | Three quarters up | Half up | 54 | 54 |
+| Second magnet at 180° | All down | Half up | 4 | 20 |
+
+The double-slit page shows why the check matters. The χ² rule assumes that most of the screen's 100 bins expect more than a few detections. At 800 eV and a slit separation of 420 nm, only 76% of 200 seeded samples of the rule's size rejected the wrong pattern, not the intended 95%. The page now multiplies the rule's number by 1.25 and never accepts fewer than 100 detections. With that margin, at least 93% of samples rejected the wrong pattern at each of 16 settings across the page's range (50 to 800 eV, 150 to 600 nm), for both patterns. The weakness and its correction are recorded beside the code and tested.
+
+### 4.4 Model values wait for the evidence
+
+A model value shown beside the sample can answer a prediction as surely as the explanation can: the model probability of 0.75 for a magnet at 60°, an expected interference curve, or a model Bell score. On the four pages that show a simulated sample, such a value stays hidden while a prediction it bears on is open at the student's level, and a note says that it will appear once the evidence decides. Each page's tests check that the value is hidden before and shown after. The *Mathematics* section is treated as reference and stays open; its heading asks students to read it after the run.
+
+### 4.5 What the rule is designed to do
+
+The rule is designed to make one idea visible: a short run does not decide a statistical question, and how many events are needed depends on how close the alternatives are. A student who predicts three quarters for the 60° magnet must collect 54 atoms; one who predicts "all down" at 180° needs only the minimum of 20. The rule also stops the software from telling a student they were wrong on the strength of an unlucky sample. It has costs: some predictions take longer to resolve, and the card cannot stop a student from reading a pattern into an undecided sample on the screen.
+
+Teachers can use the same reasoning without the software. Equation (1) gives a quick answer to a question that arises whenever students count random binary outcomes, as with single photons passing a polariser: how many are enough to tell my prediction from the alternative?
+
+## 5 Every result says what kind it is
+
+Quantica labels every result as one of four kinds (table 2). The label sits at the top of the *Experiment* section, for example "Kind of result: **Simulated sample**. Random outcomes drawn from a model, not measurements", and is translated like every other text. One test fails if any page lacks a label; another fails if the label is not inside the *Experiment* section.
+
+**Table 2.** The four kinds of result, with the explanation each label carries and an example.
+
+| Kind | Explanation on the label | Example |
+| --- | --- | --- |
+| Published measurement | A real laboratory result, with its source and uncertainty | Millikan's stopping voltages for sodium |
+| Exact model | An exact prediction under ideal assumptions | Energies of a particle in a box |
+| Numerical model | An approximate solution, with its method and limitations | Wave-packet evolution by the Crank–Nicolson method |
+| Simulated sample | Random outcomes drawn from a model, not measurements | Detections on the double-slit screen |
+
+Four experiments show an exact model, two a numerical model and four a simulated sample. Three pages place published measurements beside their model, each in a panel with its own label: Millikan's photoelectric measurements (Millikan 1916), Davisson and Germer's electron diffraction (Davisson and Germer 1927) and the C₆₀ interference of Arndt and colleagues (Arndt et al. 1999), and the loophole-free Bell test of Hensen and colleagues (Hensen et al. 2015). A student therefore sees the label change within a page, from *simulated sample* to *published measurement*, at the point where the argument moves from what the model predicts to what a laboratory found.
+
+The *published measurement* label is the easiest to misuse, so the project's validation policy sets three conditions for it. Every value names the page of the original it was read from. Every value is checked by a test that reproduces something the paper printed: Millikan's nine slopes reproduce his printed mean, and each of Davisson and Germer's sixteen tabulated beams reproduces its printed *V*^½ sin θ to within 0.01. And the policy says how far each value can be trusted: Millikan's sodium points, printed only as a graph, are marked as read from a scan to about ±0.01 V. The same care limits the comparison itself. Millikan's potentials include the contact potential with his collector, so the page compares only the slope of his line, *h*/*e*, with the model, not its offset.
+
+The labels are designed to keep in view that a model's output, however realistic, is not evidence for the model, at the moment the student meets each result rather than in a separate lesson.
+
+## 6 Every statement about meaning says what kind it is
+
+Each experiment page ends with a *Meaning* section in which every statement is marked as one of four kinds, grouped under headings that name and explain the kind (table 3). A section on what the model assumes follows.
+
+**Table 3.** The four kinds of statement, with the explanation on the page, and their numbers across the ten experiments.
+
+| Kind | Explanation on the page | Statements |
+| --- | --- | --- |
+| Observation | What the experiment shows, or what was measured in a real laboratory | 22 |
+| Prediction | What the mathematical model calculates | 13 |
+| Postulate | An assumption of the theory, not derived from it | 16 |
+| Interpretation | A view of what is really happening, which the experiment does not settle | 10 |
+
+The Bell test page (figure 3) shows how the kinds divide one argument. Two observations: in the simulation, entangled pairs reach a score |*S*| near 2.8 while the hidden-variable model stays at or below 2; and Hensen and colleagues measured *S* = 2.42 ± 0.20 from 245 trials with electron spins 1.3 km apart. Two predictions: quantum mechanics gives *E*(*a*, *b*) = −cos(*a* − *b*) for the singlet state, so |*S*| up to 2√2, while any model in which each particle carries answers fixed in advance gives |*S*| ≤ 2. One postulate: two particles can share a state that is not a pair of single-particle states, and the Born rule gives the probabilities of their joint outcomes. And one interpretation, which names three positions (giving up the idea that results exist before they are measured, pilot-wave theory's instantaneous influence, and questioning the free choice of settings) and ends: "They all agree on every probability on this page, and none of them lets the correlations carry a message."
+
+[Figure 3 about here.]
+
+**Figure 3.** The Meaning section of Quantica's Bell test page, with its statements grouped as observations, predictions, a postulate and an interpretation. Screenshot of the archived version (Prasetyo 2026b), English interface.
+
+Every experiment has exactly one interpretation statement, and each sets out at least two answers to an open question. Eight of the ten then say that the answers make the same predictions, as on the double-slit page: "Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Every standard interpretation predicts the same pattern." This pattern is designed to show that the open question is real, so that no interpretation is taught as fact, and that it does not touch the predictions the student has just tested. It is the authors' practice, not a rule the tests enforce.
+
+A test checks every Meaning section for four things: every statement has one of the four kinds; there is at least one observation and one prediction; no interpretation contains words that present it as settled fact ("proves", "proven", "settled", "definitely", "certainly", "really is"); and every observation names its source, the simulation or a real experiment. The last two checks are word lists and catch only direct slips. An interpretation can present itself as fact without any of the listed words. What the tests guarantee is the structure; whether each statement is honest about its kind still depends on the author and on review.
+
+## 7 How the rules are tested
+
+The application's physics lives in a framework-free engine, which a test keeps separate from the interface. Its tests check exact limits, numerical methods against exact solutions (the Crank–Nicolson solver reproduces the spreading free Gaussian and converges at second order), conservation of the norm to 10⁻¹⁰, Born-rule frequencies with fixed seeds, and each published value against its source. Beside them, tests check the teaching rules: the page layout, each statistical decision number by simulation, the result labels, the Meaning sections, and that a topic is listed as covered only if a prediction lets students test it. In the archived version, 695 tests run on every proposed change, 192 of them on the engine, together with browser tests that include automated accessibility checks and an audit of every page in Indonesian and Japanese.
+
+Passing tests show that the code agrees with the specified equations, limits and published values. They do not show that the models are the right ones, and they are not expert review: they were written by the people who wrote the code.
+
+## 8 Limitations and planned evaluation
+
+The main limitation is that no student has yet been studied using the application, so nothing here is evidence of learning. The rationale for each rule is the designers' own. Prediction before running is asked for but not enforced. The Meaning checks cannot judge whether a statement is honest about its kind. And the sister applications apply the rules unevenly: Physica, whose experiments are mostly deterministic, has the prediction cycle but neither result labels nor the four kinds of Meaning statement.
+
+The planned study is a comparison between classes that use Quantica and classes that meet the same experiments through another simulation without the enforced cycle, or through a teacher's demonstration, with classes rather than students assigned to each condition. The Quantum Mechanics Conceptual Survey would compare groups after the experiments; its authors validated it mainly in sophomore modern physics courses and recommend it as a post-test only, so its fit to first-year students would be checked first (McKagan, Perkins and Wieman 2010). Items aimed at each rule would ask: after a statistical experiment, what does one short run of a few events show? Is a simulated pattern evidence for the model that produced it? Can students sort statements from an unfamiliar experiment into the four kinds? And how often do students run an experiment before predicting, which would be observed, since the application records nothing? The three languages allow the study to run in Indonesian and Japanese classrooms as well as English-speaking ones. Each setting would need its own ethical approval, and all data would be gathered outside the application.
+
+## 9 Conclusion
+
+Three rules, none tied to quantum physics alone, can be adopted by any developer of simulations. Let a prediction about random outcomes declare how many events decide it, and say until then that the sample is too small. Label every result as a measurement, an exact model, a numerical model or a simulated sample. And mark every statement about meaning as an observation, a prediction, a postulate or an interpretation. Each rule costs little to state but is easily lost as software grows; written as automated tests beside the tests of the physics, each is checked on every change. Whether the rules help students is not yet known, and the classroom study in section 8 is the next step.
+
+## Acknowledgements
+
+[Conflicts of interest: to be completed by the authors, or a statement that there are none.]
+
+[Funding: to be completed by the authors, with any funder and grant number, or a statement that the work received no funding.]
+
+[Other acknowledgements and author contributions: to be completed by the authors.]
+
+**AI disclosure.** During the development of the application and the preparation of this manuscript, the authors used Claude Code (Anthropic), an AI coding assistant, to support writing and testing the application's code, drafting the text, making the figures, and locating and checking the cited literature. Commits to which it contributed carry a co-author line: 41 of the 80 commits in the archived version of Quantica. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content of the manuscript. [The authors to confirm this statement before submission.]
+
+## Data availability statement
+
+No data about students were collected. The software, with its tests and the scripts that made the figures, is openly available under the MIT licence in the archived versions cited (Prasetyo 2026a, 2026b, 2026c).
+
+## Ethical statement
+
+This work reports no research with human participants, so no ethical approval was required.
+
+## References
+
+- Arndt M, Nairz O, Vos-Andreae J, Keller C, van der Zouw G and Zeilinger A 1999 Wave–particle duality of C60 molecules *Nature* **401** 680–2 https://doi.org/10.1038/44348
+- Ayene M, Kriek J and Damtie B 2011 Wave-particle duality and uncertainty principle: phenomenographic categories of description of tertiary physics students' depictions *Phys. Rev. ST Phys. Educ. Res.* **7** 020113 https://doi.org/10.1103/PhysRevSTPER.7.020113
+- Bach R, Pope D, Liou S-H and Batelaan H 2013 Controlled double-slit electron diffraction *New J. Phys.* **15** 033018 https://doi.org/10.1088/1367-2630/15/3/033018
+- Baily C and Finkelstein N D 2010 Teaching and understanding of quantum interpretations in modern physics courses *Phys. Rev. ST Phys. Educ. Res.* **6** 010101 https://doi.org/10.1103/PhysRevSTPER.6.010101
+- Baily C and Finkelstein N D 2015 Teaching quantum interpretations: revisiting the goals and practices of introductory quantum physics courses *Phys. Rev. ST Phys. Educ. Res.* **11** 020124 https://doi.org/10.1103/PhysRevSTPER.11.020124
+- Crouch C H, Fagen A P, Callan J P and Mazur E 2004 Classroom demonstrations: learning tools or entertainment? *Am. J. Phys.* **72** 835–8 https://doi.org/10.1119/1.1707018
+- Davisson C and Germer L H 1927 Diffraction of electrons by a crystal of nickel *Phys. Rev.* **30** 705–40 https://doi.org/10.1103/PhysRev.30.705
+- Hensen B *et al* 2015 Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres *Nature* **526** 682–6 https://doi.org/10.1038/nature15759
+- Kearney M 2004 Classroom use of multimedia-supported predict–observe–explain tasks in a social constructivist learning environment *Res. Sci. Educ.* **34** 427–53 https://doi.org/10.1007/s11165-004-8795-y
+- Kearney M, Treagust D F, Yeo S and Zadnik M G 2001 Student and teacher perceptions of the use of multimedia supported predict–observe–explain tasks to probe understanding *Res. Sci. Educ.* **31** 589–615 https://doi.org/10.1023/A:1013106209449
+- Kohnle A, Bozhinova I, Browne D, Everitt M, Fomins A, Kok P, Kulaitis G, Prokopas M, Raine D and Swinbank E 2014 A new introductory quantum mechanics curriculum *Eur. J. Phys.* **35** 015001 https://doi.org/10.1088/0143-0807/35/1/015001
+- Kohnle A, Baily C, Campbell A, Korolkova N and Paetkau M J 2015 Enhancing student learning of two-level quantum systems with interactive simulations *Am. J. Phys.* **83** 560–6 https://doi.org/10.1119/1.4913786
+- Kohnle A and Rizzoli A 2017 Interactive simulations for quantum key distribution *Eur. J. Phys.* **38** 035403 https://doi.org/10.1088/1361-6404/aa62c8
+- Krijtenburg-Lewerissa K, Pol H J, Brinkman A and van Joolingen W R 2017 Insights into teaching quantum mechanics in secondary and lower undergraduate education *Phys. Rev. Phys. Educ. Res.* **13** 010109 https://doi.org/10.1103/PhysRevPhysEducRes.13.010109
+- McKagan S B, Perkins K K, Dubson M, Malley C, Reid S, LeMaster R and Wieman C E 2008 Developing and researching PhET simulations for teaching quantum mechanics *Am. J. Phys.* **76** 406–17 https://doi.org/10.1119/1.2885199
+- McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
+- Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
+- Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280 (the extended account of the three applications is the file `docs/research/FAMILY_PAPER_DRAFT.md`)
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476314
+- Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
+- Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, design document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
+- Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117
+- Sokoloff D R and Thornton R K 1997 Using interactive lecture demonstrations to create an active learning environment *Phys. Teach.* **35** 340–7 https://doi.org/10.1119/1.2344715
+- Styer D F 1996 Common misconceptions regarding quantum mechanics *Am. J. Phys.* **64** 31–4 https://doi.org/10.1119/1.18288
+- Tonomura A, Endo J, Matsuda T, Kawasaki T and Ezawa H 1989 Demonstration of single-electron buildup of an interference pattern *Am. J. Phys.* **57** 117–20 https://doi.org/10.1119/1.16104
+- White R and Gunstone R 1992 *Probing Understanding* (first published 1992; Routledge edition 2014) https://doi.org/10.4324/9780203761342
+- Wieman C E, Adams W K and Perkins K K 2008 PhET: simulations that enhance learning *Science* **322** 682–3 https://doi.org/10.1126/science.1161948
+- Wieman C E, Perkins K K and Adams W K 2008 Oersted Medal Lecture 2007: interactive simulations for teaching physics: what works, what doesn't, and why *Am. J. Phys.* **76** 393–9 https://doi.org/10.1119/1.2815365
+- Wilson E B and Hilferty M M 1931 The distribution of chi-square *Proc. Natl Acad. Sci.* **17** 684–8 https://doi.org/10.1073/pnas.17.12.684
