@@ -507,11 +507,11 @@ The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to 
 
 ### Conflicts of interest and funding
 
-[To be completed by the authors: any conflicts of interest, and any funding for the work, or a statement that there was none.] The apps are free and open source, and have no accounts or tracking (Section 6).
+The author declares no conflicts of interest. This work received no funding. The apps are free and open source, and have no accounts or tracking (Section 6).
 
 ### Acknowledgements
 
-[To be completed by the authors.]
+[To be completed by the author, or removed if there are none.]
 
 ## References
 

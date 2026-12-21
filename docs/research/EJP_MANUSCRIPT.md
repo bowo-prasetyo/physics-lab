@@ -175,11 +175,9 @@ Three rules, none tied to quantum physics alone, can be adopted by any developer
 
 ## Acknowledgements
 
-[Conflicts of interest: to be completed by the authors, or a statement that there are none.]
+The author declares no conflicts of interest. This work received no funding.
 
-[Funding: to be completed by the authors, with any funder and grant number, or a statement that the work received no funding.]
-
-[Other acknowledgements and author contributions: to be completed by the authors.]
+[Other acknowledgements: to be completed by the author, or removed if there are none.]
 
 **AI disclosure.** During the development of the application and the preparation of this manuscript, the authors used ChatGPT (OpenAI) to brainstorm and design the first draft of the applications, and Claude Code (Anthropic), an AI coding assistant, to support writing and testing the application's code, drafting the text, making the figures, and locating and checking the cited literature. Commits to which it contributed carry a co-author line: 41 of the 80 commits in the archived version of Quantica. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content of the manuscript.
 
