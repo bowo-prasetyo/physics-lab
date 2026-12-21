@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper on model values
+
+- **Section 4.2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now describes Quantica's new rule that model values wait for the evidence,** and Section 2 no longer calls the gap open. The outline's open question is ticked. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's comparison with QuVis
 
 - **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now compares QuVis with Quantica** on how each guides the learner, handles random outcomes and treats interpretation, from the full texts of three QuVis papers, with Table 1 and the reference list to match. It records one gap the comparison found in Quantica: two pages can show the model's expected distribution before the evidence decides the prediction. It reports no learning outcomes for these apps and claims none. Nothing in the app changes.
