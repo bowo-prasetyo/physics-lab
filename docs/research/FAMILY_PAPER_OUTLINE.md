@@ -2,7 +2,7 @@
 
 > Status: **draft outline**, December 2026. It plans a design paper about the three sister apps. It reports no learning outcomes and claims none (house rule: *claim nothing unmeasured*). Decided: one family paper, not a paper per app.
 
-This is a design paper: it describes and justifies the apps and reports no learning outcomes. Target *Physics Education* (IOP) or the *European Journal of Physics*, about 6,000 words; a shorter version could go to the PERC or GIREP proceedings.
+This is a design paper: it describes and justifies the apps and reports no learning outcomes. Decided venue: the *European Journal of Physics*, whose papers are typically no more than 4,000 words. The journal version, [EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), focuses on Quantica's three rules (Sections 4.2 to 4.4); [the full draft](FAMILY_PAPER_DRAFT.md) stays as the extended account. [EJP_SUBMISSION.md](EJP_SUBMISSION.md) lists the journal's requirements and what is left for the authors.
 
 **Working title:** Predict before you see: design principles for a family of open, trilingual physics learning apps, from space and time to quantum measurement
 
@@ -172,7 +172,7 @@ The statements journals ask for: software availability (repositories, licence, l
 
 - [x] One family paper, or a paper per app? Decided: one family paper. Sections 4.2 to 4.4 remain its main contribution.
 - [x] Glass Qubit marked a prediction and showed the lesson's result as soon as the learner predicted, before the evidence. Decided: brought into line with principle 3 ([quantum-lab#47](https://github.com/bowo-prasetyo/quantum-lab/pull/47)); Section 4.1 describes the new order.
-- [ ] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first?
+- [x] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first? Decided: the *European Journal of Physics*, online submission with no presentation, as a focused paper of about 4,000 words on Quantica's three rules ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md)). *Physics Education* is the fallback.
 - [ ] Who will do an independent expert review of the physics before submission?
 - [x] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes. Done: Physica 1.0.0, Quantica 1.0.0 and Glass Qubit 1.1.0 were released on GitHub and archived on Zenodo on 21 December 2026; Section 9 gives their DOIs, and the paper's counts are those of these versions.
 - [ ] Authorship, conflicts of interest, funding and acknowledgements: fill in the bracketed items of Section 9.
