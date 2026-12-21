@@ -477,6 +477,42 @@ The figures are in [`figures/`](figures/), with a note on how each was made and 
 - **Figure 3** ([`figure-3-events-needed.svg`](figures/figure-3-events-needed.svg)). The number of events needed to tell a predicted probability of 0.5 from an alternative, against the gap between them, computed with Quantica's own rule, with the 4 and 54 examples and the Stern–Gerlach page's floor of 20 atoms marked (Section 4.2).
 - **Figure 4** ([`figure-4-bell-meaning.png`](figures/figure-4-bell-meaning.png)). The Meaning section of Quantica's Bell test page, with its four kinds of statement (Section 4.4).
 
+## 9 Declarations
+
+This section collects the statements journals ask for. Items in square brackets are for the authors to complete before submission; nothing in them is assumed here.
+
+### Software availability
+
+All three apps are free to use in a web browser, and their source code is public under the MIT licence:
+
+| App | Source | Live site |
+| --- | --- | --- |
+| Physica | https://github.com/bowo-prasetyo/physics-lab | https://bowo-prasetyo.github.io/physics-lab/ |
+| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ |
+| Glass Qubit | https://github.com/bowo-prasetyo/quantum-lab | https://bowo-prasetyo.github.io/quantum-lab/ |
+
+The paper describes the apps' main branches as they were in December 2026; the figures record the exact commits they were made from (see *Figures*). The live sites change as the apps are developed, so the paper will cite archived versions, each with a DOI: [archive DOIs for the three versions described]. The automated tests that Section 5 reports are part of each repository and run on every change.
+
+### Data availability
+
+No data about learners were collected for this paper, and the apps collect none (Section 6). The numbers the paper reports about the apps (counts of experiments, predictions and tests, the events that decide each prediction, and Figure 3) come from the apps' own code and tests, and can be regenerated from the archived versions; the figures' note gives the steps for the figures. The empirical values the apps use are listed with their sources in Physica's and Quantica's scientific validation policies, which are part of the repositories (Section 4.3).
+
+### Ethics
+
+This paper reports no study with human participants, so no ethics approval was needed for it. The study planned in Section 7 would need the approval each setting requires, from the school, from guardians or from a research ethics committee, before any data are collected.
+
+### Use of AI tools
+
+The apps were developed with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; on the apps' main branches in December 2026 these were 71 of 208 commits in Physica, 40 of 78 in Quantica and 53 of 104 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). The assistant is not an author. [The authors to confirm that they have reviewed the text, the physics and every citation, and take responsibility for them, and to adjust this statement to the venue's policy.]
+
+### Conflicts of interest and funding
+
+[To be completed by the authors: any conflicts of interest, and any funding for the work, or a statement that there was none.] The apps are free and open source, and have no accounts or tracking (Section 6).
+
+### Acknowledgements
+
+[To be completed by the authors.]
+
 ## References
 
 Articles and books were checked against Crossref in December 2026; each DOI resolves to the work cited. Neither piece of software has a DOI: Quirk is cited by its source repository and release, and IBM Quantum Composer, a hosted service without public versions, by its address and IBM's documentation, with the date accessed. The apps' own documents are still to be added, with archived versions (see the outline's open questions).
