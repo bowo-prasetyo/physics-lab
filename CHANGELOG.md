@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's last unchecked sources, replaced
+
+- **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) no longer rests on any source whose full text was not checked.** Kohnle et al. (2010, 2012) are replaced by the open QuVis papers already cited, Kohnle et al. (2014, 2015): each simulation has a step-by-step exploration and an activity, and the simulations were revised to address difficulties students showed, with a pre-test and post-test gain in one class. The predict–observe–explain procedure is now described from Kearney (2004), an open paper, and White and Gunstone (1992) is cited only for what its preview confirms. Kearney's computer-based tasks already asked students for predictions on screen (Kearney et al. 2001), so the paper no longer says that only teachers and worksheets have asked for them: what it claims for this family is that the page withholds its own explanation until a run has tested the prediction. The outline's open question on checking sources is ticked. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's Section 9
 
 - **[docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now has Section 9, Declarations:** where the three apps' source code and live sites are, under the MIT licence, and that archived versions with DOIs are still to come; that no learner data were collected; that no ethics approval was needed because no one was studied, while the planned study would need it; how an AI coding assistant was used, with the share of commits that carry its co-author line; and bracketed places for the authors' conflicts of interest, funding and acknowledgements. The outline gains the section and two open questions. It reports no learning outcomes and claims none. Nothing in the app changes.
