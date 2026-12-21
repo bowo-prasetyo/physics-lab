@@ -82,9 +82,9 @@ Each summary of another work's findings in this section was checked in December 
 
 ## 3 The three apps
 
-The three apps share an audience, a method and a set of principles, but each follows its own subject along one thread. All three are aimed at curious beginners: high-school and first-year university learners, self-learners, and the teachers who work with them. All are free, run in the browser as static files with no accounts or back end, and are released under the MIT licence. A family document, kept identical in the three repositories, records the eight principles they share and where they differ on purpose [ref: FAMILY.md, cited by repository and version]. They share no code. Quantica's skeleton was copied once from Physica and has been independent since; Glass Qubit is built differently.
+The three apps share an audience, a method and a set of principles, but each follows its own subject along one thread. All three are aimed at curious beginners: high-school and first-year university learners, self-learners, and the teachers who work with them. All are free, run in the browser as static files with no accounts or back end, and are released under the MIT licence. A family document, kept identical in the three repositories, records the eight principles they share and where they differ on purpose (Prasetyo 2026d). They share no code. Quantica's skeleton was copied once from Physica and has been independent since; Glass Qubit is built differently.
 
-**Table 2.** The three apps in December 2026.
+**Table 2.** The three apps in their archived versions (December 2026).
 
 | | Physica | Quantica | Glass Qubit |
 | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ The three apps share an audience, a method and a set of principles, but each fol
 | Kind of evidence | Mostly deterministic runs, compared with published measurements | Mostly statistical: single events build distributions, in seeded runs that can be replayed | Each lesson's result checked against the simulator |
 | Depth | Beginner, Intermediate and Advanced add mathematics to the same experiment | As Physica | Advanced views (density matrix, unitary, noise) appear from Part 3 of the lessons, or with one switch |
 | Around the experiments | A learning path with unscored practice, a teacher guide and an anonymous assessment pilot | Not yet | A tally of first predictions |
-| Release | Live | Not yet released | Live, version 1.0.0 |
+| Release | Live, version 1.0.0 | Live, version 1.0.0 | Live, version 1.1.0 |
 | Built with | Vue 3, TypeScript and Vite | Vue 3, TypeScript and Vite | Plain JavaScript modules and Vue from a CDN, with no build step |
 
 ### Physica
@@ -102,7 +102,7 @@ Physica follows one thread: space, time and motion. It starts with where things 
 
 ### Quantica
 
-Quantica follows the foundations of quantum physics: why classical predictions fail, how states give probabilities, what measurement does, and what spin and entanglement show. Ten experiments are built in seven modules, from the photoelectric effect and blackbody radiation to the Stern–Gerlach experiment and the Bell test; a module on the hydrogen atom is planned. Its evidence is mostly statistical. Single events arrive one at a time and build up a distribution, and every random outcome comes from a seeded generator, so a run can be replayed and shared. These are the conditions that the rules of Sections 4.2 to 4.4 were written for. Quantica is not yet released.
+Quantica follows the foundations of quantum physics: why classical predictions fail, how states give probabilities, what measurement does, and what spin and entanglement show. Ten experiments are built in seven modules, from the photoelectric effect and blackbody radiation to the Stern–Gerlach experiment and the Bell test; a module on the hydrogen atom is planned. Its evidence is mostly statistical. Single events arrive one at a time and build up a distribution, and every random outcome comes from a seeded generator, so a run can be replayed and shared. These are the conditions that the rules of Sections 4.2 to 4.4 were written for. Its first version, 1.0.0, was released in December 2026.
 
 ### Glass Qubit
 
@@ -330,12 +330,12 @@ The four labels are designed to let a learner see, on every page, which parts of
 
 The three apps are checked by automated tests that run on every proposed change, in continuous integration. Two things are tested: that the physics is right, and that the teaching rules of Section 4 hold. Physics tests make up about a third of Physica's and Quantica's suites; most of the rest check teaching rules, languages and the build.
 
-**Table 6.** Automated tests in December 2026, from a run of each suite.
+**Table 6.** Automated tests in the archived versions, from a run of each suite.
 
 | App | Tests | Of which physics engine | Test runner |
 | --- | --- | --- | --- |
 | Physica | 795 in 96 files | 271 in 28 files | Vitest |
-| Quantica | 677 in 86 files | 192 in 20 files | Vitest |
+| Quantica | 695 in 86 files | 192 in 20 files | Vitest |
 | Glass Qubit | 267 in 19 files | Simulator and lessons; not split the same way | Node's built-in test runner |
 
 Each app also runs tests in a real browser in continuous integration. In Physica and Quantica these include automated accessibility checks and an audit of each rendered page in Indonesian and Japanese; Glass Qubit runs its lessons in a browser.
@@ -434,7 +434,7 @@ The main limitation is simple: no learner has yet been studied using any of the 
 
 **The family is uneven.** Only Quantica labels the kind of each result (Section 4.3). Only Quantica marks four kinds of Meaning statement; Physica uses a simpler form, and Glass Qubit has no Meaning section. Physica has a test that every experiment adds predictions at each level; Quantica does not, and three of its experiments add no Advanced prediction (Section 4.1). Glass Qubit is built differently from the other two and shares no code with them.
 
-**The apps are at different stages.** Physica and Glass Qubit are live. Quantica is not yet released, and one of its planned experiments, the hydrogen atom, is not yet built. Counts in this paper are as they were in December 2026.
+**The apps are at different stages.** Physica and Glass Qubit have been live the longest. Quantica is the newest, and one of its planned experiments, the hydrogen atom, is not yet built. Counts in this paper are those of the archived versions (Section 9).
 
 ### Planned evaluation
 
@@ -485,13 +485,13 @@ This section collects the statements journals ask for. Items in square brackets 
 
 All three apps are free to use in a web browser, and their source code is public under the MIT licence:
 
-| App | Source | Live site |
-| --- | --- | --- |
-| Physica | https://github.com/bowo-prasetyo/physics-lab | https://bowo-prasetyo.github.io/physics-lab/ |
-| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ |
-| Glass Qubit | https://github.com/bowo-prasetyo/quantum-lab | https://bowo-prasetyo.github.io/quantum-lab/ |
+| App | Source | Live site | Archived version |
+| --- | --- | --- | --- |
+| Physica | https://github.com/bowo-prasetyo/physics-lab | https://bowo-prasetyo.github.io/physics-lab/ | 1.0.0, https://doi.org/10.5281/zenodo.25476280 |
+| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.0.0, https://doi.org/10.5281/zenodo.25476314 |
+| Glass Qubit | https://github.com/bowo-prasetyo/quantum-lab | https://bowo-prasetyo.github.io/quantum-lab/ | 1.1.0, https://doi.org/10.5281/zenodo.25476327 |
 
-The paper describes the apps' main branches as they were in December 2026; the figures record the exact commits they were made from (see *Figures*). The live sites change as the apps are developed, so the paper will cite archived versions, each with a DOI: [archive DOIs for the three versions described]. The automated tests that Section 5 reports are part of each repository and run on every change.
+The paper describes these versions, released on GitHub and archived on Zenodo on 21 December 2026 (Prasetyo 2026a, 2026b, 2026c). The live sites change as the apps are developed; the archived versions do not. The figures record the exact commits they were made from (see *Figures*). The automated tests that Section 5 reports are part of each repository and run on every change.
 
 ### Data availability
 
@@ -503,7 +503,7 @@ This paper reports no study with human participants, so no ethics approval was n
 
 ### Use of AI tools
 
-The apps were developed with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; on the apps' main branches in December 2026 these were 71 of 208 commits in Physica, 40 of 78 in Quantica and 53 of 104 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). The assistant is not an author. [The authors to confirm that they have reviewed the text, the physics and every citation, and take responsibility for them, and to adjust this statement to the venue's policy.]
+The apps were developed with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; in the archived versions these are 74 of 214 commits in Physica, 41 of 80 in Quantica and 54 of 106 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). The assistant is not an author. [The authors to confirm that they have reviewed the text, the physics and every citation, and take responsibility for them, and to adjust this statement to the venue's policy.]
 
 ### Conflicts of interest and funding
 
@@ -515,7 +515,7 @@ The apps were developed with the help of an AI coding assistant, Claude Code (An
 
 ## References
 
-Articles and books were checked against Crossref in December 2026; each DOI resolves to the work cited. Neither piece of software has a DOI: Quirk is cited by its source repository and release, and IBM Quantum Composer, a hosted service without public versions, by its address and IBM's documentation, with the date accessed. The apps' own documents are still to be added, with archived versions (see the outline's open questions).
+Articles and books were checked against Crossref in December 2026; each DOI resolves to the work cited. The three apps are cited by their versions archived on Zenodo, and the family document from the archived Physica version; the same text is in the other two. Neither Quirk nor IBM Quantum Composer has a DOI: Quirk is cited by its source repository and release, and IBM Quantum Composer, a hosted service without public versions, by its address and IBM's documentation, with the date accessed.
 
 - Arndt M, Nairz O, Vos-Andreae J, Keller C, van der Zouw G and Zeilinger A 1999 Wave–particle duality of C60 molecules *Nature* **401** 680–2 https://doi.org/10.1038/44348
 - Aslanides J S and Savage C M 2013 Relativity concept inventory: development, analysis, and results *Phys. Rev. ST Phys. Educ. Res.* **9** 010118 https://doi.org/10.1103/PhysRevSTPER.9.010118
@@ -540,6 +540,10 @@ Articles and books were checked against Crossref in December 2026; each DOI reso
 - McKagan S B, Perkins K K, Dubson M, Malley C, Reid S, LeMaster R and Wieman C E 2008 Developing and researching PhET simulations for teaching quantum mechanics *Am. J. Phys.* **76** 406–17 https://doi.org/10.1119/1.2885199
 - McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
 - Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
+- Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476314
+- Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
+- Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, family document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
 - Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117
 - Sokoloff D R and Thornton R K 1997 Using interactive lecture demonstrations to create an active learning environment *Phys. Teach.* **35** 340–7 https://doi.org/10.1119/1.2344715
 - Styer D F 1996 Common misconceptions regarding quantum mechanics *Am. J. Phys.* **64** 31–4 https://doi.org/10.1119/1.18288
