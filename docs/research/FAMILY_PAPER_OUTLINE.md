@@ -146,7 +146,11 @@ The main limitation is that no learner has yet been studied using any of the app
 
 ## 8 Conclusion, figures and open questions
 
-The conclusion restates the four principles as rules other developers can adopt. It names the classroom study as the next step, and claims nothing about learning. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#8-conclusion), with the planned figures. All sections are now drafted.
+The conclusion restates the four principles as rules other developers can adopt. It names the classroom study as the next step, and claims nothing about learning. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#8-conclusion), with the planned figures.
+
+## 9 Declarations
+
+The statements journals ask for: software availability (repositories, licence, live sites, archived versions), data availability, ethics, use of AI tools, conflicts of interest and funding, and acknowledgements. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#9-declarations), with bracketed items left for the authors. All sections are now drafted.
 
 **Figures and tables**
 
@@ -171,7 +175,8 @@ The conclusion restates the four principles as rules other developers can adopt.
 - [ ] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first?
 - [ ] Who will do an independent expert review of the physics before submission?
 - [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.
-- [ ] Authorship and any conflicts of interest.
+- [ ] Authorship, conflicts of interest, funding and acknowledgements: fill in the bracketed items of Section 9.
+- [ ] Confirm the AI-use statement in Section 9 and adjust it to the chosen venue's policy.
 - [ ] Check each summary of another work's findings in Section 2 against the full text. Done against the published abstracts (December 2026), which corrected several summaries, and against the full texts of all fourteen openly available works and of Wieman, Perkins and Adams (2008), Sokoloff and Thornton (1997), Styer (1996), Hestenes, Wells and Swackhamer (1992) and Hake (1998), which corrected eight more statements and added the post-test-only guidance of the Quantum Mechanics Conceptual Survey. Still open: the closed-access works listed in the note after Table 1; for Kohnle et al. (2010, 2012) only the authors' 2011 talk slides were available, which agree with the summary but are not the papers; for White and Gunstone (1992) only the publisher's preview, which has the contents and preface but not the chapter on prediction–observation–explanation.
 - [x] Make the detailed comparison with QuVis in Section 2. Done from the full texts of three QuVis papers (2014, 2015, 2017), on guidance, random outcomes and interpretation; the current simulations were not examined.
 - [x] Quantica's model values could answer a prediction before the evidence decided it (found in the QuVis comparison). Decided: a house rule, model values wait for the evidence ([quantum-mechanics#36](https://github.com/bowo-prasetyo/quantum-mechanics/pull/36)), applied on the four pages with a simulated sample ([quantum-mechanics#37](https://github.com/bowo-prasetyo/quantum-mechanics/pull/37)); *Mathematics* stays open as reference. Section 4.2 describes it.
