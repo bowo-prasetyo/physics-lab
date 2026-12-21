@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's summaries, checked against full texts
+
+- **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) has been checked against the full texts of ten cited works** available openly on arXiv or the publisher's site. Five statements changed: two now quote what Krijtenburg-Lewerissa et al. (2017) found (time dependence, superposition and the measurement problem, at secondary and lower undergraduate level); Section 4.4 no longer cites Baily and Finkelstein for a claim they do not make; and McKagan et al. (2008) and Baily and Finkelstein (2015) are worded closer to the source. McKagan et al. (2008) now supports the sentence on how PhET's quantum simulations were used in lectures, which had been the authors' own reading. Sections 2 and 7 now say that the Quantum Mechanics Conceptual Survey is recommended by its authors as a post-test only, so the planned study would use it to compare groups rather than measure a gain. The note after Table 1 and the outline list which works are still checked against abstracts only, and why. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper on model values
 
 - **Section 4.2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now describes Quantica's new rule that model values wait for the evidence,** and Section 2 no longer calls the gap open. The outline's open question is ticked. It reports no learning outcomes and claims none. Nothing in the app changes.

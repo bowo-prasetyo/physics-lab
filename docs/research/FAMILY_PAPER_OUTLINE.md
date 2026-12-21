@@ -138,7 +138,7 @@ The main limitation is that no learner has yet been studied using any of the app
 **Planned study** (describe it, without results)
 
 1. **Design.** Pre-test and post-test with a comparison class, for example the same lesson taught with PhET or a standard demonstration.
-2. **Instruments.** Established instruments rather than new items: Force Concept Inventory items for Force Lab, the Relativity Concept Inventory for length contraction, the Quantum Mechanics Conceptual Survey for Quantica. Physica's pilot uses five new items per session; keep them only as a secondary measure.
+2. **Instruments.** Established instruments rather than new items: Force Concept Inventory items for Force Lab, the Relativity Concept Inventory for length contraction, the Quantum Mechanics Conceptual Survey for Quantica (its authors recommend it as a post-test only). Physica's pilot uses five new items per session; keep them only as a secondary measure.
 3. **Setting.** Indonesian and Japanese classrooms as well as English-speaking ones, which the three languages make possible.
 4. **Specific question for 4.2.** Do learners who must wait for enough events judge random results differently? Could be tested with an item on what one run shows.
 5. **Specific questions for 4.3 and 4.4.** Do learners notice the result labels? Can they sort statements from an unfamiliar experiment into the four kinds?
@@ -172,7 +172,7 @@ The conclusion restates the four principles as rules other developers can adopt.
 - [ ] Who will do an independent expert review of the physics before submission?
 - [ ] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes.
 - [ ] Authorship and any conflicts of interest.
-- [ ] Check each summary of another work's findings in Section 2 against the full text. Done against the published abstracts (December 2026), which corrected several summaries; White and Gunstone (1992) and Sokoloff and Thornton (1997) still rest on a book description and a conference abstract.
+- [ ] Check each summary of another work's findings in Section 2 against the full text. Done against the published abstracts (December 2026), which corrected several summaries, and against the open-access full texts of ten works, which corrected five more statements and added the post-test-only guidance of the Quantum Mechanics Conceptual Survey. Still open: four open-access works on hosts the check could not reach (Finkelstein et al. 2005, Crouch et al. 2004, Ayene et al. 2011, Wieman, Adams and Perkins 2008) and the closed-access works listed in the note after Table 1.
 - [x] Make the detailed comparison with QuVis in Section 2. Done from the full texts of three QuVis papers (2014, 2015, 2017), on guidance, random outcomes and interpretation; the current simulations were not examined.
 - [x] Quantica's model values could answer a prediction before the evidence decided it (found in the QuVis comparison). Decided: a house rule, model values wait for the evidence ([quantum-mechanics#36](https://github.com/bowo-prasetyo/quantum-mechanics/pull/36)), applied on the four pages with a simulated sample ([quantum-mechanics#37](https://github.com/bowo-prasetyo/quantum-mechanics/pull/37)); *Mathematics* stays open as reference. Section 4.2 describes it.
 - [x] Add software citations for Quirk and IBM Quantum Composer. Done: Quirk by its source repository and release, IBM Quantum Composer by its address and IBM's guide, with the date accessed; neither has a DOI.
