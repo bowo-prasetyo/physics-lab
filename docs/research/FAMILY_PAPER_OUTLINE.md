@@ -71,15 +71,9 @@ Every experiment page has the same five parts: phenomenon, predict, experiment, 
 
 ### 4.2 Statistical evidence decides statistical predictions
 
-This is the most original contribution, so give it the most space. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#42-statistical-evidence-decides-statistical-predictions). A prediction about random outcomes is judged only after enough events to tell the right answer from the nearest wrong one at 95% confidence. Until then, the card says the sample is still too small. For two outcome probabilities, Quantica computes the required number of events (`eventsToDistinguish` in its `src/physics/statistics.ts`) as:
+This is the most original contribution, so give it the most space. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#42-statistical-evidence-decides-statistical-predictions). A prediction about random outcomes is judged only after enough events that the sample decides it correctly in at least 95% of samples, at that number and every larger one. Until then, the card says the sample is still too small. For two outcome probabilities, Quantica computes that number exactly from the binomial distribution (`eventsToDecide` in its `src/physics/statistics.ts`, from version 1.1.0); for whole distributions, from a proven bound on the chance that a sample is more likely under a wrong distribution (`eventsToDecideDistributions`). The interval rule and the χ² rule used until version 1.0.0 did not deliver the 95% they claimed; Section 4.2 records why.
 
-$$
-n = \left\lceil \left( \frac{z\,\left(\sqrt{p_1(1-p_1)} + \sqrt{p_2(1-p_2)}\right)}{\lvert p_1 - p_2 \rvert} \right)^{2} \right\rceil, \qquad z = 1.96
-$$
-
-For whole distributions, Quantica uses a χ² test with a power condition instead.
-
-- **Worked example for the paper:** telling 50% from 100% takes 4 events; telling 50% from 25% takes 54. The number of events depends on how close the wrong answers are.
+- **Worked example for the paper:** telling 50% from 100% takes 13 events; telling 50% from 75% takes 49. The number of events depends on how close the wrong answers are.
 - **Also discuss:** runs are seeded, so a learner can share and replay the exact sample. And why this rule matters for teaching: it shows learners that a single run decides nothing.
 
 ### 4.3 Saying what kind of result it is
@@ -160,7 +154,7 @@ The statements journals ask for: software availability (repositories, licence, l
 | Table 2 | The three apps compared | 3 |
 | Figure 1 | One prediction in each app, in three stages: predicting, waiting for the evidence, and after it | 3 |
 | Figure 2 | The parts of an experiment page in order, with the point where the explanation unlocks marked | 4.1 |
-| Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 4 and 54 examples marked | 4.2 |
+| Figure 3 | Number of events needed against the gap between right and wrong probabilities, with the 13 and 49 examples marked | 4.2 |
 | Figure 4 | The Bell test page's Meaning section with its four labels | 4.4 |
 | Table 3 | Atoms that decide each Stern–Gerlach prediction | 4.2 |
 | Table 4 | The four kinds of result and their labels | 4.3 |
@@ -174,6 +168,8 @@ The statements journals ask for: software availability (repositories, licence, l
 - [x] Glass Qubit marked a prediction and showed the lesson's result as soon as the learner predicted, before the evidence. Decided: brought into line with principle 3 ([quantum-lab#47](https://github.com/bowo-prasetyo/quantum-lab/pull/47)); Section 4.1 describes the new order.
 - [x] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first? Decided: the *European Journal of Physics*, online submission with no presentation, as a focused paper of about 4,000 words on Quantica's three rules ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md)). *Physics Education* is the fallback.
 - [ ] Who will do an independent expert review of the physics before submission?
+- [x] The decision rules did not support their stated 95% (found by the author while reviewing the paper). Decided: Quantica 1.1.0 decides two probabilities by the exact binomial distribution and whole distributions by a proven bound ([quantum-mechanics#39](https://github.com/bowo-prasetyo/quantum-mechanics/pull/39)); Section 4.2 and the EJP manuscript's Section 4 describe the new rules and record the old ones.
+- [ ] Release and archive Quantica 1.1.0, then put its DOI and its share of commits with the AI assistant's co-author line into Section 9, the references and the manuscript, where they are marked as to be added.
 - [x] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes. Done: Physica 1.0.0, Quantica 1.0.0 and Glass Qubit 1.1.0 were released on GitHub and archived on Zenodo on 21 December 2026; Section 9 gives their DOIs, and the paper's counts are those of these versions.
 - [x] Authorship, conflicts of interest, funding and acknowledgements: fill in the bracketed items of Section 9. Done: single author, Bowo Prasetyo, independent researcher; no conflicts of interest; no funding; no other acknowledgements.
 - [x] Confirm the AI-use statement in Section 9 and adjust it to the chosen venue's policy. Done: confirmed by the author, who added that ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps; the EJP manuscript gives it as IOP's AI disclosure statement.
