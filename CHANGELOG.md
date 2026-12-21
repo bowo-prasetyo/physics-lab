@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The manuscript's author line and AI statement
+
+- **[docs/research/EJP_MANUSCRIPT.md](docs/research/EJP_MANUSCRIPT.md) now names its author, Bowo Prasetyo, independent researcher.** The email is added only in the submitted PDF, so that it stays out of this public repository; the submission guide says so. The author confirmed the AI disclosure statement and added that ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps; the statement now says so, in the manuscript and in Section 9 of the full draft, and the outline ticks its question on the statement. Both documents now declare no conflicts of interest and no funding, as the author stated, and have no other acknowledgements, so the last bracketed placeholder is gone. Nothing in the app changes.
+
 ### The paper prepared for the European Journal of Physics
 
 - **[docs/research/EJP_MANUSCRIPT.md](docs/research/EJP_MANUSCRIPT.md) is the paper as it would be submitted to the *European Journal of Physics*.** The journal's papers are typically no more than 4,000 words, so it focuses on the family draft's main contribution, Quantica's three rules: statistical evidence decides statistical predictions, every result says what kind it is, and every statement about meaning says what kind it is. The prediction cycle and the sister apps are brief context, and the full draft stays as the extended account. It states the intended level, first-year undergraduate, as the journal asks; has a 282-word abstract; and has an AI disclosure statement close to IOP Publishing's template, for the authors to confirm. **[docs/research/EJP_SUBMISSION.md](docs/research/EJP_SUBMISSION.md)** lists the journal's requirements as read in December 2026, where the manuscript stands on each, what the authors still have to do, and a draft cover letter. The outline records the venue. It reports no learning outcomes and claims none. Nothing in the app changes.
