@@ -18,7 +18,7 @@ The requirements below were read from IOP's author guidelines for EJP, the journ
 | Language | English; no Chinese, Japanese or Korean characters in the body or references. | None. Indonesian and Japanese are named, not quoted. |
 | Peer review | Single-anonymous: the PDF names the authors and their institutions. | Bowo Prasetyo, independent researcher. The email is added only in the submitted PDF, so that it stays out of this public repository. |
 | Conflicts of interest and funding | Must be disclosed in the acknowledgements, with funder and grant number. | Left in brackets for the authors. |
-| Use of AI tools | Allowed for research, code, drafting text and literature search, with a separate AI disclosure statement in the acknowledgements naming the tool, how it was used and how the authors verified it. Authors must verify every cited source against the original, and the literature review must reflect their own assessment. References to non-existent work usually lead to rejection. | An AI disclosure statement close to IOP's template is in the acknowledgements, marked for the authors to confirm. Every reference has a DOI that resolves; twenty-one works were checked against their full texts (see the family paper draft). |
+| Use of AI tools | Allowed for research, code, drafting text and literature search, with a separate AI disclosure statement in the acknowledgements naming the tool, how it was used and how the authors verified it. Authors must verify every cited source against the original, and the literature review must reflect their own assessment. References to non-existent work usually lead to rejection. | An AI disclosure statement close to IOP's template is in the acknowledgements, confirmed by the author: it names ChatGPT (OpenAI), used to brainstorm and design the first draft of the applications, and Claude Code (Anthropic). IOP's template also asks for each tool's version; add it if known. Every reference has a DOI that resolves; twenty-one works were checked against their full texts (see the family paper draft). |
 | Ethics | An ethical statement where research involves people. | States that no research with human participants is reported. |
 | Preprints | A preprint may be posted anywhere, provided copyright is not transferred and no exclusive licence is granted. | The draft in this public repository is compatible with that policy. |
 | Charges | Publication on a subscription basis is free. Gold open access costs £2655, €3050 or $3665 (excluding VAT); authors from many lower and middle income countries may get a discount. No submission charge. | The authors' choice. |
@@ -29,7 +29,7 @@ The requirements below were read from IOP's author guidelines for EJP, the journ
 
 1. Add the corresponding author's email to the author line in the submitted PDF, and an ORCID iD if wanted. (Name and affiliation are done.)
 2. Complete the conflicts of interest, funding and other acknowledgements.
-3. Read and confirm the AI disclosure statement, and adjust it if needed.
+3. The AI disclosure statement is confirmed. Add the tools' versions if known.
 4. Read the cited works the related-work section relies on, so that its assessment is the authors' own, as IOP's policy requires.
 5. Decide whether to arrange an independent review of the physics before submission (an open question in the outline).
 6. Convert the manuscript to a PDF with the figures embedded, and Figure 2 to PDF; check figure text sizes.

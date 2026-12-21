@@ -503,7 +503,7 @@ This paper reports no study with human participants, so no ethics approval was n
 
 ### Use of AI tools
 
-The apps were developed with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; in the archived versions these are 74 of 214 commits in Physica, 41 of 80 in Quantica and 54 of 106 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). The assistant is not an author. [The authors to confirm that they have reviewed the text, the physics and every citation, and take responsibility for them, and to adjust this statement to the venue's policy.]
+The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; in the archived versions these are 74 of 214 commits in Physica, 41 of 80 in Quantica and 54 of 106 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
 
 ### Conflicts of interest and funding
 
