@@ -10,7 +10,7 @@ Independent researcher
 
 ## Abstract
 
-Interactive simulations of quantum experiments let students predict an outcome, run the experiment and read an explanation. Random outcomes make this cycle fragile: a short run of events can seem to confirm a wrong prediction or refute a right one, and a simulation that then reveals its explanation endorses a conclusion the evidence does not support. Simulated data can also be mistaken for measurements, and narration can present one interpretation of quantum mechanics as established fact. We describe three design rules, implemented in Quantica, a free, open-source browser application for first-year undergraduate courses on the foundations of quantum physics, First, every prediction about frequencies or distributions declares how many events decide it, computed from the options it must tell apart; until then, the explanation stays locked and the student is told that the sample is still too small. Second, every result is labelled as a published measurement, an exact model, a numerical model or a simulated sample. Third, every statement in the section that discusses an experiment's meaning is marked as an observation, a prediction, a postulate or an interpretation. Each rule is enforced by automated tests that run beside tests of the physics, and each experiment checks its own decision numbers by seeded simulation; one such check found that the rule for interference patterns needed a safety margin. The rules are illustrated with the Stern–Gerlach experiment, in which the number of atoms needed ranges from 20 to 54. The application has not yet been evaluated with students, and we report no learning gains. We set out the study that would test whether the rules help students, and argue that they can be adopted by other developers of simulations at little cost.
+Interactive simulations of quantum experiments let students predict an outcome, run the experiment and read an explanation. Random outcomes make this cycle fragile: a short run of events can seem to confirm a wrong prediction or refute a right one, and a simulation that then reveals its explanation endorses a conclusion the evidence does not support. Simulated data can also be mistaken for measurements, and narration can present one interpretation of quantum mechanics as established fact. We describe three design rules, implemented in Quantica, a free, open-source browser application for first-year undergraduate courses on the foundations of quantum physics, First, every prediction about frequencies or distributions declares how many events decide it, computed from the options it must tell apart; until then, the explanation stays locked and the student is told that the sample is still too small. Second, every result is labelled as a published measurement, an exact model, a numerical model or a simulated sample. Third, every statement in the section that discusses an experiment's meaning is marked as an observation, a prediction, a postulate or an interpretation. Each rule is enforced by automated tests that run beside tests of the physics, and the numbers come from the exact binomial distribution or, for whole distributions, from a proven bound, and each experiment checks them by seeded simulation. The rules are illustrated with the Stern–Gerlach experiment, in which the number of atoms needed ranges from 20 to 49. The application has not yet been evaluated with students, and we report no learning gains. We set out the study that would test whether the rules help students, and argue that they can be adopted by other developers of simulations at little cost.
 
 ## 1 Introduction
 
@@ -62,48 +62,50 @@ Once the number is reached, the explanation unlocks whatever the student predict
 
 ### 4.1 Deciding between two probabilities
 
-Most predictions offer options that each claim a probability for one outcome: "all the atoms go up" claims 1, "about half" claims 0.5. The number of events needed is the smallest sample for which the observed frequency can tell the correct probability from the nearest wrong one. After *n* independent events, the frequency of an outcome of probability *p* scatters with standard deviation √(*p*(1 − *p*)/*n*). Two probabilities *p*₁ and *p*₂ are taken to be told apart once their 95% intervals no longer overlap:
+Most predictions offer options that each claim a probability for one outcome: "all the atoms go up" claims 1, "about half" claims 0.5. A sample of *N* independent events decides such a prediction correctly when the observed frequency *k*/*N* lands strictly nearer the correct probability *p* than every wrong option *q*; a frequency exactly half way decides nothing. The binomial distribution gives the chance of that exactly:
 
 $$
-n = \left\lceil \left( \frac{z\,\left(\sqrt{p_1(1-p_1)} + \sqrt{p_2(1-p_2)}\right)}{\lvert p_1 - p_2 \rvert} \right)^{2} \right\rceil, \qquad z \approx 1.96 .
+A(N) = \sum_{k \,:\, |k/N - p| \,<\, |k/N - q| \ \text{for every wrong } q} \binom{N}{k}\, p^{k} (1-p)^{N-k} .
 \tag{1}
 $$
 
-A prediction compares the correct option with every wrong option that claims a probability, and takes the largest *n*. The number grows with the inverse square of the gap between the options (figure 2): telling 0.5 from a certainty takes 4 events, telling 0.5 from 0.75 takes 54. Equation (1) is not a formal hypothesis test with a stated error rate. It is chosen because it gives the right behaviour and can be explained at the student's level: the closer the alternatives, the more events it takes.
+The application asks for the smallest *N* from which *A* is at least 0.95, at *N* and at every larger number. The second condition matters because frequencies come in steps of 1/*N*, so *A* does not rise smoothly: for 0.5 against 0.75 and 1 it is 95.2% at 44 events but 94.4% at 48, and the number declared is 49. Only numbers up to ⌈ln 40/(2*t*²)⌉ need checking, where *t* is half the gap to the nearest wrong option, because beyond it Hoeffding's inequality bounds the error below 5% (Hoeffding 1963). The number grows roughly with the inverse square of the gap (figure 2): telling 0.5 from a certainty takes 13 events, telling 0.5 from 0.75 takes 49. The only assumptions are that events are independent and that each has the probability the model gives; no approximation is involved, and the stated 95% is a guaranteed minimum for the decision the card describes.
 
 [Figure 2 about here.]
 
-**Figure 2.** Events needed by equation (1) to tell a predicted probability of 0.5 from an alternative, against the gap between them, with the examples of 4 and 54 events and the Stern–Gerlach page's minimum of 20 atoms marked. Computed with the application's own function.
+**Figure 2.** Events needed by the exact rule of equation (1) to tell a predicted probability of 0.5 from an alternative, against the gap between them, with the examples of 13 and 49 events and the Stern–Gerlach page's minimum of 20 atoms marked. The steps come from the whole-number counts. Computed with the application's own function (Prasetyo 2026b).
 
 ### 4.2 Deciding between distributions
 
-Some predictions concern a whole distribution: whether electrons sent one at a time through two slits build an interference pattern or the sum of two single-slit patterns. Here the application asks how many detections make a sample drawn from the correct distribution *p* reject the wrong distribution *q* in a χ² test at the 5% level, in about 95% of samples. With *k* + 1 bins, Pearson's statistic for such a sample has mean about *k* + λ and variance about 2(*k* + 2λ), where
+Some predictions concern a whole distribution: whether electrons sent one at a time through two slits build an interference pattern or the sum of two single-slit patterns. Here a sample with counts *N*_b in the screen's bins decides correctly when it is more likely under the correct distribution *p* than under every wrong distribution *q*, that is, when Σ_b *N*_b ln(*p*_b/*q*_b) > 0 for each *q*. A sample of *N* events is at least as likely under *q* as under *p* with probability at most BC(*p*, *q*)^*N*, where BC = Σ_b √(*p*_b *q*_b) is the Bhattacharyya coefficient; this is Chernoff's bound at its midpoint (Chernoff 1952). The application therefore asks for the smallest *N* with
 
 $$
-\lambda = n \sum_i \frac{(p_i - q_i)^2}{q_i} .
+\sum_{q} \Big( \sum_b \sqrt{p_b\, q_b} \Big)^{N} \le 0.05 .
 \tag{2}
 $$
 
-The required *n* is the smallest for which the statistic, 1.645 standard deviations below its mean, still exceeds the 5% critical value of χ², computed with the Wilson–Hilferty approximation (Wilson and Hilferty 1931).
+The bound holds exactly for every *N*. It assumes only that detections are independent, that the model's bin probabilities are exact, and that each wrong option is a complete distribution; it needs no minimum number of events per bin. Because the left-hand side falls as *N* grows, the 95% holds at every larger number too. The price is that the bound is conservative: across the double-slit page's settings it asks for 28 to 74 detections, where fewer would usually do.
 
 ### 4.3 Each experiment checks its numbers by simulation
 
-Both rules rest on normal approximations, so each experiment tests its own numbers with seeded simulation rather than trusting them. Every random outcome in Quantica comes from a seeded generator, and the seed is part of the page's address, so a shared link replays the same run and a test can draw thousands of reproducible samples. On the Stern–Gerlach page, a test draws 1000 samples of the required size for each prediction and requires that in at least 95% of them the observed fraction is closer to the correct option than to every wrong one.
+Every random outcome in Quantica comes from a seeded generator, and the seed is part of the page's address, so a shared link replays the same run and a test can draw thousands of reproducible samples. Each experiment uses this to check its decision numbers. On the Stern–Gerlach page, the tests require the exact chance of equation (1) to be at least 95% at each required number and at every number up to three times it, and require 1000 seeded samples to agree with that chance to within four standard errors.
 
 That page also sets a minimum. Some wrong options are ruled out by where the atoms land, not by how many go up: a continuous smear, the classical expectation, is refuted when atoms arrive in only two spots, and equation (1) alone could then ask for a single atom. The page asks for at least 20: under a uniform smear, the chance that 20 atoms all land near the two spots is below 10⁻¹⁰. Table 1 gives the result.
 
-**Table 1.** Atoms that decide each Stern–Gerlach prediction. "Rule" is equation (1), or 1 where the wrong option is ruled out by position.
+**Table 1.** Atoms that decide each Stern–Gerlach prediction. "Rule" is the number from equation (1), or 1 where the wrong options are ruled out by position or the correct option is a certainty. The last column is the exact chance, from equation (1), that the required number of atoms decides correctly.
 
-| Prediction | Correct option | Nearest wrong option | Rule | Required |
-| --- | --- | --- | --- | --- |
-| One magnet: what builds up? | Two spots (half up) | A smear or a middle spot | 1 | 20 |
-| Two magnets along the same axis | All up | Three quarters up | 12 | 20 |
-| Second magnet at 90° | Half up | All up | 4 | 20 |
-| Magnets along *z*, then *x*, then *z* | Half up | Three quarters up | 54 | 54 |
-| Second magnet at 60° | Three quarters up | Half up | 54 | 54 |
-| Second magnet at 180° | All down | Half up | 4 | 20 |
+| Prediction | Correct option | Wrong options with a probability | Rule | Required | Correct |
+| --- | --- | --- | --- | --- | --- |
+| One magnet: what builds up? | Two spots (half up) | None (a smear or a middle spot) | 1 | 20 | 100% |
+| Two magnets along the same axis | All up | Half up, three quarters up | 1 | 20 | 100% |
+| Second magnet at 90° | Half up | All up | 13 | 20 | 97.9% |
+| Magnets along *z*, then *x*, then *z* | Half up | All up, three quarters up | 49 | 49 | 95.7% |
+| Second magnet at 60° | Three quarters up | Half up | 41 | 41 | 96.7% |
+| Second magnet at 180° | All down | All up, half up | 1 | 20 | 100% |
 
-The double-slit page shows why the check matters. The χ² rule assumes that most of the screen's 100 bins expect more than a few detections. At 800 eV and a slit separation of 420 nm, only 76% of 200 seeded samples of the rule's size rejected the wrong pattern, not the intended 95%. The page now multiplies the rule's number by 1.25 and never accepts fewer than 100 detections. With that margin, at least 93% of samples rejected the wrong pattern at each of 16 settings across the page's range (50 to 800 eV, 150 to 600 nm), for both patterns. The weakness and its correction are recorded beside the code and tested.
+On the double-slit page, every pattern prediction waits for at least 100 detections, so that the stripes, or their absence, are plain to see in a histogram of 100 bins; equation (2) asks for fewer at every setting. At 100 detections, the worst of all 512 settings of the page's sliders (50 to 800 eV, 150 to 600 nm, both patterns) decided correctly in 99.7% of 1000 seeded samples, and the tests require at least 95% both at the page's number and at the bound's own.
+
+Both rules replaced earlier ones, and the history shows why the exact statement of each rule's conditions matters. Until version 1.1.0 (Prasetyo 2026b), equation (1) was a normal approximation, the *N* at which two 95% intervals stop overlapping. Near a probability of 0 or 1 it overstated its power: for 0.5 against a certainty it asked for 4 events, which decide correctly only 11 times in 16 (69%); the 20-atom minimum hid this on the page. The double slit used a χ² test, whose normal approximations require large expected counts in most bins, conventionally none below 1 and no more than a fifth below 5 (Cochran 1954). At the numbers that rule named, 92 to 100 of the 100 bins expected fewer than 5 detections, and 50 to 68 fewer than 1, at the two settings we examined. Its seeded checks had already shown a shortfall, patched with a margin, but with 1000 samples per setting, even with the margin, as few as 91.6% of samples rejected the wrong pattern (at 800 eV and 240 nm), and at five settings examined the test rejected the true pattern in 10 to 19% of samples instead of 5%. Simulation checks catch such failures only if they are run with enough samples to resolve the target; the earlier checks used 40 to 200.
 
 ### 4.4 Model values wait for the evidence
 
@@ -111,9 +113,9 @@ A model value shown beside the sample can answer a prediction as surely as the e
 
 ### 4.5 What the rule is designed to do
 
-The rule is designed to make one idea visible: a short run does not decide a statistical question, and how many events are needed depends on how close the alternatives are. A student who predicts three quarters for the 60° magnet must collect 54 atoms; one who predicts "all down" at 180° needs only the minimum of 20. The rule also stops the software from telling a student they were wrong on the strength of an unlucky sample. It has costs: some predictions take longer to resolve, and the card cannot stop a student from reading a pattern into an undecided sample on the screen.
+The rule is designed to make one idea visible: a short run does not decide a statistical question, and how many events are needed depends on how close the alternatives are. A student who predicts three quarters for the 60° magnet must collect 41 atoms; one who predicts "all down" at 180° needs only the minimum of 20. The rule also stops the software from telling a student they were wrong on the strength of an unlucky sample. It has costs: some predictions take longer to resolve, and the card cannot stop a student from reading a pattern into an undecided sample on the screen.
 
-Teachers can use the same reasoning without the software. Equation (1) gives a quick answer to a question that arises whenever students count random binary outcomes, as with single photons passing a polariser: how many are enough to tell my prediction from the alternative?
+Teachers can use the same reasoning without the software. Equation (1) can be summed in a spreadsheet to answer a question that arises whenever students count random binary outcomes, as with single photons passing a polariser: how many are enough to tell my prediction from the alternative? The familiar estimate from non-overlapping 95% intervals is a useful first guess, but it falls short when either probability is near 0 or 1.
 
 ## 5 Every result says what kind it is
 
@@ -159,7 +161,7 @@ A test checks every Meaning section for four things: every statement has one of 
 
 ## 7 How the rules are tested
 
-The application's physics lives in a framework-free engine, which a test keeps separate from the interface. Its tests check exact limits, numerical methods against exact solutions (the Crank–Nicolson solver reproduces the spreading free Gaussian and converges at second order), conservation of the norm to 10⁻¹⁰, Born-rule frequencies with fixed seeds, and each published value against its source. Beside them, tests check the teaching rules: the page layout, each statistical decision number by simulation, the result labels, the Meaning sections, and that a topic is listed as covered only if a prediction lets students test it. In the archived version, 695 tests run on every proposed change, 192 of them on the engine, together with browser tests that include automated accessibility checks and an audit of every page in Indonesian and Japanese.
+The application's physics lives in a framework-free engine, which a test keeps separate from the interface. Its tests check exact limits, numerical methods against exact solutions (the Crank–Nicolson solver reproduces the spreading free Gaussian and converges at second order), conservation of the norm to 10⁻¹⁰, Born-rule frequencies with fixed seeds, the decision rules of section 4 against exact binomial and multinomial sums, and each published value against its source. Beside them, tests check the teaching rules: the page layout, each statistical decision number by simulation, the result labels, the Meaning sections, and that a topic is listed as covered only if a prediction lets students test it. In the archived version, 707 tests run on every proposed change, 204 of them on the engine, together with browser tests that include automated accessibility checks and an audit of every page in Indonesian and Japanese.
 
 Passing tests show that the code agrees with the specified equations, limits and published values. They do not show that the models are the right ones, and they are not expert review: they were written by the people who wrote the code.
 
@@ -177,7 +179,7 @@ Three rules, none tied to quantum physics alone, can be adopted by any developer
 
 The author declares no conflicts of interest. This work received no funding.
 
-**AI disclosure.** During the development of the application and the preparation of this manuscript, the authors used ChatGPT (OpenAI) to brainstorm and design the first draft of the applications, and Claude Code (Anthropic), an AI coding assistant, to support writing and testing the application's code, drafting the text, making the figures, and locating and checking the cited literature. Commits to which it contributed carry a co-author line: 41 of the 80 commits in the archived version of Quantica. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content of the manuscript.
+**AI disclosure.** During the development of the application and the preparation of this manuscript, the authors used ChatGPT (OpenAI) to brainstorm and design the first draft of the applications, and Claude Code (Anthropic), an AI coding assistant, to support writing and testing the application's code, drafting the text, making the figures, and locating and checking the cited literature. Commits to which it contributed carry a co-author line: [to be counted once version 1.1.0 is archived] of the commits in the archived version of Quantica. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content of the manuscript.
 
 ## Data availability statement
 
@@ -194,9 +196,12 @@ This work reports no research with human participants, so no ethical approval wa
 - Bach R, Pope D, Liou S-H and Batelaan H 2013 Controlled double-slit electron diffraction *New J. Phys.* **15** 033018 https://doi.org/10.1088/1367-2630/15/3/033018
 - Baily C and Finkelstein N D 2010 Teaching and understanding of quantum interpretations in modern physics courses *Phys. Rev. ST Phys. Educ. Res.* **6** 010101 https://doi.org/10.1103/PhysRevSTPER.6.010101
 - Baily C and Finkelstein N D 2015 Teaching quantum interpretations: revisiting the goals and practices of introductory quantum physics courses *Phys. Rev. ST Phys. Educ. Res.* **11** 020124 https://doi.org/10.1103/PhysRevSTPER.11.020124
+- Chernoff H 1952 A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations *Ann. Math. Stat.* **23** 493–507 https://doi.org/10.1214/aoms/1177729330
+- Cochran W G 1954 Some methods for strengthening the common χ² tests *Biometrics* **10** 417–51 https://doi.org/10.2307/3001616
 - Crouch C H, Fagen A P, Callan J P and Mazur E 2004 Classroom demonstrations: learning tools or entertainment? *Am. J. Phys.* **72** 835–8 https://doi.org/10.1119/1.1707018
 - Davisson C and Germer L H 1927 Diffraction of electrons by a crystal of nickel *Phys. Rev.* **30** 705–40 https://doi.org/10.1103/PhysRev.30.705
 - Hensen B *et al* 2015 Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres *Nature* **526** 682–6 https://doi.org/10.1038/nature15759
+- Hoeffding W 1963 Probability inequalities for sums of bounded random variables *J. Am. Stat. Assoc.* **58** 13–30 https://doi.org/10.1080/01621459.1963.10500830
 - Kearney M 2004 Classroom use of multimedia-supported predict–observe–explain tasks in a social constructivist learning environment *Res. Sci. Educ.* **34** 427–53 https://doi.org/10.1007/s11165-004-8795-y
 - Kearney M, Treagust D F, Yeo S and Zadnik M G 2001 Student and teacher perceptions of the use of multimedia supported predict–observe–explain tasks to probe understanding *Res. Sci. Educ.* **31** 589–615 https://doi.org/10.1023/A:1013106209449
 - Kohnle A, Bozhinova I, Browne D, Everitt M, Fomins A, Kok P, Kulaitis G, Prokopas M, Raine D and Swinbank E 2014 A new introductory quantum mechanics curriculum *Eur. J. Phys.* **35** 015001 https://doi.org/10.1088/0143-0807/35/1/015001
@@ -207,7 +212,7 @@ This work reports no research with human participants, so no ethical approval wa
 - McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
 - Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
 - Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280 (the extended account of the three applications is the file `docs/research/FAMILY_PAPER_DRAFT.md`)
-- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476314
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.[DOI of version 1.1.0, to be added once archived]
 - Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
 - Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, design document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
 - Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117
@@ -217,4 +222,3 @@ This work reports no research with human participants, so no ethical approval wa
 - White R and Gunstone R 1992 *Probing Understanding* (first published 1992; Routledge edition 2014) https://doi.org/10.4324/9780203761342
 - Wieman C E, Adams W K and Perkins K K 2008 PhET: simulations that enhance learning *Science* **322** 682–3 https://doi.org/10.1126/science.1161948
 - Wieman C E, Perkins K K and Adams W K 2008 Oersted Medal Lecture 2007: interactive simulations for teaching physics: what works, what doesn't, and why *Am. J. Phys.* **76** 393–9 https://doi.org/10.1119/1.2815365
-- Wilson E B and Hilferty M M 1931 The distribution of chi-square *Proc. Natl Acad. Sci.* **17** 684–8 https://doi.org/10.1073/pnas.17.12.684

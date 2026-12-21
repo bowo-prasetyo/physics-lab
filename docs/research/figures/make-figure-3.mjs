@@ -1,6 +1,7 @@
-// Figure 3 of the family paper: events needed to decide a prediction,
-// computed with Quantica's own eventsToDistinguish, so the figure matches
-// the rule the app uses.
+// Figure 3 of the family paper (figure 2 of the EJP manuscript): events
+// needed to decide a prediction, computed with Quantica's own
+// eventsToDistinguish (the exact binomial rule, from version 1.1.0), so the
+// figure matches the rule the app uses.
 //
 // Run from a Quantica checkout (Node 22 or later):
 //   node --experimental-strip-types path/to/make-figure-3.mjs path/to/quantum-mechanics > figure-3.svg
@@ -15,8 +16,8 @@ const gaps = []
 for (let g = 0.02; g <= 0.5 + 1e-9; g += 0.0025) gaps.push(Math.round(g * 10000) / 10000)
 const points = gaps.map((g) => ({ gap: g, n: eventsToDistinguish(P, P + g) }))
 const examples = [
-  { gap: 0.25, n: eventsToDistinguish(P, 0.75), label: '0.5 or 0.75: 54 events' },
-  { gap: 0.5, n: eventsToDistinguish(P, 1), label: '0.5 or certainty: 4 events' },
+  { gap: 0.25, n: eventsToDistinguish(P, 0.75), label: (n) => `0.5 or 0.75: ${n} events` },
+  { gap: 0.5, n: eventsToDistinguish(P, 1), label: (n) => `0.5 or certainty: ${n} events`, below: true },
 ]
 const MIN_ATOMS = 20 // src/experiments/stern-gerlach/predictions.ts
 
@@ -51,7 +52,7 @@ out.push(`<path d="${d}" fill="none" stroke="${series}" stroke-width="2" stroke-
 for (const e of examples) {
   out.push(`<circle cx="${x(e.gap)}" cy="${y(e.n)}" r="5" fill="${series}" stroke="#ffffff" stroke-width="2"/>`)
   const right = e.gap < 0.4
-  out.push(`<text x="${x(e.gap) + (right ? 12 : -12)}" y="${y(e.n) - 10}" text-anchor="${right ? 'start' : 'end'}" font-size="13" fill="${ink}">${e.label}</text>`)
+  out.push(`<text x="${x(e.gap) + (right ? 12 : -12)}" y="${e.below ? y(e.n) + 24 : y(e.n) - 10}" text-anchor="${right ? 'start' : 'end'}" font-size="13" fill="${ink}">${e.label(e.n)}</text>`)
 }
 out.push(`</svg>`)
 process.stdout.write(out.join('\n') + '\n')
