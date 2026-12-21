@@ -179,7 +179,7 @@ Three rules, none tied to quantum physics alone, can be adopted by any developer
 
 The author declares no conflicts of interest. This work received no funding.
 
-**AI disclosure.** During the development of the application and the preparation of this manuscript, the authors used ChatGPT (OpenAI) to brainstorm and design the first draft of the applications, and Claude Code (Anthropic), an AI coding assistant, to support writing and testing the application's code, drafting the text, making the figures, and locating and checking the cited literature. Commits to which it contributed carry a co-author line: [to be counted once version 1.1.0 is archived] of the commits in the archived version of Quantica. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content of the manuscript.
+**AI disclosure.** During the development of the application and the preparation of this manuscript, the authors used ChatGPT (OpenAI) to brainstorm and design the first draft of the applications, and Claude Code (Anthropic), an AI coding assistant, to support writing and testing the application's code, drafting the text, making the figures, and locating and checking the cited literature. Commits to which it contributed carry a co-author line: 43 of the 83 commits in the archived version of Quantica. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content of the manuscript.
 
 ## Data availability statement
 
@@ -212,7 +212,7 @@ This work reports no research with human participants, so no ethical approval wa
 - McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
 - Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
 - Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280 (the extended account of the three applications is the file `docs/research/FAMILY_PAPER_DRAFT.md`)
-- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.[DOI of version 1.1.0, to be added once archived]
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25490777
 - Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
 - Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, design document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
 - Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117

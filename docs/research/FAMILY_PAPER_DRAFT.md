@@ -496,7 +496,7 @@ All three apps are free to use in a web browser, and their source code is public
 | App | Source | Live site | Archived version |
 | --- | --- | --- | --- |
 | Physica | https://github.com/bowo-prasetyo/physics-lab | https://bowo-prasetyo.github.io/physics-lab/ | 1.0.0, https://doi.org/10.5281/zenodo.25476280 |
-| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.1.0, https://doi.org/10.5281/zenodo.[DOI of version 1.1.0, to be added once archived] |
+| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.1.0, https://doi.org/10.5281/zenodo.25490777 |
 | Glass Qubit | https://github.com/bowo-prasetyo/quantum-lab | https://bowo-prasetyo.github.io/quantum-lab/ | 1.1.0, https://doi.org/10.5281/zenodo.25476327 |
 
 The paper describes these versions, released on GitHub and archived on Zenodo on 21 December 2026 (Prasetyo 2026a, 2026b, 2026c). The live sites change as the apps are developed; the archived versions do not. The figures record the exact commits they were made from (see *Figures*). The automated tests that Section 5 reports are part of each repository and run on every change.
@@ -511,7 +511,7 @@ This paper reports no study with human participants, so no ethics approval was n
 
 ### Use of AI tools
 
-The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; in the archived versions these are 74 of 214 commits in Physica, [to be counted once version 1.1.0 is archived] in Quantica and 54 of 106 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
+The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write carry a co-author line; in the archived versions these are 74 of 214 commits in Physica, 43 of 83 in Quantica and 54 of 106 in Glass Qubit. Commits without the line may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The authors reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
 
 ### Conflicts of interest and funding
 
@@ -548,7 +548,7 @@ Articles and books were checked against Crossref in December 2026; each DOI reso
 - McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
 - Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
 - Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280
-- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.[DOI of version 1.1.0, to be added once archived]
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25490777
 - Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
 - Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, family document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
 - Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117
