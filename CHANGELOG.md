@@ -4,6 +4,12 @@ What Physica has built, and what had to be reworked along the way. The [curricul
 
 Each entry describes what exists and what it is designed to do. None of it is evidence that learning improved: that needs the [assessment pilot](docs/product/ASSESSMENT_PILOT_PLAN.md).
 
+## Unreleased
+
+### The paper cites the archived versions
+
+- **Section 9 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now gives the DOIs of the three archived versions:** Physica 1.0.0, Quantica 1.0.0 and Glass Qubit 1.1.0, released on GitHub and archived on Zenodo on 21 December 2026. They are in the references, with the family document cited from the archived Physica version. The paper's counts are now those of these versions: the share of commits with the AI assistant's co-author line (74 of 214, 41 of 80, 54 of 106) and Quantica's tests (695). Quantica is described as released. The outline ticks the questions on archiving and on citing the family document, and adds one: Quantica's panel of Figure 1 and Figure 4 are to be remade, because those pages changed after the figures were made. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ## 1.0.0 (2026-12-21)
 
 ### Citation
