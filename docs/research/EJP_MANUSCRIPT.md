@@ -1,6 +1,10 @@
 # Waiting for the evidence: design rules for predictions, results and interpretation in an interactive quantum physics simulation
 
-[Author name, affiliation and email, for the authors to complete: the journal's review is single-anonymous, so the manuscript names its authors.]
+Bowo Prasetyo
+
+Independent researcher
+
+[Corresponding author's email: added in the submitted PDF, not kept in this public repository.]
 
 **Keywords:** quantum mechanics education, interactive simulation, predict–observe–explain, Stern–Gerlach experiment, statistical evidence, interpretation of quantum mechanics
 
