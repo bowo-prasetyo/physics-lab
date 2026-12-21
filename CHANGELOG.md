@@ -8,7 +8,7 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ### The manuscript's author line and AI statement
 
-- **[docs/research/EJP_MANUSCRIPT.md](docs/research/EJP_MANUSCRIPT.md) now names its author, Bowo Prasetyo, independent researcher.** The email is added only in the submitted PDF, so that it stays out of this public repository; the submission guide says so. The author confirmed the AI disclosure statement and added that ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps; the statement now says so, in the manuscript and in Section 9 of the full draft, and the outline ticks its question on the statement. Both documents now declare no conflicts of interest and no funding, as the author stated. Nothing in the app changes.
+- **[docs/research/EJP_MANUSCRIPT.md](docs/research/EJP_MANUSCRIPT.md) now names its author, Bowo Prasetyo, independent researcher.** The email is added only in the submitted PDF, so that it stays out of this public repository; the submission guide says so. The author confirmed the AI disclosure statement and added that ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps; the statement now says so, in the manuscript and in Section 9 of the full draft, and the outline ticks its question on the statement. Both documents now declare no conflicts of interest and no funding, as the author stated, and have no other acknowledgements, so the last bracketed placeholder is gone. Nothing in the app changes.
 
 ### The paper prepared for the European Journal of Physics
 

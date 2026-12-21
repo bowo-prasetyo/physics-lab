@@ -479,7 +479,7 @@ The figures are in [`figures/`](figures/), with a note on how each was made and 
 
 ## 9 Declarations
 
-This section collects the statements journals ask for. Items in square brackets are for the authors to complete before submission; nothing in them is assumed here.
+This section collects the statements journals ask for, as confirmed by the author.
 
 ### Software availability
 
@@ -508,10 +508,6 @@ The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to 
 ### Conflicts of interest and funding
 
 The author declares no conflicts of interest. This work received no funding. The apps are free and open source, and have no accounts or tracking (Section 6).
-
-### Acknowledgements
-
-[To be completed by the author, or removed if there are none.]
 
 ## References
 

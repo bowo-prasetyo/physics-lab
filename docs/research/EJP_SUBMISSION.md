@@ -28,7 +28,7 @@ The requirements below were read from IOP's author guidelines for EJP, the journ
 ## For the authors to do before submitting
 
 1. Add the corresponding author's email to the author line in the submitted PDF, and an ORCID iD if wanted. (Name and affiliation are done.)
-2. Complete the other acknowledgements, or remove that line if there are none. (Conflicts of interest and funding are done: none.)
+2. Done: no conflicts of interest, no funding and no other acknowledgements; the acknowledgements section holds those declarations and the AI disclosure statement.
 3. The AI disclosure statement is confirmed. Add the tools' versions if known.
 4. Read the cited works the related-work section relies on, so that its assessment is the authors' own, as IOP's policy requires.
 5. Decide whether to arrange an independent review of the physics before submission (an open question in the outline).
