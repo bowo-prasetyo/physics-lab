@@ -8,7 +8,7 @@ Figures 1 to 4 of [the paper draft](../FAMILY_PAPER_DRAFT.md#figures), made in D
 | Quantica | `6d1dbce` |
 | Glass Qubit | `21fc5d3` (version 1.0.0, with [quantum-lab#47](https://github.com/bowo-prasetyo/quantum-lab/pull/47)) |
 
-The paper cites the versions archived on 21 December 2026: Physica 1.0.0, Quantica 1.0.0 and Glass Qubit 1.1.0 (DOIs in Section 9 of the draft). Physica's and Glass Qubit's code is unchanged between the commits above and those versions, apart from the version number and the citation file. Quantica's Stern–Gerlach and Bell test pages changed in between (model values now wait for the evidence), so its panel of Figure 1 and Figure 4 are to be remade from Quantica 1.0.0.
+The paper cites the versions archived on 21 December 2026: Physica 1.0.0, Quantica 1.0.0 and Glass Qubit 1.1.0 (DOIs in Section 9 of the draft). Physica's and Glass Qubit's code is unchanged between the commits above and those versions, apart from the version number and the citation file. Quantica's Stern–Gerlach and Bell test pages changed in between (model values now wait for the evidence), so its panel of Figure 1 and Figure 4 were retaken from a production build of Quantica 1.0.0 with the same steps. All four screenshots came out pixel-identical to the ones here: the change lies outside the prediction card and the Meaning section. The figures therefore show the archived versions.
 
 | File | Figure | How it was made |
 | --- | --- | --- |
