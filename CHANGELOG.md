@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper's last open-access summaries, checked against full texts
+
+- **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) now summarises Finkelstein et al. (2005), Crouch et al. (2004) and Ayene, Kriek and Damtie (2011) from their full texts,** so every openly available work it cites has been checked. Finkelstein et al.: the abstract's "conceptual survey" was three circuit questions in the final examination, 12 weeks after the laboratory, with 99 students using the simulation and 132 the real equipment; the laboratory asked both groups to predict, observe and reconcile; and the authors do not suggest simulations necessarily promote conceptual learning. Crouch et al.: students who only watched recalled outcomes somewhat more often than those who did not see the demonstration but explained them no better, and fewer than a third of those who predicted gave a fully correct explanation. Ayene et al.: the study was in Ethiopia, and three of its four categories treat uncertainty as a matter of measurement. The note after Table 1 and the outline now leave only closed-access works unchecked. It reports no learning outcomes and claims none. Nothing in the app changes.
+
 ### The paper's PhET summary, checked against its full text
 
 - **Section 2 of [docs/research/FAMILY_PAPER_DRAFT.md](docs/research/FAMILY_PAPER_DRAFT.md) has been checked against the full text of Wieman, Adams and Perkins (2008).** Its existing summaries stand. The sentence on how PhET simulations are used now also cites that paper, which describes learning with them as self-driven exploration, used in lectures, laboratories or homework. The note after Table 1 and the outline now say that three open-access works were not read because their hosts answered with a browser check. It reports no learning outcomes and claims none. Nothing in the app changes.
