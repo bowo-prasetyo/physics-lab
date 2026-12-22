@@ -4,7 +4,9 @@ What Physica has built, and what had to be reworked along the way. The [curricul
 
 Each entry describes what exists and what it is designed to do. None of it is evidence that learning improved: that needs the [assessment pilot](docs/product/ASSESSMENT_PILOT_PLAN.md).
 
-## Unreleased
+## 1.0.1 (2026-12-22)
+
+The app is the same as in 1.0.0. This version archives the two papers in `docs/research` as revised after peer review, so that the journal version can cite the current extended account.
 
 ### The family paper draft describes Quantica 1.5.0
 
