@@ -6,6 +6,12 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper after the third review: interpretations, abstract, and the bound
+
+- **Interpretation claims:** the paper quoted Quantica's Bell and double-slit statements, which said that all interpretations, or "every standard interpretation", make the same predictions. Quantica 1.3.0 (https://doi.org/10.5281/zenodo.25512844) narrows each claim to the views it names, and says that models questioning the free choice of settings go beyond quantum mechanics. Section 6 of both versions quotes and describes the new wording, and the paper cites 1.3.0, with 47 of its 91 commits made with the AI assistant. The Bell test figure is retaken from the `v1.3.0` build.
+- **Abstract:** the missing full stop after "quantum physics" is added, and the long sentence on tests and numbers is split in two.
+- **The bound:** "The bound holds exactly for every N" now says that the bound is valid at every N, with no large-sample approximation, but is an upper limit on the chance of a wrong decision, not that chance itself.
+
 ### The CHSH paper, checked against its full text
 
 - **Clauser, Horne, Shimony and Holt (1969) support the paper's statement of the Bell bound, with one precision now made.** The paper states locality, and a distribution of hidden variables independent of the settings, and derives the bound as its inequality (1a). It derives it for results that are deterministic functions of the hidden variables. Both versions of the paper now cite it for exactly that, and cite Brunner et al. (2014) for the extension to random local results, where before Clauser et al. stood alone behind "any local model".
