@@ -6,6 +6,11 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper cites Quantica 1.2.0
+
+- **The EJP manuscript and the family paper draft now cite Quantica 1.2.0** (https://doi.org/10.5281/zenodo.25509449), the archived version with the Bell test's corrected wording, in place of 1.1.0. Its counts replace 1.1.0's: 708 tests (204 on the engine), and 45 of 87 commits made with the AI assistant.
+- **The Bell test figure** (figure 3 of the manuscript, figure 4 of the draft) is retaken from a production build of the `v1.2.0` tag, so it shows the prediction that states the bound's assumptions. The figures' notes record why the other figures hold for 1.2.0 as they are.
+
 ### The paper's Bell bound, Stern–Gerlach minimum and AI disclosure, after the second review
 
 - **Bell bound:** the paper said that any model in which each particle carries answers fixed in advance gives |S| ≤ 2. The bound needs locality and settings chosen independently of the shared variables, not determinism. Both versions of the paper now say so, citing Clauser, Horne, Shimony and Holt (1969) and Brunner et al. (2014, section I.A).
