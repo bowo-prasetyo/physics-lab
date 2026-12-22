@@ -6,6 +6,13 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The EJP manuscript describes Quantica 1.5.0
+
+- **Cites Quantica 1.5.0** (https://doi.org/10.5281/zenodo.25519977), which fixed the faults the previous entry reports, with 714 tests and 51 of its 99 commits made with the AI assistant.
+- **Decision rule:** equation (1) now takes each option in turn as the true one, as the application does. Table 1 gives the chance of a correct decision under the model and under the least favourable option. The Bell score is decided by exact sums, at 49 pairs per combination. A chosen minimum sets 11 of the 18 numbers.
+- **Bell test and observations:** Section 6 and a new Figure 3 show the corrected statements and the two observation headings. The faults are kept in short form, as examples of what review found and tests did not.
+- **`check-decision-numbers.mjs`** recomputes the new numbers independently of Quantica. The family paper draft is not changed and still describes 1.4.0.
+
 ### The EJP manuscript after a peer review: what the decision rule does not do
 
 - **The rule's limits are stated.** Equation (1) assumes that the correct option is true; the manuscript now says so, gives the symmetric number beside it in Table 1, and says that Figure 2 plots the symmetric rule. A minimum chosen for teaching sets 12 of Quantica's 18 numbers for random samples, and the two for the Bell score use a normal approximation, where the text had said that exact rules replaced it. `docs/research/check-decision-numbers.mjs` computes the exact sums quoted.
