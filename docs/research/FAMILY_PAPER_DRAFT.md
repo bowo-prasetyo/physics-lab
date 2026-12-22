@@ -93,7 +93,7 @@ The three apps share an audience, a method and a set of principles, but each fol
 | Kind of evidence | Mostly deterministic runs, compared with published measurements | Mostly statistical: single events build distributions, in seeded runs that can be replayed | Each lesson's result checked against the simulator |
 | Depth | Beginner, Intermediate and Advanced add mathematics to the same experiment | As Physica | Advanced views (density matrix, unitary, noise) appear from Part 3 of the lessons, or with one switch |
 | Around the experiments | A learning path with unscored practice, a teacher guide and an anonymous assessment pilot | Not yet | A tally of first predictions |
-| Release | Live, version 1.0.0 | Live, version 1.3.0 | Live, version 1.1.0 |
+| Release | Live, version 1.0.0 | Live, version 1.4.0 | Live, version 1.1.0 |
 | Built with | Vue 3, TypeScript and Vite | Vue 3, TypeScript and Vite | Plain JavaScript modules and Vue from a CDN, with no build step |
 
 ### Physica
@@ -173,7 +173,7 @@ Quantica therefore treats the size of the sample as part of the prediction. Ever
 
 > Not decided yet. With this few events, the options cannot be told apart, so nothing is known yet about your prediction. Keep collecting.
 
-The card also shows how many events have been collected and how many are needed. Once the number is reached, the explanation unlocks whatever the learner predicted and whatever the sample shows. The number of events alone governs the lock, so that no small sample confirms or refutes a prediction early. A sample of that size can still favour a wrong option, in at most 5% of samples. The card therefore compares the prediction with the model's answer, not with the sample, and says so: "A random sample decided this. Samples of this size point to the answer at least 19 times in 20, so if yours pointed elsewhere, collect another sample." Until Quantica 1.4.0, it said "The evidence matches your prediction" and "The evidence shows:", which in such a sample told the learner that their evidence showed what it did not; the product owner found this while reviewing this paper.
+The card also shows how many events have been collected and how many are needed. Once the number is reached, the explanation unlocks whatever the learner predicted and whatever the sample shows. The number of events alone governs the lock, so that no small sample confirms or refutes a prediction early. A sample of that size can still favour a wrong option, in at most 5% of samples. The card therefore compares the prediction with the model's answer, not with the sample, and says so: "A random sample decided this. Samples of this size point to the answer at least 19 times in 20, so if yours pointed elsewhere, collect another sample." Before Quantica 1.4.0, it said "The evidence matches your prediction" and "The evidence shows:", which in such a sample told the learner that their evidence showed what it did not; the product owner found this while reviewing this paper.
 
 ### Deciding between two probabilities
 
@@ -343,7 +343,7 @@ The three apps are checked by automated tests that run on every proposed change,
 | App | Tests | Of which physics engine | Test runner |
 | --- | --- | --- | --- |
 | Physica | 795 in 96 files | 271 in 28 files | Vitest |
-| Quantica | 708 in 86 files | 204 in 20 files | Vitest |
+| Quantica | 709 in 86 files | 204 in 20 files | Vitest |
 | Glass Qubit | 267 in 19 files | Simulator and lessons; not split the same way | Node's built-in test runner |
 
 Each app also runs tests in a real browser in continuous integration. In Physica and Quantica these include automated accessibility checks and an audit of each rendered page in Indonesian and Japanese; Glass Qubit runs its lessons in a browser.
@@ -496,7 +496,7 @@ All three apps are free to use in a web browser, and their source code is public
 | App | Source | Live site | Archived version |
 | --- | --- | --- | --- |
 | Physica | https://github.com/bowo-prasetyo/physics-lab | https://bowo-prasetyo.github.io/physics-lab/ | 1.0.0, https://doi.org/10.5281/zenodo.25476280 |
-| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.3.0, https://doi.org/10.5281/zenodo.25512844 |
+| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.4.0, https://doi.org/10.5281/zenodo.25516610 |
 | Glass Qubit | https://github.com/bowo-prasetyo/quantum-lab | https://bowo-prasetyo.github.io/quantum-lab/ | 1.1.0, https://doi.org/10.5281/zenodo.25476327 |
 
 The paper describes these versions, released on GitHub and archived on Zenodo on 21 December 2026 (Prasetyo 2026a, 2026b, 2026c). The live sites change as the apps are developed; the archived versions do not. The figures record the exact commits they were made from (see *Figures*). The automated tests that Section 5 reports are part of each repository and run on every change.
@@ -511,7 +511,7 @@ This paper reports no study with human participants, so no ethics approval was n
 
 ### Use of AI tools
 
-The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write are marked as such in the version history; in the archived versions these are 74 of 214 commits in Physica, 47 of 91 in Quantica and 54 of 106 in Glass Qubit. Unmarked commits may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The author reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
+The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write are marked as such in the version history; in the archived versions these are 74 of 214 commits in Physica, 49 of 95 in Quantica and 54 of 106 in Glass Qubit. Unmarked commits may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The author reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
 
 ### Conflicts of interest and funding
 
@@ -550,7 +550,7 @@ Articles and books were checked against Crossref in December 2026; each DOI reso
 - McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
 - Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
 - Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280
-- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.3.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25512844
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.4.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25516610
 - Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
 - Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, family document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
 - Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117
