@@ -6,6 +6,14 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The paper after the fourth review: what the card compares with, and the bounds stated in full
+
+- **The prediction card:** the paper said that the card reports "whether the observation matches the prediction, what was observed". It compares the student's choice with the model's answer, not with their sample, and up to 5% of samples of the declared size favour a wrong option. Quantica 1.4.0 (https://doi.org/10.5281/zenodo.25516610) says "Your prediction matches the answer" and, after a random sample, that samples of that size point to the answer at least 19 times in 20. The paper describes this, says that the number of events alone governs the lock, and cites 1.4.0, with 49 of its 95 commits made with the AI assistant and 709 tests. Figure 1's Quantica panel is retaken from the `v1.4.0` build.
+- **The bounds:** Hoeffding's limit needs no sum over wrong options, since reaching any wrong option's half-way point means passing the nearest one first; equation (2) rests on the union bound; the double slit takes the larger of its two numbers, 100; the earlier simulation checks, with 40 to 200 samples, had standard errors of 3.4 to 1.5 percentage points near 95%, too coarse to see the χ² failures; and Section 4.2 points to the exact multinomial checks.
+- **Table 1:** the caption says that 99.87% is a chance under the quantum model and 0.28²⁰ the chance that a smear imitates two spots.
+- **Section 4.5:** the required number belongs to the prediction, not the student's choice ("A student who predicts three quarters … must collect 41 atoms" suggested otherwise).
+- **Planned study:** analysis by assigned class, including students who skip predicting, with predictions written on paper before each run.
+
 ### The paper after the third review: interpretations, abstract, and the bound
 
 - **Interpretation claims:** the paper quoted Quantica's Bell and double-slit statements, which said that all interpretations, or "every standard interpretation", make the same predictions. Quantica 1.3.0 (https://doi.org/10.5281/zenodo.25512844) narrows each claim to the views it names, and says that models questioning the free choice of settings go beyond quantum mechanics. Section 6 of both versions quotes and describes the new wording, and the paper cites 1.3.0, with 47 of its 91 commits made with the AI assistant. The Bell test figure is retaken from the `v1.3.0` build.
