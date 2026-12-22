@@ -6,12 +6,19 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The family paper draft describes Quantica 1.5.0
+
+- **Section 4.2:** the decision rule takes each option in turn as the true one; Table 3 has the new numbers and the least favourable chance; the Bell score's exact sum and the 11 of 18 numbers set by a chosen minimum are described; and the history records the two faults 1.5.0 corrected.
+- **Section 4.4:** observations in the model and in a laboratory are counted and shown apart, the Bell test's statements are corrected, and the state after a measurement is added as an example. Figure 4 is retaken from 1.5.0 and serves both papers.
+- **Section 7:** Quantica's statistical rule would be tested by comparing two versions of Quantica, after a think-aloud study, as in the EJP manuscript.
+- **Still open:** the EJP manuscript cites this account from the archived Physica 1.0.0, which holds the earlier text.
+
 ### The EJP manuscript describes Quantica 1.5.0
 
 - **Cites Quantica 1.5.0** (https://doi.org/10.5281/zenodo.25519977), which fixed the faults the previous entry reports, with 714 tests and 51 of its 99 commits made with the AI assistant.
 - **Decision rule:** equation (1) now takes each option in turn as the true one, as the application does. Table 1 gives the chance of a correct decision under the model and under the least favourable option. The Bell score is decided by exact sums, at 49 pairs per combination. A chosen minimum sets 11 of the 18 numbers.
-- **Bell test and observations:** Section 6 and a new Figure 3 show the corrected statements and the two observation headings. The faults are kept in short form, as examples of what review found and tests did not.
-- **`check-decision-numbers.mjs`** recomputes the new numbers independently of Quantica. The family paper draft is not changed and still describes 1.4.0.
+- **Bell test and observations:** Section 6 and a retaken Figure 3 show the corrected statements and the two observation headings. The faults are kept in short form, as examples of what review found and tests did not.
+- **`check-decision-numbers.mjs`** recomputes the new numbers independently of Quantica.
 
 ### The EJP manuscript after a peer review: what the decision rule does not do
 

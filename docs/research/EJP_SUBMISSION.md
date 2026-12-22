@@ -31,10 +31,11 @@ The requirements below were read from IOP's author guidelines for EJP, the journ
 2. Done: no conflicts of interest, no funding and no other acknowledgements; the acknowledgements section holds those declarations and the AI disclosure statement.
 3. The AI disclosure statement is confirmed. Add the tools' versions if known.
 4. Read the cited works the related-work section relies on, so that its assessment is the author's own, as IOP's policy requires. Four were added after the full-text checks and have been confirmed only from search records, not read: Gerlach and Stern (1922), Tversky and Kahneman (1971), Zhu and Singh (2011) and Miller et al. (2013). White and Gunstone (1992) was seen only in preview. Until these are read, the AI disclosure's statement that every source was verified against the original is not true.
-5. Decide whether to arrange an independent review of the physics before submission (an open question in the outline).
-6. Convert the manuscript to a PDF with the figures embedded, and Figure 2 to PDF; check figure text sizes.
-7. Choose subscription or open access publication.
-8. Submit through the journal's online system, choosing the article type *Paper* and the subject section *Quantum physics and quantum mechanics* (or *Physics education research*).
+5. Release and archive a new Physica version, and cite it. The manuscript points to the family paper draft as archived in Physica 1.0.0, whose copy still describes the earlier decision rule and makes the claims the review corrected; the script for the exact sums is not in that version either.
+6. Decide whether to arrange an independent review of the physics before submission (an open question in the outline).
+7. Convert the manuscript to a PDF with the figures embedded, and Figure 2 to PDF; check figure text sizes.
+8. Choose subscription or open access publication.
+9. Submit through the journal's online system, choosing the article type *Paper* and the subject section *Quantum physics and quantum mechanics* (or *Physics education research*).
 
 ## Draft cover letter
 
