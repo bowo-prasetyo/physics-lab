@@ -93,7 +93,7 @@ The three apps share an audience, a method and a set of principles, but each fol
 | Kind of evidence | Mostly deterministic runs, compared with published measurements | Mostly statistical: single events build distributions, in seeded runs that can be replayed | Each lesson's result checked against the simulator |
 | Depth | Beginner, Intermediate and Advanced add mathematics to the same experiment | As Physica | Advanced views (density matrix, unitary, noise) appear from Part 3 of the lessons, or with one switch |
 | Around the experiments | A learning path with unscored practice, a teacher guide and an anonymous assessment pilot | Not yet | A tally of first predictions |
-| Release | Live, version 1.0.0 | Live, version 1.2.0 | Live, version 1.1.0 |
+| Release | Live, version 1.0.0 | Live, version 1.3.0 | Live, version 1.1.0 |
 | Built with | Vue 3, TypeScript and Vite | Vue 3, TypeScript and Vite | Plain JavaScript modules and Vue from a CDN, with no build step |
 
 ### Physica
@@ -195,7 +195,7 @@ $$
 \sum_{q} \Big( \sum_b \sqrt{p_b\, q_b} \Big)^{N} \le 0.05
 $$
 
-(`eventsToDecideDistributions`). The bound holds exactly for every *N*. It assumes only that detections are independent, that the model's bin probabilities are exact, and that each wrong option is a complete distribution; it needs no minimum number of events per bin. Because the left-hand side falls as *N* grows, the 95% holds at every larger number too. The price is that the bound is conservative. A test checks it against the exact multinomial sum for three outcomes.
+(`eventsToDecideDistributions`). The bound is valid at every *N*, with no large-sample approximation; it is an upper limit on the chance of a wrong decision, not that chance itself, which is usually much smaller. It assumes only that detections are independent, that the model's bin probabilities are exact, and that each wrong option is a complete distribution; it needs no minimum number of events per bin. Because the left-hand side falls as *N* grows, the 95% holds at every larger number too. The price is that the bound is conservative. A test checks it against the exact multinomial sum for three outcomes.
 
 ### Each experiment checks its numbers by simulation
 
@@ -305,13 +305,13 @@ The Bell test page shows how the four kinds divide one argument (Figure 4, plann
 - **Two observations.** In this simulation, entangled pairs reach a score |S| near 2.8, while the hidden-direction model and every answer card stay at or below 2. In the real experiment of 2015, Hensen and colleagues measured S = 2.42 ± 0.20 from 245 trials with electron spins 1.3 km apart.
 - **Two predictions.** For the singlet state, quantum mechanics predicts E(a, b) = −cos(a − b), and so |S| up to 2√2. Any local model gives |S| ≤ 2. In a local model, each side's result depends only on its own setting and on variables shared at the source, and the settings are chosen independently of those variables. Clauser et al. (1969, inequality (1a)) derived the bound, in an equivalent form, for results that are deterministic functions of those variables, stating both assumptions. Determinism is not needed: random local results obey the same bound, because they can be written as a mixture of determined ones (Brunner et al. 2014, section I.A).
 - **One postulate.** Two particles can share one state that is not a pair of states, one for each particle, and the Born rule gives the probabilities of their joint outcomes.
-- **One interpretation.** "What the violation tells us about nature is a question of interpretation." The statement then names three positions: giving up the idea that results exist before they are measured; pilot-wave theory's instant influence; and questioning the free choice of settings. It ends: "They all agree on every probability on this page, and none of them lets the correlations carry a message."
+- **One interpretation.** "What the violation tells us about nature is a question of interpretation." The statement then names three positions: giving up the idea that results exist before they are measured; pilot-wave theory's instant influence; and questioning the free choice of settings. It then says that interpretations of the first two kinds keep the predictions of quantum mechanics, so they agree on every probability on the page and in neither can the correlations carry a message, while models built on questioning the free choice of settings go beyond quantum mechanics as usually stated, and need not make the same predictions.
 
 The observation about the simulation and the observation from a real laboratory are both called observations. Each says which it is, so the distinction drawn by the result labels (Section 4.3) carries into the Meaning section.
 
 ### A pattern in the interpretations
 
-Every built experiment has exactly one interpretation statement, and they follow a common pattern. Each sets out at least two answers to an open question. Eight of the ten then say that the answers make the same predictions. On the double-slit page, "Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Every standard interpretation predicts the same pattern." On the measurement and uncertainty page, pilot-wave theory and the Copenhagen interpretation are set side by side, followed by "All of them predict the same spreads, and the same uncertainty relation." The other two point beyond the page: the photoelectric statement says that the effect alone does not settle whether photons travel as particles, and the tunnelling statement adds that even how long tunnelling takes has several competing definitions.
+Every built experiment has exactly one interpretation statement, and they follow a common pattern. Each sets out at least two answers to an open question. Eight of the ten then say that the views they name make the same predictions; each claim covers only those views, not every interpretation. On the double-slit page, "Whether each electron goes through both slits, follows one path guided by a wave, or has no path at all until it is detected is a question of interpretation. Interpretations that reproduce the predictions of quantum mechanics, as these three do, predict the same pattern." On the measurement and uncertainty page, pilot-wave theory and the Copenhagen interpretation are set side by side, followed by "Both predict the same spreads, and the same uncertainty relation." The other two point beyond the page: the photoelectric statement says that the effect alone does not settle whether photons travel as particles, and the tunnelling statement adds that even how long tunnelling takes has several competing definitions.
 
 This pattern is designed to do two things at once. It shows that the open question is real, so the learner is not handed one interpretation as fact. And it shows that the open question does not touch the predictions the learner has just tested, so it gives no reason to doubt them. No test requires one interpretation per page or this wording; both are the author's practice, and the paper should present them as such.
 
@@ -496,7 +496,7 @@ All three apps are free to use in a web browser, and their source code is public
 | App | Source | Live site | Archived version |
 | --- | --- | --- | --- |
 | Physica | https://github.com/bowo-prasetyo/physics-lab | https://bowo-prasetyo.github.io/physics-lab/ | 1.0.0, https://doi.org/10.5281/zenodo.25476280 |
-| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.2.0, https://doi.org/10.5281/zenodo.25509449 |
+| Quantica | https://github.com/bowo-prasetyo/quantum-mechanics | https://bowo-prasetyo.github.io/quantum-mechanics/ | 1.3.0, https://doi.org/10.5281/zenodo.25512844 |
 | Glass Qubit | https://github.com/bowo-prasetyo/quantum-lab | https://bowo-prasetyo.github.io/quantum-lab/ | 1.1.0, https://doi.org/10.5281/zenodo.25476327 |
 
 The paper describes these versions, released on GitHub and archived on Zenodo on 21 December 2026 (Prasetyo 2026a, 2026b, 2026c). The live sites change as the apps are developed; the archived versions do not. The figures record the exact commits they were made from (see *Figures*). The automated tests that Section 5 reports are part of each repository and run on every change.
@@ -511,7 +511,7 @@ This paper reports no study with human participants, so no ethics approval was n
 
 ### Use of AI tools
 
-The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write are marked as such in the version history; in the archived versions these are 74 of 214 commits in Physica, 45 of 87 in Quantica and 54 of 106 in Glass Qubit. Unmarked commits may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The author reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
+The apps were developed with the help of AI tools. ChatGPT (OpenAI) was used to brainstorm and design the first draft of the apps, and the apps were built with the help of an AI coding assistant, Claude Code (Anthropic). Commits it helped to write are marked as such in the version history; in the archived versions these are 74 of 214 commits in Physica, 47 of 91 in Quantica and 54 of 106 in Glass Qubit. Unmarked commits may also have involved it. The same assistant helped to draft this paper, make its figures, and check its summaries of other works against their sources (Section 2). Neither tool is an author. The author reviewed, validated and critically assessed all AI-assisted outputs, verified every cited source against the original, and take full responsibility for the content. The journal version gives the same statement in the form IOP Publishing asks for ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), Acknowledgements).
 
 ### Conflicts of interest and funding
 
@@ -550,7 +550,7 @@ Articles and books were checked against Crossref in December 2026; each DOI reso
 - McKagan S B, Perkins K K and Wieman C E 2010 Design and validation of the Quantum Mechanics Conceptual Survey *Phys. Rev. ST Phys. Educ. Res.* **6** 020121 https://doi.org/10.1103/PhysRevSTPER.6.020121
 - Millikan R A 1916 A direct photoelectric determination of Planck's "h" *Phys. Rev.* **7** 355–88 https://doi.org/10.1103/PhysRev.7.355
 - Prasetyo B 2026a *Physica: interactive experiments on space, time and motion* version 1.0.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476280
-- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.2.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25509449
+- Prasetyo B 2026b *Quantica: interactive experiments on the foundations of quantum physics* version 1.3.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25512844
 - Prasetyo B 2026c *Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab* version 1.1.0, software (MIT licence), Zenodo https://doi.org/10.5281/zenodo.25476327
 - Prasetyo B 2026d Sister apps: Physica, Quantica and Glass Qubit, family document `docs/product/FAMILY.md` in Prasetyo (2026a) https://doi.org/10.5281/zenodo.25476280
 - Singh C and Marshman E 2015 Review of student difficulties in upper-level quantum mechanics *Phys. Rev. ST Phys. Educ. Res.* **11** 020117 https://doi.org/10.1103/PhysRevSTPER.11.020117
