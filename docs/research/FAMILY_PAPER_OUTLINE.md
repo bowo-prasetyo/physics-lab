@@ -2,7 +2,7 @@
 
 > Status: **draft outline**, December 2026. It plans a design paper about the three sister apps. It reports no learning outcomes and claims none (house rule: *claim nothing unmeasured*). Decided: one family paper, not a paper per app.
 
-This is a design paper: it describes and justifies the apps and reports no learning outcomes. Decided venue: the *European Journal of Physics*, whose papers are typically no more than 4,000 words. The journal version, [EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), focuses on Quantica's three rules (Sections 4.2 to 4.4); [the full draft](FAMILY_PAPER_DRAFT.md) stays as the extended account. [EJP_SUBMISSION.md](EJP_SUBMISSION.md) lists the journal's requirements and what is left for the authors.
+This is a design paper: it describes and justifies the apps and reports no learning outcomes. Decided venue: the *European Journal of Physics*, whose papers are typically no more than 4,000 words. The journal version, [EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md), focuses on Quantica's three rules (Sections 4.2 to 4.4); [the full draft](FAMILY_PAPER_DRAFT.md) stays as the extended account. [EJP_SUBMISSION.md](EJP_SUBMISSION.md) lists the journal's requirements and what is left for the author.
 
 **Working title:** Predict before you see: design principles for a family of open, trilingual physics learning apps, from space and time to quantum measurement
 
@@ -125,7 +125,7 @@ The main limitation is that no learner has yet been studied using any of the app
 **Limitations to state**
 
 - **No learner data.** Physica's in-app [assessment pilot](../product/ASSESSMENT_PILOT_PLAN.md) is ready but has not run.
-- **The authors are also the designers.** The design rationale is not independent review.
+- **The author is also the designer.** The design rationale is not independent review.
 - **Tests check agreement, not truth.** They show agreement with specified models, not expert endorsement.
 - **Uneven scope.** Only Quantica labels each result's kind; Physica and Glass Qubit do not yet. Glass Qubit also uses a different codebase and has no Meaning section. Quantica's hydrogen atom experiment is still planned.
 
@@ -144,7 +144,7 @@ The conclusion restates the four principles as rules other developers can adopt.
 
 ## 9 Declarations
 
-The statements journals ask for: software availability (repositories, licence, live sites, archived versions), data availability, ethics, use of AI tools, conflicts of interest and funding, and acknowledgements. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#9-declarations), with bracketed items left for the authors. All sections are now drafted.
+The statements journals ask for: software availability (repositories, licence, live sites, archived versions), data availability, ethics, use of AI tools, conflicts of interest and funding, and acknowledgements. Drafted in [the paper draft](FAMILY_PAPER_DRAFT.md#9-declarations), with bracketed items left for the author. All sections are now drafted.
 
 **Figures and tables**
 
@@ -162,14 +162,15 @@ The statements journals ask for: software availability (repositories, licence, l
 | Table 6 | Automated tests by app | 5 |
 | Table 7 | Layers of physics testing | 5 |
 
-**Open questions for the authors**
+**Open questions for the author**
 
 - [x] One family paper, or a paper per app? Decided: one family paper. Sections 4.2 to 4.4 remain its main contribution.
 - [x] Glass Qubit marked a prediction and showed the lesson's result as soon as the learner predicted, before the evidence. Decided: brought into line with principle 3 ([quantum-lab#47](https://github.com/bowo-prasetyo/quantum-lab/pull/47)); Section 4.1 describes the new order.
 - [x] Which venue: *Physics Education*, *European Journal of Physics*, or a conference first? Decided: the *European Journal of Physics*, online submission with no presentation, as a focused paper of about 4,000 words on Quantica's three rules ([EJP_MANUSCRIPT.md](EJP_MANUSCRIPT.md)). *Physics Education* is the fallback.
 - [ ] Who will do an independent expert review of the physics before submission?
+- [ ] The reviewer's second round: the Bell bound now states its assumptions (locality and settings chosen independently of the hidden variables, citing Clauser et al. 1969 and Brunner et al. 2014, section I.A, checked against its arXiv full text), the Stern–Gerlach minimum defines its spot regions and smear (Table 1 now gives 99.87% for the first row), and the AI disclosure no longer speaks of a co-author line. Still to do: check Clauser et al. (1969) against its full text, which is not freely available; and, once [quantum-mechanics#40](https://github.com/bowo-prasetyo/quantum-mechanics/pull/40) brings the app's Bell wording into line, release and archive Quantica 1.2.0, cite it, update the test counts and remake the Bell test figure from it, since the archived 1.1.0 page still says "answers fixed before the measurement".
 - [x] The decision rules did not support their stated 95% (found by the author while reviewing the paper). Decided: Quantica 1.1.0 decides two probabilities by the exact binomial distribution and whole distributions by a proven bound ([quantum-mechanics#39](https://github.com/bowo-prasetyo/quantum-mechanics/pull/39)); Section 4.2 and the EJP manuscript's Section 4 describe the new rules and record the old ones.
-- [x] Release and archive Quantica 1.1.0, then put its DOI and its share of commits with the AI assistant's co-author line into Section 9, the references and the manuscript. Done: released on GitHub and archived on Zenodo on 21 December 2026 (https://doi.org/10.5281/zenodo.25490777); 43 of its 83 commits carry the co-author line.
+- [x] Release and archive Quantica 1.1.0, then put its DOI and its share of commits marked as made with the AI assistant into Section 9, the references and the manuscript. Done: released on GitHub and archived on Zenodo on 21 December 2026 (https://doi.org/10.5281/zenodo.25490777); 43 of its 83 commits are marked so.
 - [x] Check the statistics sources added with the corrected rules against their full texts. Done with the texts the author supplied: Hoeffding (1963, theorem 1 and equation (1.4)) and Chernoff (1952, theorem 1) support the text, whose wording on Chernoff was made exact; Cochran (1954), not freely available, was replaced by Cochran (1952, section 7).
 - [x] Archive each app's version with a DOI (for example on Zenodo), so the paper cites the exact version it describes. Done: Physica 1.0.0, Quantica 1.0.0 and Glass Qubit 1.1.0 were released on GitHub and archived on Zenodo on 21 December 2026; Section 9 gives their DOIs, and the paper's counts are those of these versions.
 - [x] Authorship, conflicts of interest, funding and acknowledgements: fill in the bracketed items of Section 9. Done: single author, Bowo Prasetyo, independent researcher; no conflicts of interest; no funding; no other acknowledgements.
