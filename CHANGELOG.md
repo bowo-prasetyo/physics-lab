@@ -4,6 +4,13 @@ What Physica has built, and what had to be reworked along the way. The [curricul
 
 Each entry describes what exists and what it is designed to do. None of it is evidence that learning improved: that needs the [assessment pilot](docs/product/ASSESSMENT_PILOT_PLAN.md).
 
+## Unreleased
+
+### The papers cite Physica 1.0.1, with corrected commit counts
+
+- **Both papers cite Physica 1.0.1** (https://doi.org/10.5281/zenodo.25528790), which archives the corrected extended account and the script for the exact sums.
+- **Commits marked as made with the AI assistant:** the family paper draft's totals for Physica (74 of 214) and Glass Qubit (54 of 106) were too low. They match no count of the full histories, and probably came from shallow clones, which hold only the latest commits. Counted at the archived tags in full clones, they are 119 of 1,134 and 59 of 202. Quantica's 51 of 99 is correct.
+
 ## 1.0.1 (2026-12-22)
 
 The app is the same as in 1.0.0. This version archives the two papers in `docs/research` as revised after peer review, so that the journal version can cite the current extended account.
