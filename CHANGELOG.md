@@ -6,6 +6,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The CHSH paper, checked against its full text
+
+- **Clauser, Horne, Shimony and Holt (1969) support the paper's statement of the Bell bound, with one precision now made.** The paper states locality, and a distribution of hidden variables independent of the settings, and derives the bound as its inequality (1a). It derives it for results that are deterministic functions of the hidden variables. Both versions of the paper now cite it for exactly that, and cite Brunner et al. (2014) for the extension to random local results, where before Clauser et al. stood alone behind "any local model".
+
 ### The paper cites Quantica 1.2.0
 
 - **The EJP manuscript and the family paper draft now cite Quantica 1.2.0** (https://doi.org/10.5281/zenodo.25509449), the archived version with the Bell test's corrected wording, in place of 1.1.0. Its counts replace 1.1.0's: 708 tests (204 on the engine), and 45 of 87 commits made with the AI assistant.
