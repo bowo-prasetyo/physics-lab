@@ -8,6 +8,10 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 The app is the same as in 1.0.0. This version archives the two papers in `docs/research` as revised after peer review, so that the journal version can cite the current extended account.
 
+### The papers say which sources are still to be read
+
+- **AI statements:** both papers said that every cited source was verified against the original. They now say that sources were checked against full texts or abstracts, and name the exceptions: five in the EJP manuscript, two in the family paper draft. The submission checklist says what to do before submitting.
+
 ### The family paper draft describes Quantica 1.5.0
 
 - **Section 4.2:** the decision rule takes each option in turn as the true one; Table 3 has the new numbers and the least favourable chance; the Bell score's exact sum and the 11 of 18 numbers set by a chosen minimum are described; and the history records the two faults 1.5.0 corrected.
