@@ -6,6 +6,20 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 
 ## Unreleased
 
+### The EJP manuscript describes Quantica 1.5.0
+
+- **Cites Quantica 1.5.0** (https://doi.org/10.5281/zenodo.25519977), which fixed the faults the previous entry reports, with 714 tests and 51 of its 99 commits made with the AI assistant.
+- **Decision rule:** equation (1) now takes each option in turn as the true one, as the application does. Table 1 gives the chance of a correct decision under the model and under the least favourable option. The Bell score is decided by exact sums, at 49 pairs per combination. A chosen minimum sets 11 of the 18 numbers.
+- **Bell test and observations:** Section 6 and a new Figure 3 show the corrected statements and the two observation headings. The faults are kept in short form, as examples of what review found and tests did not.
+- **`check-decision-numbers.mjs`** recomputes the new numbers independently of Quantica. The family paper draft is not changed and still describes 1.4.0.
+
+### The EJP manuscript after a peer review: what the decision rule does not do
+
+- **The rule's limits are stated.** Equation (1) assumes that the correct option is true; the manuscript now says so, gives the symmetric number beside it in Table 1, and says that Figure 2 plots the symmetric rule. A minimum chosen for teaching sets 12 of Quantica's 18 numbers for random samples, and the two for the Bell score use a normal approximation, where the text had said that exact rules replaced it. `docs/research/check-decision-numbers.mjs` computes the exact sums quoted.
+- **Bell test:** a finite sample from the hidden-direction model exceeds |S| = 2 nearly half the time, and giving up predetermined results does not by itself escape the bound. The manuscript reports both as faults in Quantica's page, which is unchanged.
+- **Kinds of statement:** the manuscript discusses the state change on measurement, and says that *observation* should be split into simulated and measured.
+- **Also:** four references, a Stern–Gerlach-only Figure 1, and a planned study in two steps that compares versions of Quantica. The family paper draft is not changed and still makes the earlier claims.
+
 ### The paper after the fourth review: what the card compares with, and the bounds stated in full
 
 - **The prediction card:** the paper said that the card reports "whether the observation matches the prediction, what was observed". It compares the student's choice with the model's answer, not with their sample, and up to 5% of samples of the declared size favour a wrong option. Quantica 1.4.0 (https://doi.org/10.5281/zenodo.25516610) says "Your prediction matches the answer" and, after a random sample, that samples of that size point to the answer at least 19 times in 20. The paper describes this, says that the number of events alone governs the lock, and cites 1.4.0, with 49 of its 95 commits made with the AI assistant and 709 tests. Figure 1's Quantica panel is retaken from the `v1.4.0` build.
