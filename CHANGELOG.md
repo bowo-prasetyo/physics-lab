@@ -11,6 +11,12 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 - **Both papers cite Physica 1.0.1** (https://doi.org/10.5281/zenodo.25528790), which archives the corrected extended account and the script for the exact sums.
 - **Commits marked as made with the AI assistant:** the family paper draft's totals for Physica (74 of 214) and Glass Qubit (54 of 106) were too low. They match no count of the full histories, and probably came from shallow clones, which hold only the latest commits. Counted at the archived tags in full clones, they are 119 of 1,134 and 59 of 202. Quantica's 51 of 99 is correct.
 
+### The Bell test's statistics, for the numbers of pairs the app really has
+
+- **Both papers** said that the Bell score depends on a single binomial count. That holds only when every combination of settings has the same number of pairs; Quantica draws the settings at random and waits for at least 49 in each. They now separate the model's score from its estimate, state the sampling assumptions, and report the sums over four separate binomials: 95.08% correct or better for every set of numbers from 49 to 64. The decision number, 49, does not change.
+- **"Exceeds 2 in 47% of runs"** is now "about half": 47% holds for exactly 49 pairs in each combination.
+- **`check-decision-numbers.mjs`** computes these sums. The copy archived in Physica 1.0.1 does not have them.
+
 ## 1.0.1 (2026-12-22)
 
 The app is the same as in 1.0.0. This version archives the two papers in `docs/research` as revised after peer review, so that the journal version can cite the current extended account.
