@@ -91,23 +91,142 @@ function unequalAccuracy(n, s, options) {
   const high = Math.min(9, ...options.filter((o) => o > s).map((o) => (o + s) / 2))
   return low < 0 ? between(n, s, -high, high) : between(n, s, low, high) + between(n, s, -high, -low)
 }
-const LAST = 64
+
+// A bound for EVERY set of counts from 49 upwards. [49, ∞) is cut into blocks. For each block, an
+// "envelope" takes, at every value, the largest chance that any count in the block gives of a measured
+// correlation at least that high, so it lies stochastically above all of them; the sum of four
+// independent envelopes then lies above the score. Values are rounded up to a grid, which only raises
+// the bound. The last block has no upper end and uses Chernoff's bound. A set of blocks whose bound is
+// not below ACCEPT is split; what is left as four single counts is summed exactly.
+const G = 2048
+const ACCEPT = 0.0491
+const FIRST = 49
+const leaves = []
+for (let n = FIRST; n <= 110; n++) leaves.push([n, n])
+for (let n = 111; n < 2000;) { const to = Math.min(1999, n + Math.floor(n * (n < 300 ? 0.05 : 0.2))); leaves.push([n, to]); n = to + 1 }
+leaves.push([2000, Infinity])
+/** The envelope of one leaf: T[i] bounds the chance that the correlation, rounded up, is at grid point i or above. */
+function leafEnvelope([from, to], p) {
+  const T = new Float64Array(G + 2)
+  if (to === Infinity) {
+    const term = (x, y) => (x <= 0 ? 0 : x * Math.log(x / y))
+    for (let i = 0; i <= G; i++) { const f = (i - 1) / G; T[i] = f <= p ? 1 : Math.exp(-from * (term(f, p) + term(1 - f, 1 - p))) }
+    return T
+  }
+  for (let n = from; n <= to; n++) {
+    const t = new Float64Array(G + 2)
+    for (let k = 0; k <= n; k++) t[Math.ceil((k * G) / n)] += pmf(n, k, p)
+    for (let i = G - 1; i >= 0; i--) t[i] += t[i + 1]
+    for (let i = 0; i <= G; i++) T[i] = Math.max(T[i], t[i])
+  }
+  return T
+}
+/** A bound on the chance that the sum of four correlations is at least `threshold`, for any count in each block of leaves. */
+function upperTail(p, threshold) {
+  const envelopes = new Map()
+  const pairs = new Map()
+  function envelope([a, b]) {
+    const key = a * 1000 + b
+    if (!envelopes.has(key)) {
+      const middle = (a + b) >> 1
+      const [x, y] = a === b ? [leafEnvelope(leaves[a], p)] : [envelope([a, middle]), envelope([middle + 1, b])]
+      envelopes.set(key, y ? x.map((v, i) => Math.max(v, y[i])) : x)
+    }
+    return envelopes.get(key)
+  }
+  function pair(x, y) {
+    const key = `${x},${y}`
+    if (!pairs.has(key)) {
+      const [tx, ty] = [envelope(x), envelope(y)]
+      const mass = new Float64Array(2 * G + 1)
+      for (let i = 0; i <= G; i++) { const w = tx[i] - tx[i + 1]; if (w > 0) for (let j = 0; j <= G; j++) mass[i + j] += w * (ty[j] - ty[j + 1]) }
+      const above = mass.slice()
+      for (let i = 2 * G - 1; i >= 0; i--) above[i] += above[i + 1]
+      pairs.set(key, { mass, above })
+    }
+    return pairs.get(key)
+  }
+  const cut = Math.ceil(((threshold + 4) * G) / 2 - EPS)
+  return ([w, x, y, z]) => {
+    const { mass } = pair(w, x)
+    const { above } = pair(y, z)
+    let sum = 0
+    for (let i = Math.max(0, cut - 2 * G); i <= 2 * G; i++) sum += mass[i] * above[Math.max(0, cut - i)]
+    return sum
+  }
+}
+const mid = (2 + q) / 2
+// Each true score with the nearest options of either prediction on both sides; a true score of 4 never misses.
+for (const [name, s, low, high, options] of [
+  ['2', 2, 1, mid, [0, 2, q]], ['2√2', q, mid, (q + 4) / 2, [2, q, 4]], ['0', 0, -1, 1, [0, 2, q]],
+]) {
+  const p = (1 + s / 4) / 2
+  const [over, under] = [upperTail(p, high), upperTail(1 - p, -low)]
+  const whole = [0, leaves.length - 1]
+  const queue = [[whole, whole, whole, whole]]
+  const seen = new Set()
+  let bounded = 0
+  let largest = 0
+  let exact = [0]
+  while (queue.length) {
+    const box = queue.pop().sort((x, y) => x[0] - y[0] || x[1] - y[1])
+    if (seen.has(box.join())) continue
+    seen.add(box.join())
+    const error = over(box) + under(box)
+    if (error < ACCEPT) { bounded++; largest = Math.max(largest, error); continue }
+    const width = Math.max(...box.map(([a, b]) => b - a))
+    if (width === 0) {
+      const counts = box.map(([a]) => leaves[a])
+      if (counts.some(([a, b]) => a !== b)) throw new Error(`Not settled: ${counts.join(' | ')}`)
+      const n = counts.map(([a]) => a)
+      const miss = 1 - unequalAccuracy(n, s, options)
+      if (miss > exact[0]) exact = [miss, n]
+      continue
+    }
+    const at = box.findIndex(([a, b]) => b - a === width)
+    const [a, b] = box[at]
+    for (const half of [[a, (a + b) >> 1], [((a + b) >> 1) + 1, b]]) queue.push(box.map((x, i) => (i === at ? half : x)))
+  }
+  console.log(`Every set of counts from ${FIRST} up, true score ${name}: error below ${(100 * largest).toFixed(2)} % on ${bounded} sets of blocks${exact[1] ? `; summed exactly elsewhere, at most ${(100 * exact[0]).toFixed(3)} % at ${exact[1].join(', ')}` : ''}`)
+}
 for (const [name, options] of Object.entries({ 'entangled pairs': [q, 2, 4], 'hidden direction': [2, q, 0] })) {
-  const agree = options.every((s, i) => Math.abs(unequalAccuracy([49, 49, 49, 49], s, options) - scoreAccuracy(49, options)[i]) < 1e-9)
-  let least = [1]
-  for (let a = 49; a <= LAST; a++) for (let b = a; b <= LAST; b++) for (let c = b; c <= LAST; c++) for (let d = c; d <= LAST; d++)
-    for (const s of options) { const x = unequalAccuracy([a, b, c, d], s, options); if (x < least[0]) least = [x, [a, b, c, d], s] }
-  console.log(`Bell score, ${name}, four separate binomials: equal counts agree with the single one: ${agree}; least over every set of counts from 49 to ${LAST}: ${(100 * least[0]).toFixed(2)} % at ${least[1].join(', ')} pairs, true score ${least[2].toFixed(2)}`)
+  console.log(`Bell score, ${name}, 49 each: four separate binomials agree with the single one: ${options.every((s, i) => Math.abs(unequalAccuracy([49, 49, 49, 49], s, options) - scoreAccuracy(49, options)[i]) < 1e-9)}`)
 }
-// The app's own counts: pairs sent one at a time until every combination has 49 (a small seeded generator draws the settings).
+
+// The bound holds for counts that do not depend on the results. Someone who watches the score and
+// chooses when to stop does worse: how often is the estimate wrong at some look, from the first moment
+// every combination has 49 pairs? Pairs are sent one at a time (mulberry32, seeded).
 let state = 1
-const quarter = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state >>> 30 }
-let over = 0
-const draws = 1000
-for (let r = 0; r < draws; r++) {
-  const n = [0, 0, 0, 0]
-  while (Math.min(...n) < 49) n[quarter()]++
-  over += between(n, 2, 2, 9) + between(n, 2, -9, -2)
+const uniform = () => {
+  state = (state + 0x6d2b79f5) | 0
+  let t = Math.imul(state ^ (state >>> 15), 1 | state)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
-console.log(`Hidden direction, at least 49 per combination, as the app counts: |S| > 2: ${pc(over / draws)}`)
+const RUNS = 100000
+const PAIRS = 1500
+for (const [name, s, low, high] of [['entangled pairs', q, mid, (q + 4) / 2], ['hidden direction', 2, 1, mid]]) {
+  let first = 0
+  let ever = 0
+  let above2 = 0
+  let beyond64 = 0
+  for (let r = 0; r < RUNS; r++) {
+    const n = [0, 0, 0, 0]
+    const k = [0, 0, 0, 0]
+    let ready = 0
+    let looked = false
+    for (let t = 0; t < PAIRS; t++) {
+      const c = Math.floor(4 * uniform())
+      n[c]++
+      if (uniform() < (1 + s / 4) / 2) k[c]++
+      if (n[c] === FIRST) ready++
+      if (ready < 4) continue
+      const size = Math.abs(2 * (k[0] / n[0] + k[1] / n[1] + k[2] / n[2] + k[3] / n[3]) - 4)
+      const wrong = size <= low || size >= high
+      if (!looked) { looked = true; first += wrong; above2 += size > 2 + EPS; beyond64 += Math.max(...n) > 64 }
+      if (wrong) { ever++; break }
+    }
+  }
+  console.log(`Simulated, ${name}: wrong when the card unlocks ${pc(first / RUNS)}; at some look within ${PAIRS} pairs ${pc(ever / RUNS)}; |S| > 2 when it unlocks ${pc(above2 / RUNS)}; a count above 64 ${pc(beyond64 / RUNS)}`)
+}
 console.log(`Hidden direction, 49 per combination, |S| > 2: ${pc(score(49, 0.5, (s) => s > 2 + EPS))}`)

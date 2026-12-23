@@ -17,6 +17,11 @@ Each entry describes what exists and what it is designed to do. None of it is ev
 - **"Exceeds 2 in 47% of runs"** is now "about half": 47% holds for exactly 49 pairs in each combination.
 - **`check-decision-numbers.mjs`** computes these sums. The copy archived in Physica 1.0.1 does not have them.
 
+### The Bell test's 95% holds for every number of pairs, and where it stops
+
+- **A bound in place of a sample of cases.** The papers had checked numbers of pairs from 49 to 64 in each combination, which about 43% of runs exceed when the card unlocks. `check-decision-numbers.mjs` now bounds the error for every set of numbers from 49 upwards, with no upper end: at least 95.08% of samples decide correctly. It is a computer-assisted bound in ordinary floating-point arithmetic.
+- **The limit of the guarantee.** Both papers now say that the 95% holds for numbers of events that do not depend on the results. For someone who watches the score and chooses when to stop, the hidden-direction model's estimate favours a wrong option at some moment in 6.5% of simulated runs.
+
 ## 1.0.1 (2026-12-22)
 
 The app is the same as in 1.0.0. This version archives the two papers in `docs/research` as revised after peer review, so that the journal version can cite the current extended account.
